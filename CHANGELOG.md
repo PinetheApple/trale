@@ -22,6 +22,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Clearer labels for the trend, the time to the target weight and the changes over the last days
 - Choose the layout and the stats of the cards above the chart in the new home screen settings
 - New look for the cards above the chart: the outline of a card shows the way to your target weight, numbers stand out and texts are no longer cut off
+- The card of your target weight now also helps off track, in your first week and while you hold your weight
+- Changes of your weight show whether they go up or down with a plus or a minus
 - The chart fills the free space of the home screen, which scrolls on short screens
 - Refreshed fonts and buttons in the Material 3 Expressive style
 - Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
@@ -37,6 +39,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the target weight showing as not reached with only one measurement
 - Fixed the achievements showing the distance to your plan as the distance to your target weight
 - Fixed the app declaring internet and storage permissions it never uses
+- Fixed trends and forecasts from only a few days of measurements
 
 ### Other Changes:
 - Upgraded deps
