@@ -3,8 +3,10 @@ import 'package:trale/core/date_words.dart';
 import 'package:trale/core/diary.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/diary/diary_body_row.dart';
 import 'package:trale/widget/diary/diary_entry_row.dart';
 import 'package:trale/widget/diary/diary_gap_row.dart';
+import 'package:trale/widget/diary/diary_milestone_row.dart';
 import 'package:trale/widget/list_rows.dart';
 
 /// The lines of the diary below a [header].
@@ -98,24 +100,45 @@ class _DiaryListState extends State<DiaryList> {
       DiaryGap(:final DateTime from, :final DateTime to) => DiaryGapRow(
         text: _gapText(from, to, words),
       ),
-      final DiaryEntry item => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          const Divider(
-            indent: AppLayout.spaceLg,
-            endIndent: AppLayout.spaceLg,
-          ),
-          DiaryEntryRow(
-            item: item,
-            words: words,
-            query: widget.query,
-            isOpen: _openEntry == item.entry.key,
-            onToggle: () => _toggle(item.entry.key),
-          ),
-        ],
+      final DiaryMilestone item => _milestone(item, words),
+      final DiaryBody item => _ruled(
+        DiaryBodyRow(
+          item: item,
+          words: words,
+          showsMonth: widget.query != null,
+        ),
+      ),
+      final DiaryEntry item => _ruled(
+        DiaryEntryRow(
+          item: item,
+          words: words,
+          query: widget.query,
+          isOpen: _openEntry == item.entry.key,
+          onToggle: () => _toggle(item.entry.key),
+        ),
       ),
     };
   }
+
+  Widget _milestone(DiaryMilestone item, DateWords words) {
+    final bool isSearch = widget.query != null;
+    final Widget row = DiaryMilestoneRow(
+      item: item,
+      words: words,
+      showsMonth: isSearch,
+    );
+    // Only in the search can several follow each other.
+    return isSearch ? _ruled(row) : row;
+  }
+
+  /// [row] below a hairline.
+  Widget _ruled(Widget row) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: <Widget>[
+      const Divider(indent: AppLayout.spaceLg, endIndent: AppLayout.spaceLg),
+      row,
+    ],
+  );
 
   String _gapText(DateTime from, DateTime to, DateWords words) {
     final ({String from, String to}) range = words.range(from, to);

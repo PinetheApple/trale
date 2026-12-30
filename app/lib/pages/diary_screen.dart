@@ -1,24 +1,31 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/constants.dart';
 import 'package:trale/core/diary.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
+import 'package:trale/core/milestone.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/theme/app_text_theme.dart';
 import 'package:trale/widget/app_header.dart';
+import 'package:trale/widget/body/body_texts.dart';
 import 'package:trale/widget/diary/diary_list.dart';
 import 'package:trale/widget/empty_state.dart';
+import 'package:trale/widget/filter_chips.dart';
+import 'package:trale/widget/goal/milestone_texts.dart';
 import 'package:trale/widget/log/day_sheet.dart';
 import 'package:trale/widget/log/log_sheet.dart';
 import 'package:trale/widget/weight_texts.dart';
 
-/// All entries by month, with a search over their notes.
+/// Everything that was logged by month, with a search.
 class DiaryScreen extends StatefulWidget {
   /// Creates the screen.
   const DiaryScreen({
@@ -41,12 +48,16 @@ class DiaryScreen extends StatefulWidget {
 class DiaryScreenState extends State<DiaryScreen> {
   final TextEditingController _search = TextEditingController();
   bool _isSearching = false;
+  DiaryFilter _filter = DiaryFilter.notes;
   DateTime? _startDay;
 
   /// Counts the jumps to a day, each of which starts the list anew.
   int _jumps = 0;
 
+  /// What [_items] was worked out from.
   List<SortedMeasurement>? _entries;
+  List<BodyMeasurement>? _body;
+  List<Milestone>? _milestones;
   List<DiaryItem> _items = const <DiaryItem>[];
 
   @override
@@ -73,6 +84,7 @@ class DiaryScreenState extends State<DiaryScreen> {
     }
     setState(() {
       _isSearching = isSearching;
+      _filter = DiaryFilter.notes;
       _search.clear();
     });
     widget.onSearching(isSearching);
@@ -84,17 +96,27 @@ class DiaryScreenState extends State<DiaryScreen> {
       title: context.l10n.goToDay,
       confirmLabel: (String day) => context.l10n.goToChosenDay(day: day),
       selected: _startDay ?? DateTime.now(),
+      entryDays: <DateTime>[
+        for (final Measurement m in MeasurementDatabase().measurements) m.date,
+        for (final BodyMeasurement record in BodyDatabase().records) record.day,
+      ],
     );
     if (day != null && mounted) {
       showDay(day);
     }
   }
 
-  /// The lines, worked out once for every change of the entries.
+  /// The lines, worked out once for every change of what is in them.
   List<DiaryItem> _itemsOf(List<SortedMeasurement> entries) {
-    if (!identical(entries, _entries)) {
+    final List<BodyMeasurement> body = BodyDatabase().records;
+    final List<Milestone> milestones = MilestoneDatabase().records;
+    if (!identical(entries, _entries) ||
+        !identical(body, _body) ||
+        !identical(milestones, _milestones)) {
       _entries = entries;
-      _items = diaryItems(entries);
+      _body = body;
+      _milestones = milestones;
+      _items = diaryItems(entries, body: body, milestones: milestones);
     }
     return _items;
   }
@@ -105,19 +127,20 @@ class DiaryScreenState extends State<DiaryScreen> {
     builder: (BuildContext context, _) {
       final List<SortedMeasurement> entries =
           MeasurementDatabase().sortedMeasurements;
+      final List<DiaryItem> items = _itemsOf(entries);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _header(context, isEmpty: entries.isEmpty),
+          _header(context, isEmpty: items.isEmpty),
           if (_isSearching) _searchField(context),
           Expanded(
-            child: entries.isEmpty
+            child: items.isEmpty
                 ? SingleChildScrollView(child: _empty(context))
                 : _isSearching
                 ? _results(context, entries)
                 : DiaryList(
                     key: ValueKey<int>(_jumps),
-                    items: _itemsOf(entries),
+                    items: items,
                     startDay: _startDay,
                     header: _week(context, entries),
                   ),
@@ -134,7 +157,7 @@ class DiaryScreenState extends State<DiaryScreen> {
         IconButton(
           onPressed: () => _setSearching(!_isSearching),
           isSelected: _isSearching,
-          tooltip: context.l10n.searchNotes,
+          tooltip: context.l10n.searchDiary,
           color: Theme.of(context).colorScheme.onSurface,
           icon: const Icon(PhosphorIconsRegular.magnifyingGlass),
         ),
@@ -163,30 +186,75 @@ class DiaryScreenState extends State<DiaryScreen> {
       AppLayout.spaceLg,
       AppLayout.spaceSm,
     ),
-    child: TextField(
-      controller: _search,
-      autofocus: true,
-      textInputAction: TextInputAction.search,
-      onChanged: (_) => setState(() {}),
-      decoration: InputDecoration(
-        hintText: context.l10n.searchNotes,
-        prefixIcon: const Icon(PhosphorIconsRegular.magnifyingGlass),
-        suffixIcon: IconButton(
-          onPressed: closeSearch,
-          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-          icon: const Icon(PhosphorIconsRegular.x),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.spaceMd,
+      children: <Widget>[
+        TextField(
+          controller: _search,
+          autofocus: true,
+          textInputAction: TextInputAction.search,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: context.l10n.searchDiary,
+            prefixIcon: const Icon(PhosphorIconsRegular.magnifyingGlass),
+            suffixIcon: IconButton(
+              onPressed: closeSearch,
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              icon: const Icon(PhosphorIconsRegular.x),
+            ),
+          ),
         ),
-      ),
+        FilterChips<DiaryFilter>(
+          options: DiaryFilter.values,
+          selected: _filter,
+          labelOf: (DiaryFilter filter) => switch (filter) {
+            DiaryFilter.notes => context.l10n.notes,
+            DiaryFilter.measurements => context.l10n.measurements,
+            DiaryFilter.milestones => context.l10n.milestones,
+          },
+          onSelected: (DiaryFilter filter) => setState(() => _filter = filter),
+        ),
+      ],
     ),
   );
 
   Widget _results(BuildContext context, List<SortedMeasurement> entries) {
     final String query = _search.text.trim();
-    final List<DiaryEntry> found = searchDiary(entries, query);
+    final AppLocalizations l10n = context.l10n;
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final List<DiaryDay> found = switch (_filter) {
+      DiaryFilter.notes => searchNotes(entries, query),
+      DiaryFilter.measurements => searchBody(
+        BodyDatabase().records,
+        query,
+        textOf: (List<BodyMeasurement> records) =>
+            notifier.bodyList(l10n, records),
+      ),
+      DiaryFilter.milestones => searchMilestones(
+        MilestoneDatabase().records,
+        query,
+        textOf: (Milestone milestone) => <String>[
+          notifier.milestoneTitle(l10n, milestone),
+          notifier.milestonePlace(l10n, milestone),
+        ].join(' '),
+      ),
+    };
     return found.isEmpty
         ? SingleChildScrollView(child: _nothingFound(context, query))
         : DiaryList(items: found, query: query);
   }
+
+  String _nothingText(AppLocalizations l10n, String query) => switch (_filter) {
+    DiaryFilter.notes =>
+      query.isEmpty ? l10n.noNotes : l10n.noNotesWith(query: query),
+    DiaryFilter.measurements =>
+      query.isEmpty
+          ? l10n.noMeasurements
+          : l10n.noMeasurementsWith(query: query),
+    DiaryFilter.milestones =>
+      query.isEmpty ? l10n.noMilestones : l10n.noMilestonesWith(query: query),
+  };
 
   Widget _nothingFound(BuildContext context, String query) => Padding(
     padding: const EdgeInsets.all(AppLayout.spaceLg),
@@ -196,9 +264,7 @@ class DiaryScreenState extends State<DiaryScreen> {
         Semantics(
           liveRegion: true,
           child: Text(
-            query.isEmpty
-                ? context.l10n.noNotes
-                : context.l10n.noNotesWith(query: query),
+            _nothingText(context.l10n, query),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),

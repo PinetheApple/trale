@@ -30,6 +30,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A new Goal page: lose, hold steady or gain, a plan where the date and the pace follow each other, and a choice once you are there
 - Milestones on the way to your goal, at steps you choose: the next one on Today, a page when your trend reaches one
 - Body measurements: log waist, hips, chest, upper arm, thigh and body fat in cm or inches, each with its own chart, and show your waist on Today
+- The Diary also shows measurements and milestones, and its search can look for either
 - A calmer look with a new font, clearer buttons and a new ruler for setting your weight
 - A new default colour palette; all others stay available
 - Smoothing that sets its own strength: calm while your weight holds, quicker while it changes or after you set a goal

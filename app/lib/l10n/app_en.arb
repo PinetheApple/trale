@@ -1302,13 +1302,9 @@
     "@emptyDiaryTitle": {
         "description": "Title of the diary without any entries"
     },
-    "emptyDiaryText": "Each weigh-in and note, newest first.",
+    "emptyDiaryText": "Each weigh-in, measurement and note, newest first.",
     "@emptyDiaryText": {
         "description": "Text of the diary without any entries"
-    },
-    "searchNotes": "Search notes",
-    "@searchNotes": {
-        "description": "Button and field of the search in the diary"
     },
     "noNotesWith": "No notes with “{query}”",
     "@noNotesWith": {
