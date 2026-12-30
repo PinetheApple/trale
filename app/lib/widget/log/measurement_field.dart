@@ -9,7 +9,7 @@ import 'package:trale/theme/app_text_theme.dart';
 import 'package:trale/widget/body/body_texts.dart';
 
 /// A row to type one measurement of the body.
-class MeasurementField extends StatelessWidget {
+class MeasurementField extends StatefulWidget {
   /// Creates the row of [part].
   const MeasurementField({
     required this.part,
@@ -39,43 +39,63 @@ class MeasurementField extends StatelessWidget {
   /// Called when the text changes.
   final VoidCallback onChanged;
 
+  @override
+  State<MeasurementField> createState() => _MeasurementFieldState();
+}
+
+class _MeasurementFieldState extends State<MeasurementField> {
   /// Most digits before the decimals.
   static const int _digits = 3;
 
   /// What an empty field shows.
   static const String _empty = '\u2013';
 
+  final FocusNode _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool isStacked =
         MediaQuery.textScalerOf(context).scale(1) >= AppLayout.stackedTextScale;
-    final BodyUnit unit = Provider.of<TraleNotifier>(context).bodyUnit(part);
+    final BodyUnit unit = Provider.of<TraleNotifier>(
+      context,
+    ).bodyUnit(widget.part);
     final Widget field = SizedBox(
       width: MediaQuery.textScalerOf(context).scale(BodyLayout.fieldWidth),
       child: _field(context, unit),
     );
     return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppLayout.spaceLg,
-          vertical: AppLayout.rowPadding,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            if (isStacked) ...<Widget>[
-              _texts(context),
-              Align(alignment: AlignmentDirectional.centerEnd, child: field),
-            ] else
-              Row(
-                spacing: AppLayout.spaceMd,
-                children: <Widget>[
-                  Expanded(child: _texts(context)),
-                  field,
-                ],
-              ),
-            if (isImpossible) _error(context),
-          ],
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: _focus.requestFocus,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppLayout.spaceLg,
+            vertical: AppLayout.rowPadding,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (isStacked) ...<Widget>[
+                _texts(context),
+                Align(alignment: AlignmentDirectional.centerEnd, child: field),
+              ] else
+                Row(
+                  spacing: AppLayout.spaceMd,
+                  children: <Widget>[
+                    Expanded(child: _texts(context)),
+                    field,
+                  ],
+                ),
+              if (widget.isImpossible) _error(context),
+            ],
+          ),
         ),
       ),
     );
@@ -86,8 +106,8 @@ class MeasurementField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(part.title(context.l10n), style: theme.textTheme.rowTitle),
-        if (hint case final String hint)
+        Text(widget.part.title(context.l10n), style: theme.textTheme.rowTitle),
+        if (widget.hint case final String hint)
           Text(
             hint,
             style: theme.textTheme.bodyMedium!.copyWith(
@@ -107,10 +127,13 @@ class MeasurementField extends StatelessWidget {
       // A number goes before its unit in every language.
       textDirection: TextDirection.ltr,
       child: TextField(
-        controller: controller,
-        onChanged: (_) => onChanged(),
+        controller: widget.controller,
+        focusNode: _focus,
+        onChanged: (_) => widget.onChanged(),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        textInputAction: isLast ? TextInputAction.done : TextInputAction.next,
+        textInputAction: widget.isLast
+            ? TextInputAction.done
+            : TextInputAction.next,
         inputFormatters: <TextInputFormatter>[
           TextInputFormatter.withFunction(
             (TextEditingValue before, TextEditingValue after) =>
@@ -126,7 +149,7 @@ class MeasurementField extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
           // For its border: the text below has the width of the row.
-          error: isImpossible ? const SizedBox.shrink() : null,
+          error: widget.isImpossible ? const SizedBox.shrink() : null,
           // Shows the unit in an empty field too.
           floatingLabelBehavior: FloatingLabelBehavior.always,
         ),
@@ -140,7 +163,7 @@ class MeasurementField extends StatelessWidget {
       liveRegion: true,
       child: Text(
         context.l10n.measurementLimit(
-          limit: Provider.of<TraleNotifier>(context).bodyLimit(part),
+          limit: Provider.of<TraleNotifier>(context).bodyLimit(widget.part),
         ),
         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
           color: Theme.of(context).colorScheme.error,

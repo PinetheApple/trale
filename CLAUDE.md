@@ -86,6 +86,7 @@ Released state is different: Hive fields, preference keys and the backup format 
 - `lib/core/` — model, persistence, statistics, preferences, notifier; `preferences/` and `trale_notifier/` hold `part` files grouped by concern
 - `lib/theme/` — colours, type, sizes and component themes; `lib/app.dart` applies them
 - `lib/pages/`, `lib/widget/` — UI
+- `android/app/src/main/kotlin/` — the reminder to weigh in, the replies typed in it and the widgets, which work while the app is closed. The app hands them texts and numbers through `lib/core/app_system.dart`; only one engine may have the Hive boxes open, which `DiaryOwner.kt` sees to
 - `lib/l10n/` — ARB files; `lib/l10n-gen/` is generated, never edit it
 - `test/core/`, `test/widget/` — suites; shared setup in `test/helpers/`
 - `../CHANGELOG.md`, `../fastlane/` — release metadata

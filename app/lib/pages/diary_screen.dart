@@ -31,6 +31,7 @@ class DiaryScreen extends StatefulWidget {
   const DiaryScreen({
     required this.onSearching,
     required this.profileButton,
+    this.isPane = false,
     super.key,
   });
 
@@ -39,6 +40,9 @@ class DiaryScreen extends StatefulWidget {
 
   /// Opens the settings.
   final Widget profileButton;
+
+  /// Whether it shows beside Today.
+  final bool isPane;
 
   @override
   State<DiaryScreen> createState() => DiaryScreenState();
@@ -175,7 +179,7 @@ class DiaryScreenState extends State<DiaryScreen> {
   Widget _empty(BuildContext context) => EmptyState(
     title: context.l10n.emptyDiaryTitle,
     text: context.l10n.emptyDiaryText,
-    buttonLabel: context.l10n.logFirstWeight,
+    buttonLabel: widget.isPane ? null : context.l10n.logFirstWeight,
     onPressed: () => showLogSheet(context),
   );
 

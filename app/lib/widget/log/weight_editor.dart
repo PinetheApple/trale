@@ -150,7 +150,7 @@ class _WeightEditorState extends State<WeightEditor> {
           ? null
           : WeightInput.startingAt(
               grid.format(widget.weight / scaling),
-              integerDigits: (maxWeightKg / scaling).floor().toString().length,
+              integerDigits: WeightInput.integerDigitsOf(maxWeightKg / scaling),
               decimals: grid.decimals,
             ),
     );

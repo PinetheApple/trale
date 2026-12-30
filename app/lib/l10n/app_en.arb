@@ -194,10 +194,6 @@
     "@changelog": {
         "description": "changelog"
     },
-    "addWeight": "Enter your weight",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "note": "Note",
     "@note": {
         "description": "Label of the optional note field of a measurement."
@@ -371,9 +367,9 @@
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
     },
-    "reminderNotificationTitle": "Time to weigh in!",
+    "reminderNotificationTitle": "Time to weigh in",
     "@reminderNotificationTitle": {
-        "description": "Title of the reminder notification"
+        "description": "Title of the notification that reminds to log a weight"
     },
     "reminderNotificationBody": "You haven't logged your weight today yet.",
     "@reminderNotificationBody": {
@@ -3531,5 +3527,183 @@
     "measureNotificationBody": "Your last body measurements are a while ago.",
     "@measureNotificationBody": {
         "description": "Text of the notification that reminds to measure; without numbers"
+    },
+    "lastTime": "Last time: {weight}",
+    "@lastTime": {
+        "description": "Text of the reminder to weigh in: the last weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            }
+        }
+    },
+    "hiddenReminder": "You have a reminder",
+    "@hiddenReminder": {
+        "description": "What the reminder says on the lock screen, where it shows no numbers"
+    },
+    "inAnHour": "In an hour",
+    "@inAnHour": {
+        "description": "Button of the reminder: remind again in an hour"
+    },
+    "weightInUnit": "Weight in {unit}",
+    "@weightInUnit": {
+        "description": "Hint in the field of the notification to type a weight in",
+        "placeholders": {
+            "unit": {
+                "type": "String",
+                "example": "kg"
+            }
+        }
+    },
+    "trendIsNow": "Your trend is {weight}.",
+    "@trendIsNow": {
+        "description": "Notification after a weight was stored",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.0 kg"
+            }
+        }
+    },
+    "notSavedYet": "Not saved yet",
+    "@notSavedYet": {
+        "description": "Title of the notification while a typed weight needs a decision"
+    },
+    "replyNotRead": "“{text}” cannot be saved as a weight. Type it like {example}.",
+    "@replyNotRead": {
+        "description": "Notification after a text that is no weight was typed in it",
+        "placeholders": {
+            "text": {
+                "type": "String",
+                "example": "eighty"
+            },
+            "example": {
+                "type": "String",
+                "example": "75.0"
+            }
+        }
+    },
+    "weightReminderChannel": "Reminders to weigh in",
+    "@weightReminderChannel": {
+        "description": "Name of the notifications in the settings of the phone"
+    },
+    "weightReminderChannelHint": "On the days you choose, unless you have logged a weight",
+    "@weightReminderChannelHint": {
+        "description": "Explains the notifications in the settings of the phone"
+    },
+    "measureReminderChannel": "Reminders to measure",
+    "@measureReminderChannel": {
+        "description": "Name of the notifications in the settings of the phone"
+    },
+    "measureReminderChannelHint": "Every few weeks, counted from your last measurement",
+    "@measureReminderChannelHint": {
+        "description": "Explains the notifications in the settings of the phone"
+    },
+    "inTheNotification": "In the notification",
+    "@inTheNotification": {
+        "description": "Title of the settings of the reminder notification"
+    },
+    "logFromReminder": "Log without opening the app",
+    "@logFromReminder": {
+        "description": "Setting: type the weight in the notification"
+    },
+    "hideNumbersWhenLocked": "Hide numbers on the lock screen",
+    "@hideNumbersWhenLocked": {
+        "description": "Setting of the reminder notification"
+    },
+    "widgets": "Widgets",
+    "@widgets": {
+        "description": "Title of the settings of the home-screen widgets"
+    },
+    "hideWidgetNumbers": "Hide numbers",
+    "@hideWidgetNumbers": {
+        "description": "Setting of the home-screen widgets"
+    },
+    "hideWidgetNumbersHint": "Tap a widget to show them for a moment",
+    "@hideWidgetNumbersHint": {
+        "description": "Below the setting that hides the numbers of the widgets"
+    },
+    "tapToShow": "Tap to show",
+    "@tapToShow": {
+        "description": "On a widget whose numbers are hidden"
+    },
+    "firstRunStep": "{step} of {count}",
+    "@firstRunStep": {
+        "description": "Position in the questions of the first run",
+        "placeholders": {
+            "step": {
+                "type": "int",
+                "example": "1"
+            },
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "firstRunWeight": "What do you weigh today?",
+    "@firstRunWeight": {
+        "description": "First question of the first run"
+    },
+    "firstRunWeightHint": "A rough number is fine.",
+    "@firstRunWeightHint": {
+        "description": "Below the question for the first weight"
+    },
+    "firstRunPrivacy": "Your data stays on this phone. No account, no ads, no tracking.",
+    "@firstRunPrivacy": {
+        "description": "Below the first weight"
+    },
+    "saveFirstWeight": "Save my first weight",
+    "@saveFirstWeight": {
+        "description": "Button of the first run"
+    },
+    "restoreBackup": "Restore a backup",
+    "@restoreBackup": {
+        "description": "Button of the first run that imports a file"
+    },
+    "firstRunGoal": "Do you have something in mind?",
+    "@firstRunGoal": {
+        "description": "Second question of the first run, about a goal"
+    },
+    "firstRunGoalHint": "You can change this whenever you like.",
+    "@firstRunGoalHint": {
+        "description": "Below the question for a goal"
+    },
+    "loseWeightChoice": "Lose weight",
+    "@loseWeightChoice": {
+        "description": "Answer to the question for a goal"
+    },
+    "holdWeightChoice": "Hold steady",
+    "@holdWeightChoice": {
+        "description": "Answer to the question for a goal"
+    },
+    "gainWeightChoice": "Gain weight",
+    "@gainWeightChoice": {
+        "description": "Answer to the question for a goal"
+    },
+    "justKeepTrack": "Just keep track",
+    "@justKeepTrack": {
+        "description": "Answer to the question for a goal: none"
+    },
+    "firstRunReminder": "When should pine-trale remind you?",
+    "@firstRunReminder": {
+        "description": "Third question of the first run"
+    },
+    "firstRunReminderHint": "Weighing in at the same time makes the trend steadier. A few days a week is enough.",
+    "@firstRunReminderHint": {
+        "description": "Below the question for a reminder"
+    },
+    "remindMe": "Remind me",
+    "@remindMe": {
+        "description": "Button of the first run that turns the reminder on"
+    },
+    "noReminders": "No reminders",
+    "@noReminders": {
+        "description": "Button of the first run that goes on without a reminder"
+    },
+    "goBack": "Back",
+    "@goBack": {
+        "description": "Button of the first run to the question before"
     }
 }

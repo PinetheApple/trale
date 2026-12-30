@@ -34,6 +34,19 @@ extension ReminderPrefsExtension on Preferences {
   set measureReminderSince(DateTime? day) =>
       prefs.setString('measureReminderSince', day?.toIso8601String() ?? '');
 
+  /// Whether a weight can be typed in the reminder itself.
+  bool get logsFromReminder => prefs.getBool('logsFromReminder')!;
+
+  /// Sets whether a weight can be typed in the reminder itself.
+  set logsFromReminder(bool value) => prefs.setBool('logsFromReminder', value);
+
+  /// Whether the reminder shows no numbers on the lock screen.
+  bool get hidesNumbersWhenLocked => prefs.getBool('hidesNumbersWhenLocked')!;
+
+  /// Sets whether the reminder shows no numbers on the lock screen.
+  set hidesNumbersWhenLocked(bool value) =>
+      prefs.setBool('hidesNumbersWhenLocked', value);
+
   /// Whether the reminder ids of pre-registry builds have been cancelled.
   bool get legacyReminderIdsCleared =>
       prefs.getBool('legacyReminderIdsCleared') ?? false;

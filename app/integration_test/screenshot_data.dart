@@ -10,6 +10,7 @@
 
 import 'dart:math';
 
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
@@ -100,6 +101,17 @@ const double _waterKick = 0.17;
 /// [_referenceWeight].
 const double _readingError = 0.08;
 
+/// Days between two of the demo body measurements.
+const int _bodyInterval = 14;
+
+/// Change in cm of each measured part per kg of body weight.
+const Map<BodyPart, double> _bodyChange = <BodyPart, double>{
+  BodyPart.waist: 0.9,
+  BodyPart.hips: 0.6,
+  BodyPart.chest: 0.4,
+  BodyPart.upperArm: 0.15,
+};
+
 /// Standard normal sample drawn from [rng] (Box–Muller transform).
 ///
 /// `1 - nextDouble()` lands in `(0, 1]`, keeping `log` away from zero.
@@ -117,6 +129,7 @@ class DemoPersona {
     required this.height,
     required this.seed,
     required this.anchors,
+    required this.body,
     required this.targetWeight,
     required this.targetSetDaysAgo,
     required this.targetDaysAhead,
@@ -141,6 +154,9 @@ class DemoPersona {
   /// Reads as a realistic six-month course rather than a straight line — the
   /// piecewise-linear corners are rounded off by [_trendAt] below.
   final List<({int day, double weight})> anchors;
+
+  /// Size in cm of each measured part today.
+  final Map<BodyPart, double> body;
 
   /// Target weight in kg.
   ///
@@ -275,6 +291,29 @@ class DemoPersona {
     return result;
   }
 
+  /// Builds the persona's body measurements, which follow the weight trend and
+  /// are read from the tape to half a centimetre.
+  List<BodyMeasurement> bodyMeasurements() {
+    final DateTime now = DateTime.now();
+    final double today = _trendAt(demoHistoryDays);
+    return <BodyMeasurement>[
+      for (int daysAgo = 1; daysAgo < demoHistoryDays; daysAgo += _bodyInterval)
+        for (final MapEntry<BodyPart, double>(:BodyPart key, :double value)
+            in body.entries)
+          BodyMeasurement(
+            part: key,
+            value:
+                (2 *
+                        (value +
+                            _bodyChange[key]! *
+                                (_trendAt(demoHistoryDays - daysAgo) - today)))
+                    .round() /
+                2,
+            day: DateTime(now.year, now.month, now.day - daysAgo),
+          ),
+    ];
+  }
+
   /// Date on which the target weight was "set".
   ///
   /// [TraleNotifier.userTargetWeightSetDate] returns `null` unless the stored
@@ -324,6 +363,12 @@ const List<DemoPersona> demoPersonas = <DemoPersona>[
       (day: 100, weight: 85.0),
       (day: 186, weight: 80.8),
     ],
+    body: <BodyPart, double>{
+      BodyPart.waist: 91,
+      BodyPart.hips: 101,
+      BodyPart.chest: 103,
+      BodyPart.upperArm: 34,
+    },
     targetWeight: 78,
     targetSetDaysAgo: 120,
     targetDaysAhead: 60,
@@ -342,6 +387,12 @@ const List<DemoPersona> demoPersonas = <DemoPersona>[
       (day: 100, weight: 77.3),
       (day: 186, weight: 73.9),
     ],
+    body: <BodyPart, double>{
+      BodyPart.waist: 82,
+      BodyPart.hips: 102,
+      BodyPart.chest: 95,
+      BodyPart.upperArm: 30,
+    },
     targetWeight: 71,
     targetSetDaysAgo: 110,
     targetDaysAhead: 75,
@@ -359,6 +410,12 @@ const List<DemoPersona> demoPersonas = <DemoPersona>[
       (day: 140, weight: 63.1),
       (day: 186, weight: 63.4),
     ],
+    body: <BodyPart, double>{
+      BodyPart.waist: 70,
+      BodyPart.hips: 95,
+      BodyPart.chest: 87,
+      BodyPart.upperArm: 26.5,
+    },
     targetWeight: 63,
     targetSetDaysAgo: 150,
     targetDaysAhead: 45,
@@ -376,6 +433,12 @@ const List<DemoPersona> demoPersonas = <DemoPersona>[
       (day: 100, weight: 64.1),
       (day: 186, weight: 66.1),
     ],
+    body: <BodyPart, double>{
+      BodyPart.waist: 77,
+      BodyPart.hips: 91,
+      BodyPart.chest: 92,
+      BodyPart.upperArm: 29.5,
+    },
     targetWeight: 68,
     targetSetDaysAgo: 130,
     targetDaysAhead: 90,
@@ -396,9 +459,8 @@ Map<String, Object> demoPrefs({
   required String nightMode,
 }) {
   return <String, Object>{
-    // First-launch changelog sheet.  Both keys are needed: QPApp re-arms
-    // showChangelog whenever the APK build number exceeds the stored one.
-    'qp_showChangelog': false,
+    // Neither the first run, which a stored build number rules out, nor the
+    // changelog, which one below that of the APK would open.
     'qp_lastBuildNumber': 999999,
     // Backup reminder snackbar — fires for any dataset larger than 5 entries.
     'backupInterval': 'never',

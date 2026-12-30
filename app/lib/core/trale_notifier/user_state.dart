@@ -18,6 +18,12 @@ extension UserStateExtension on TraleNotifier {
     n.firstDay = value;
   }
 
+  /// Whether the questions of the first run are still to be answered.
+  bool get isFirstRun => _prefs.isFirstRun;
+
+  /// Sets whether the questions of the first run are still to be answered.
+  set isFirstRun(bool value) => _prefs.isFirstRun = value;
+
   // ── Trale-specific user state ─────────────────────────────────────────────
 
   /// getter

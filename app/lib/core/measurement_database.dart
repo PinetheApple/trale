@@ -11,7 +11,6 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/preferences.dart';
-import 'package:trale/core/reminders.dart';
 import 'package:trale/main.dart';
 
 /// Extend DateTime for faster comparison
@@ -24,10 +23,6 @@ extension DateTimeExtension on DateTime {
     return year == other.year && month == other.month && day == other.day;
   }
 }
-
-/// check if day is in list
-bool dayInMeasurements(DateTime date, List<Measurement> measurements) =>
-    measurements.any((Measurement m) => date.sameDay(m.date));
 
 /// How storing a measurement ended.
 enum SaveStatus {
@@ -255,14 +250,29 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
 
   Future<void> _onWeightStored(Measurement m) async {
     await reinit(hasNewWeight: true);
-    // Today's weight is in, so today's reminder has nothing left to ask for.
-    skipTodaysWeightReminder();
 
     // Auto-export to Health Connect if enabled
     if (Preferences().healthConnectEnabled &&
         Preferences().healthConnectExportEnabled) {
-      unawaited(HealthConnectService().exportMeasurement(m));
+      lastExport = HealthConnectService().exportMeasurement(m);
     }
+  }
+
+  /// The last export to Health Connect, for who has to wait for its end.
+  Future<void> lastExport = Future<void>.value();
+
+  /// The entry closest in time to [date], other than the one at [exceptKey].
+  Measurement? closestTo(DateTime date, {Object? exceptKey}) {
+    Duration distance(SortedMeasurement entry) =>
+        entry.measurement.date.difference(date).abs();
+    SortedMeasurement? closest;
+    for (final SortedMeasurement entry in sortedMeasurements) {
+      if (entry.key != exceptKey &&
+          (closest == null || distance(entry) < distance(closest))) {
+        closest = entry;
+      }
+    }
+    return closest?.measurement;
   }
 
   /// What [insertMeasurementList] would do with [ms].

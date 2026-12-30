@@ -2,6 +2,12 @@ part of '../preferences.dart';
 
 /// Extension grouping user_prefs settings on [Preferences].
 extension UserPrefsExtension on Preferences {
+  /// Whether the questions of the first run are still to be answered.
+  bool get isFirstRun => prefs.getBool('isFirstRun')!;
+
+  /// Sets whether the questions of the first run are still to be answered.
+  set isFirstRun(bool value) => prefs.setBool('isFirstRun', value);
+
   /// set user name
   set userName(String name) => prefs.setString('userName', name);
 
@@ -56,6 +62,13 @@ extension UserPrefsExtension on Preferences {
   /// Sets the distance between two milestones.
   set milestoneStep(MilestoneStep step) =>
       prefs.setString('milestoneStep', step.name);
+
+  /// The key of a milestone whose page is still to be shown, reached while the
+  /// app was closed; empty without one.
+  String get pendingMilestone => prefs.getString('pendingMilestone')!;
+
+  /// Sets the milestone whose page is still to be shown.
+  set pendingMilestone(String key) => prefs.setString('pendingMilestone', key);
 
   /// The measurements the user wants to log, none before the first choice.
   List<BodyPart> get trackedParts =>

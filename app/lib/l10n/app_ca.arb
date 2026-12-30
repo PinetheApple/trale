@@ -223,10 +223,6 @@
     "@changelog": {
         "description": "changelog"
     },
-    "addWeight": "Introdueix el teu pes",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "height": "alçada",
     "@height": {
         "description": "height"

@@ -16,7 +16,7 @@
 // slashes in each screenshot name into directories.
 //
 // On a foldable or tablet, the diary shows beside Today and settings beside
-// their pages, so 01_today has both and 06_settings already shows the profile
+// their pages, so 01_today has both and 07_settings already shows the profile
 // page.
 //
 // NOTE ON POINTER EVENTS:
@@ -40,6 +40,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/palette.dart';
@@ -140,13 +142,6 @@ void main() {
     await waitForApp(tester);
     await tester.pump(const Duration(seconds: 5));
 
-    // Belt and braces: the changelog sheet should be suppressed by
-    // qp_showChangelog/qp_lastBuildNumber, but taps still work at this point.
-    if (find.byType(BottomSheet).evaluate().isNotEmpty) {
-      await tester.tapAt(const Offset(200, 50));
-      await tester.pump(const Duration(seconds: 3));
-    }
-
     // Cache the handles the tour drives; their Elements outlive theme rebuilds.
     final HomeState home = tester.state<HomeState>(find.byType(Home));
     final BuildContext ctx = home.context;
@@ -177,11 +172,16 @@ void main() {
       final List<Measurement> demo = persona.measurements();
       await deleteAllEntries();
       await MeasurementDatabase().insertMeasurementList(demo);
+      await BodyDatabase().replace(
+        before: const <BodyMeasurement>[],
+        after: persona.bodyMeasurements(),
+      );
       await tester.pump(const Duration(seconds: 5));
 
       notifier
         ..userName = persona.name
         ..userHeight = persona.height
+        ..trackedParts = persona.body.keys.toList()
         ..weightGoal = persona.weightGoal
         ..targetWeightEnabled = true
         ..userTargetWeight = persona.targetWeight
@@ -284,33 +284,34 @@ void main() {
         await captureTab('$dir/01_today', HomePage.today);
         await captureTab('$dir/02_trends', HomePage.trends);
         await captureTab('$dir/03_diary', HomePage.diary);
+        await captureTab('$dir/04_body', HomePage.body);
         // Sheets and settings pages are opened from Today.
         await live(const Duration(seconds: 2), () => home.open(HomePage.today));
-        await captureSheet('$dir/04_log', () => showLogSheet(ctx));
-        await capturePage('$dir/05_profile', const ProfileSettingsPage());
+        await captureSheet('$dir/05_log', () => showLogSheet(ctx));
+        await capturePage('$dir/06_profile', const ProfileSettingsPage());
 
-        await capturePage('$dir/06_settings', const SettingsOverviewPage());
+        await capturePage('$dir/07_settings', const SettingsOverviewPage());
         if (wide) {
           await capturePage(
-            '$dir/07_theme',
+            '$dir/08_theme',
             const SettingsOverviewPage(
               initialSection: SettingsSection.appearance,
             ),
           );
           await capturePage(
-            '$dir/08_chart',
+            '$dir/09_chart',
             const SettingsOverviewPage(initialSection: SettingsSection.trend),
           );
           await capturePage(
-            '$dir/09_reminder',
+            '$dir/10_reminder',
             const SettingsOverviewPage(
               initialSection: SettingsSection.reminders,
             ),
           );
         } else {
-          await capturePage('$dir/07_theme', const AppearanceSettingsPage());
-          await capturePage('$dir/08_chart', const TrendSettingsPage());
-          await capturePage('$dir/09_reminder', const ReminderSettingsPage());
+          await capturePage('$dir/08_theme', const AppearanceSettingsPage());
+          await capturePage('$dir/09_chart', const TrendSettingsPage());
+          await capturePage('$dir/10_reminder', const ReminderSettingsPage());
         }
       }
     }

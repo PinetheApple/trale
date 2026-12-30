@@ -65,6 +65,17 @@ class AppearanceSettingsPage extends StatelessWidget {
             ),
           ],
         ),
+        RowGroup(
+          title: l10n.widgets,
+          children: <Widget>[
+            SwitchRow(
+              title: l10n.hideWidgetNumbers,
+              subtitle: l10n.hideWidgetNumbersHint,
+              value: notifier.hidesWidgetNumbers,
+              onChanged: (bool value) => notifier.hidesWidgetNumbers = value,
+            ),
+          ],
+        ),
       ],
     );
   }

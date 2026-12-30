@@ -63,6 +63,9 @@ class Preferences extends QPPreferences {
   // Trale-specific default values
   // ---------------------------------------------------------------------------
 
+  /// Default for isFirstRun: only a new install asks its questions.
+  final bool defaultIsFirstRun = false;
+
   /// Default for userName.
   final String defaultUserName = '';
 
@@ -103,7 +106,7 @@ class Preferences extends QPPreferences {
   final bool defaultStatsUseInterpolation = true;
 
   /// Default user weight in kg.
-  final double defaultUserWeight = 70;
+  final double defaultUserWeight = 75;
 
   /// Default user height in m.
   final double? defaultUserHeight = null;
@@ -180,6 +183,18 @@ class Preferences extends QPPreferences {
   /// Default for remindersPausedUntil.
   final DateTime? defaultRemindersPausedUntil = null;
 
+  /// Default for logsFromReminder.
+  final bool defaultLogsFromReminder = true;
+
+  /// Default for hidesNumbersWhenLocked.
+  final bool defaultHidesNumbersWhenLocked = true;
+
+  /// Default for hidesWidgetNumbers.
+  final bool defaultHidesWidgetNumbers = false;
+
+  /// Default for pendingMilestone: none.
+  final String defaultPendingMilestone = '';
+
   /// Default for measureReminderWeeks: no reminder to measure.
   final int defaultMeasureReminderWeeks = 0;
 
@@ -214,12 +229,21 @@ class Preferences extends QPPreferences {
   @override
   void loadDefaultSettings({bool override = false}) {
     final bool paletteMissing = !prefs.containsKey('qp_theme');
+    final bool showChangelogMissing = !prefs.containsKey('qp_showChangelog');
     // Apply all QP-owned defaults first.
     super.loadDefaultSettings(override: override);
 
     // Trale-specific defaults.
     if (override || paletteMissing) {
       palette = defaultPalette;
+    }
+    if (override || showChangelogMissing) {
+      // Quantumphysique shows it from the start; there is no news before an
+      // update.
+      showChangelog = false;
+    }
+    if (override || !prefs.containsKey('isFirstRun')) {
+      isFirstRun = defaultIsFirstRun;
     }
     if (override || !prefs.containsKey('unit')) {
       unit = defaultUnit;
@@ -347,6 +371,18 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('remindersPausedUntil')) {
       remindersPausedUntil = defaultRemindersPausedUntil;
+    }
+    if (override || !prefs.containsKey('logsFromReminder')) {
+      logsFromReminder = defaultLogsFromReminder;
+    }
+    if (override || !prefs.containsKey('hidesNumbersWhenLocked')) {
+      hidesNumbersWhenLocked = defaultHidesNumbersWhenLocked;
+    }
+    if (override || !prefs.containsKey('hidesWidgetNumbers')) {
+      hidesWidgetNumbers = defaultHidesWidgetNumbers;
+    }
+    if (override || !prefs.containsKey('pendingMilestone')) {
+      pendingMilestone = defaultPendingMilestone;
     }
     if (override || !prefs.containsKey('measureReminderWeeks')) {
       measureReminderWeeks = defaultMeasureReminderWeeks;

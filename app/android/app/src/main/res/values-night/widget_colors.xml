@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's own palette, until the app has saved the chosen one. -->
+    <color name="widget_background">#0F1416</color>
+    <color name="widget_raised">#192124</color>
+    <color name="widget_text">#E5ECEE</color>
+    <color name="widget_secondary">#A0AEB2</color>
+    <color name="widget_accent">#7FCADB</color>
+    <color name="widget_on_accent">#04313B</color>
+    <color name="widget_tick">#73858B</color>
+    <color name="shortcut_background">#253034</color>
+    <color name="shortcut_icon">#7FCADB</color>
+</resources>

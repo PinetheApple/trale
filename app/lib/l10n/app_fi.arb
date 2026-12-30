@@ -128,10 +128,6 @@
     "@version": {
         "description": "version"
     },
-    "addWeight": "Syötä painosi",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "interpolaatio",
     "@interpolation": {
         "description": "interpolation"

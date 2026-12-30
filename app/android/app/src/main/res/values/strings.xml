@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- For the widget picker, and for a widget before the app was opened once;
+         all other texts come from the app, in the language chosen there. -->
+    <string name="widget_small">Trend</string>
+    <string name="widget_medium">Trend and pace</string>
+    <string name="widget_large">Trend with chart</string>
+    <string name="widget_description">Your trend weight on the home screen</string>
+    <string name="widget_first_entry">Log your first weight</string>
+    <string name="widget_trend">Trend</string>
+    <string name="widget_log">Log</string>
+    <string name="widget_example" translatable="false">81.0</string>
+    <string name="widget_example_pace">−0.2 kg a week</string>
+</resources>

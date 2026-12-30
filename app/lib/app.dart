@@ -85,13 +85,19 @@ class _TraleAppState extends State<TraleApp> {
     }
   }
 
-  /// Shows the changelog on the first start after an update.
+  /// Shows the first run on a new install, and the changelog on the first
+  /// start after an update.
   Future<void> _checkBuildNumber() async {
     try {
       final PackageInfo info = await PackageInfo.fromPlatform();
       final int buildNumber = int.parse(info.buildNumber);
-      if (buildNumber > widget.notifier.lastBuildNumber) {
+      final int last = widget.notifier.lastBuildNumber;
+      if (last == widget.notifier.prefs.defaultLastBuildNumber) {
+        widget.notifier.isFirstRun = true;
+      } else if (buildNumber > last) {
         widget.notifier.showChangelog = true;
+      }
+      if (buildNumber > last) {
         widget.notifier.lastBuildNumber = buildNumber;
       }
     } catch (e) {

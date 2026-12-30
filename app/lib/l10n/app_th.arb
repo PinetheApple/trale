@@ -189,10 +189,6 @@
     "@changelog": {
         "description": "changelog"
     },
-    "addWeight": "ระบุน้ำหนักของคุณ",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "height": "ส่วนสูง",
     "@height": {
         "description": "height"

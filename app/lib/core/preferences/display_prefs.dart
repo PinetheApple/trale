@@ -47,6 +47,13 @@ extension DisplayPrefsExtension on Preferences {
   /// Sets whether the app hides what the scale read.
   set trendOnly(bool value) => prefs.setBool('trendOnly', value);
 
+  /// Whether the widgets show their numbers only after a tap.
+  bool get hidesWidgetNumbers => prefs.getBool('hidesWidgetNumbers')!;
+
+  /// Sets whether the widgets show their numbers only after a tap.
+  set hidesWidgetNumbers(bool value) =>
+      prefs.setBool('hidesWidgetNumbers', value);
+
   /// Rows below the chart of Today, from top to bottom.
   List<TodayRow> get todayRows =>
       decodeTodayRows(prefs.getString('todayRows')!);

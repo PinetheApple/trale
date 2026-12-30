@@ -21,6 +21,10 @@ class WeightInput {
   /// Separates the decimals.
   static const String point = '.';
 
+  /// Digits before the decimal point that numbers up to [largest] have.
+  static int integerDigitsOf(double largest) =>
+      largest.floor().toString().length;
+
   /// What was typed so far.
   final String text;
 

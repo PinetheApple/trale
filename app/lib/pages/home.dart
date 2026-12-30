@@ -7,11 +7,11 @@ import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/log_requests.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/milestone.dart';
 import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
-import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/pages/body_screen.dart';
 import 'package:trale/pages/changelog_page.dart';
@@ -76,9 +76,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
       (_) => _showMilestone(),
     );
     WidgetsBinding.instance.addObserver(this);
-    // Handles taps on the shortcut while the app runs, and the one that may
-    // have started it.
-    QuickActionsService().registerHandler(_onShortcut);
+    LogRequests().registerHandler(_onLogRequest);
     WidgetsBinding.instance.addPostFrameCallback((_) => _showNews());
   }
 
@@ -95,7 +93,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
   void dispose() {
     _changes.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    QuickActionsService().unregisterHandler();
+    LogRequests().unregisterHandler();
     super.dispose();
   }
 
@@ -112,19 +110,19 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     }
   }
 
-  void _onShortcut() {
+  void _onLogRequest(LogSide side) {
     // Defer to the next frame so the navigator is ready to host the sheet
     // (the handler may fire during initState on cold start).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && !_isSheetOpen) {
-        _log();
+        _log(side: side);
       }
     });
   }
 
-  Future<void> _log() async {
+  Future<void> _log({LogSide side = LogSide.weight}) async {
     _isSheetOpen = true;
-    await showLogSheet(context);
+    await showLogSheet(context, side: side);
     _isSheetOpen = false;
   }
 
@@ -272,7 +270,9 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
       const VerticalDivider(),
       Expanded(
         flex: AppLayout.paneFlex.side,
-        child: _page == HomePage.today ? _diary() : const SizedBox.shrink(),
+        child: _page == HomePage.today
+            ? _diary(isPane: true)
+            : const SizedBox.shrink(),
       ),
     ],
   );
@@ -293,8 +293,9 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     profileButton: _profileButton(),
   );
 
-  Widget _diary() => DiaryScreen(
+  Widget _diary({bool isPane = false}) => DiaryScreen(
     key: _diaryKey,
+    isPane: isPane,
     profileButton: _profileButton(),
     onSearching: _setSearching,
   );

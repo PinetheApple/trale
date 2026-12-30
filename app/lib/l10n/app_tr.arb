@@ -44,10 +44,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "Kilonuzu girin",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "strong": "Güçlü",
     "@strong": {
         "description": "strong interpolation"

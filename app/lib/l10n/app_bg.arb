@@ -144,10 +144,6 @@
     "@version": {
         "description": "version"
     },
-    "addWeight": "Въведете теглото си",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "Интерполиране",
     "@interpolation": {
         "description": "interpolation"

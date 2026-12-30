@@ -10,7 +10,6 @@ import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/typo.dart';
-import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_input.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/log/change_row.dart';
@@ -20,7 +19,6 @@ import 'package:trale/widget/log/entry_actions.dart';
 import 'package:trale/widget/log/note_field.dart';
 import 'package:trale/widget/log/typo_question.dart';
 import 'package:trale/widget/log/weight_editor.dart';
-import 'package:trale/widget/ruler/ruler_grid.dart';
 import 'package:trale/widget/weight_texts.dart';
 
 /// The form to log a weight, or to change an entry.
@@ -72,24 +70,10 @@ class _WeightFormState extends State<WeightForm> {
   TraleNotifier get _notifier =>
       Provider.of<TraleNotifier>(context, listen: false);
 
-  RulerGrid get _grid => _notifier.rulerGrid;
-
-  double get _scaling => _notifier.unit.scaling;
-
   /// The entry closest in time to the chosen date, other than the edited one.
-  double? get _reference {
-    Duration distance(SortedMeasurement entry) =>
-        entry.measurement.date.difference(_date).abs();
-    SortedMeasurement? closest;
-    for (final SortedMeasurement entry
-        in MeasurementDatabase().sortedMeasurements) {
-      if (entry.key != widget.entry?.key &&
-          (closest == null || distance(entry) < distance(closest))) {
-        closest = entry;
-      }
-    }
-    return closest?.measurement.weight;
-  }
+  double? get _reference => MeasurementDatabase()
+      .closestTo(_date, exceptKey: widget.entry?.key)
+      ?.weight;
 
   /// The trend in kg on the chosen day, if there is one.
   double? get _trend {
@@ -137,7 +121,7 @@ class _WeightFormState extends State<WeightForm> {
   }
 
   void _useSuggestion(double suggestion) =>
-      _store(_grid.valueOf(_grid.indexOf(suggestion / _scaling)) * _scaling);
+      _store(_notifier.onGrid(suggestion));
 
   Future<void> _store(double weight) async {
     final SortedMeasurement? entry = widget.entry;

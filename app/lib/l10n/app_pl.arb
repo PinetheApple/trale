@@ -144,10 +144,6 @@
     "@faq_a3": {
         "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
-    "addWeight": "Wprowadź swoją wagę",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "firstDay": "Pierwszy dzień",
     "@firstDay": {
         "description": "First displayed day of the week"

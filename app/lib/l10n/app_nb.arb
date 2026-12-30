@@ -72,10 +72,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "Skriv inn din vekt",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "none": "Ingen",
     "@none": {
         "description": "no interpolation"

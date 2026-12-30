@@ -116,10 +116,6 @@
     "@import": {
         "description": "Import backup."
     },
-    "addWeight": "Inserisci il tuo peso",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "firstDay": "Primo giorno",
     "@firstDay": {
         "description": "First displayed day of the week"

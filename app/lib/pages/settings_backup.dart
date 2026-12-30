@@ -6,7 +6,6 @@ import 'package:trale/core/backup_interval.dart';
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/core/user_data.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/choice_rows.dart';
@@ -15,8 +14,7 @@ import 'package:trale/widget/settings/backup_actions.dart';
 import 'package:trale/widget/settings/button_row.dart';
 import 'package:trale/widget/settings/delete_everything_sheet.dart';
 import 'package:trale/widget/settings/formats_sheet.dart';
-import 'package:trale/widget/settings/import_sheet.dart';
-import 'package:trale/widget/settings/info_box.dart';
+import 'package:trale/widget/settings/import_flow.dart';
 
 /// Backups, the import of older data, and deleting everything.
 class BackupSettingsPage extends StatefulWidget {
@@ -146,19 +144,7 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
   List<Widget> _error(BuildContext context, PickedImport failed) {
     final AppLocalizations l10n = context.l10n;
     return <Widget>[
-      InfoBox(
-        title: switch (failed.problem) {
-          ImportProblem.empty => l10n.importNoWeights(file: failed.name),
-          ImportProblem.closed => l10n.importCannotOpen(file: failed.name),
-          ImportProblem.unknown => l10n.importUnknown(file: failed.name),
-        },
-        text: switch (failed.problem) {
-          ImportProblem.empty => l10n.importNoWeightsHint,
-          ImportProblem.closed => l10n.nothingChanged,
-          ImportProblem.unknown => l10n.importUnknownHint,
-        },
-        isError: true,
-      ),
+      ImportProblemBox(failed),
       ButtonRow(
         children: <Widget>[
           ElevatedButton(
@@ -177,32 +163,11 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
   Future<void> _import() async {
     setState(() => _isBusy = true);
     try {
-      final PickedImport? picked = await pickImport();
-      if (picked == null || !mounted) {
-        return;
-      }
-      setState(() => _failed = picked.file == null ? picked : null);
-      if (picked.file == null) {
-        return;
-      }
-      final FileImport import = FileImport(picked.file!);
-      final bool? restoresSettings = await showImportSheet(context, import);
-      if (restoresSettings == null || !mounted) {
-        return;
-      }
-      final bool isDone = await applyImport(
+      await importFromFile(
         context,
-        import,
-        restoresSettings: restoresSettings,
+        onPicked: (PickedImport picked) =>
+            setState(() => _failed = picked.file == null ? picked : null),
       );
-      if (mounted) {
-        showAppMessage(
-          context,
-          text: isDone
-              ? context.l10n.importDone(count: import.added)
-              : context.l10n.actionFailed,
-        );
-      }
     } finally {
       if (mounted) {
         setState(() => _isBusy = false);

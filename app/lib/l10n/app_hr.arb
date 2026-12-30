@@ -80,10 +80,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "Unesite svoju težinu",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "none": "Nijedna",
     "@none": {
         "description": "no interpolation"

@@ -257,7 +257,7 @@ void main() {
         ..userName = 'Ada';
       const String backup =
           '{"app": "trale", "version": 1, "settings": {"unit": "lb"}, '
-          '"users": [{"settings": {"userHeight": 178.0}, "measurements": [{'
+          '"users": [{"settings": {"userHeight": 178}, "measurements": [{'
           '"date": "2024-06-08T06:00:00.000", "weight_kg": 64.5}]}]}';
 
       final FileImport import = FileImport(

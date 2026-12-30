@@ -84,10 +84,6 @@
     "@version": {
         "description": "version"
     },
-    "addWeight": "Įveskite savo svorį",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "interpoliacija",
     "@interpolation": {
         "description": "interpolation"

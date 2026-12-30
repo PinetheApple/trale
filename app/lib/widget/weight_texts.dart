@@ -12,6 +12,11 @@ extension WeightTexts on TraleNotifier {
   RulerGrid get rulerGrid =>
       RulerGrid(unitPrecision.ticksPerStep ?? unit.ticksPerStep);
 
+  /// The weight in kg closest to [weight] that the user can set.
+  double onGrid(double weight) =>
+      rulerGrid.valueOf(rulerGrid.indexOf(weight / unit.scaling)) *
+      unit.scaling;
+
   /// A weight, such as '81.3 kg'.
   String weightText(
     double weight, {

@@ -116,10 +116,6 @@
     "@measurements": {
         "description": "measurements"
     },
-    "addWeight": "Введите свой вес",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "Интерполяция",
     "@interpolation": {
         "description": "interpolation"
