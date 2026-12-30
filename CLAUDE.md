@@ -37,18 +37,19 @@ Never force-add that file: no other checkout has the path, so CI and F-Droid wou
 | Newer quantumphysique | `flutter pub upgrade quantumphysique` (`--major-versions` across a breaking release) |
 | Hive adapters | `make hive` (after editing a class with `@HiveType`; then `make generate`, as it deletes `changelog.g.dart`; delete `hive_registrar.g.dart`; new adapters need `git add -f`) |
 | Release APK | `make build` |
+| Signed APKs of a release, with checksums | `make release-apks` (needs `android/key.properties`) |
 | Accrescent APK set | `make build-apks` (needs bundletool + `android/key.properties`) |
 
 **Format, analyze and test once, on the finished change.** They are the gate before commit and PR, not a step after every edit. In between, run only what answers a concrete question — one test file, usually.
 
-CI (`build-flutter.yml`) runs `dart format --set-exit-if-changed`, `dart analyze`, `dependency_validator`, the changelog check and `flutter test` on every PR.
+CI (`ci.yml`) runs `dart format --set-exit-if-changed`, `dart analyze`, `dependency_validator`, the changelog check, `flutter test` and a debug build on every PR. It uses no actions at all, not even GitHub's own, and the repository allows none from outside; downloads are pinned by checksum. A Flutter upgrade changes `FLUTTER_VERSION` and `FLUTTER_SHA256` there, a Gradle upgrade `distributionSha256Sum` in `gradle-wrapper.properties`.
 
 ## Branching and release
 
 - `main` is the only long-lived branch; feature branches `feat/<topic>`, `fix/<topic>`, `ci/<topic>`, `chore/<topic>` off `main`, back by merge commit. Never commit to `main` directly.
 - Every commit lands on `main` as it is (no squash), so every commit is a conventional commit — see `/commit`. The PR title uses the same format.
-- Versions are prepared with `/release`: a `release/prepare_vX.Y.Z` branch with one `chore: prepare vX.Y.Z` commit that turns `[Unreleased]` in `CHANGELOG.md` into `[X.Y.Z] - <date>`, bumps `version:` in `pubspec.yaml` (name and build number), adds `fastlane/metadata/android/{en-US,de}/changelogs/<build>3.txt` (build number followed by the arm64 ABI digit) and regenerates `changelog.g.dart`. Only after merge: a GitHub release tagged `vX.Y.Z` with the changelog section as body; `flutter-release.yml` builds and uploads the APKs, the AAB and the Accrescent `.apks`. Never create tags by hand.
-- A minor or major release (`vX.Y.0`, not patches) also runs `screenshots.yml`, which can be started by hand too: it retakes `screenshots/<phone|foldable|tablet>/` on `pixel_10`, `pixel_10_pro_fold` and `pixel_tablet` emulators and opens one PR from `chore/screenshots_<tag>` through the org's bot app (`BOT_CLIENT_ID`, `BOT_PRIVATE_KEY`).
+- Versions are prepared with `/release`: a `release/prepare_vX.Y.Z` branch with one `chore: prepare vX.Y.Z` commit that turns `[Unreleased]` in `CHANGELOG.md` into `[X.Y.Z] - <date>`, bumps `version:` in `pubspec.yaml` (name and build number), adds `fastlane/metadata/android/{en-US,de}/changelogs/<build>3.txt` (build number followed by the arm64 ABI digit) and regenerates `changelog.g.dart`. Only after merge: a GitHub release tagged `vX.Y.Z` with the changelog section as body; the APKs are built and signed on the owner's machine with `make release-apks` and uploaded with it, since the signing key is never given to GitHub. Never create tags by hand.
+- Screenshots are retaken by hand with `make screenshots`, on the `pixel_10`, `pixel_10_pro_fold` and `pixel_tablet` emulators
 
 ## Changelog
 

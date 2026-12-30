@@ -47,6 +47,20 @@ build: $(CHANGELOG_GEN)
 			--target-platform=$$platform || exit 1; \
 	done
 
+RELEASE_DIR := build/app/outputs/release
+
+## Build the signed APKs of a release under their public names, with checksums.
+## Needs android/key.properties, which stays on this machine.
+.PHONY: release-apks
+release-apks: build
+	rm -rf $(RELEASE_DIR)
+	mkdir -p $(RELEASE_DIR)
+	for abi in armeabi-v7a arm64-v8a x86_64; do \
+		cp build/app/outputs/flutter-apk/app-$$abi-release.apk \
+			$(RELEASE_DIR)/pine-trale-$(APP_VERSION)-$$abi.apk || exit 1; \
+	done
+	cd $(RELEASE_DIR) && sha256sum *.apk > SHA256SUMS
+
 .PHONY: build-aab
 build-aab: $(CHANGELOG_GEN)
 	flutter build appbundle --release

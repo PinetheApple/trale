@@ -4,6 +4,13 @@ A body-weight diary for Android that respects your privacy. All data stays on yo
 
 pine-trale is a fork of [trale](https://github.com/QuantumPhysique/trale), made by QuantumPhysique. It has its own application ID, so both apps can be installed side by side.
 
+## Installing
+Download the APK for your phone from the [latest release](https://github.com/PinetheApple/trale/releases/latest); most phones need `arm64-v8a`. All releases are signed with the certificate that has this SHA-256 digest:
+
+```text
+5c8e70e92c47929bc26338694780a96f6f73fe17c8e37f17390c3820f2937c73
+```
+
 ## Moving over from trale
 Export a backup in trale and import the file in pine-trale. Your measurements and settings come with it.
 
