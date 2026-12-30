@@ -116,13 +116,7 @@ class _WeightValueFieldState extends State<_WeightValueField>
   /// Derived from its tick grid rather than from the precision setting: the
   /// two disagree whenever a caller passes a grid of its own, and offering a
   /// digit the ruler cannot show would silently round the typed value.
-  int get _decimals {
-    int decimals = 0;
-    for (int scale = 1; scale < widget.ticksPerStep; scale *= 10) {
-      decimals++;
-    }
-    return decimals;
-  }
+  int get _decimals => RulerGrid(widget.ticksPerStep).decimals;
 
   /// Digits before the decimal separator needed for [maxWeightKg].
   int get _integerDigits =>

@@ -24,7 +24,6 @@ void main() {
       onValueChange: (num newValue) => reported.add(newValue.toDouble()),
       ticksPerStep: ticksPerStep ?? notifier.unit.ticksPerStep,
       value: value,
-      height: 120,
     ),
   );
 
@@ -34,7 +33,7 @@ void main() {
       .sizeFactor
       .value;
 
-  Finder stepper(IconData icon) => find.widgetWithIcon(IconButton, icon);
+  Finder stepper(IconData icon) => find.widgetWithIcon(ElevatedButton, icon);
 
   Future<void> startTyping(
     WidgetTester tester, {
@@ -112,14 +111,14 @@ void main() {
     await tester.pumpWidget(host());
     await tester.pump();
 
-    await tester.tap(stepper(PhosphorIconsRegular.plus));
+    await tester.tap(stepper(PhosphorIconsBold.plus));
     await tester.pumpAndSettle();
 
     expect(find.text('80.1 kg'), findsOneWidget);
     expect(reported.last, closeTo(80.1, 0.001));
 
-    await tester.tap(stepper(PhosphorIconsRegular.minus));
-    await tester.tap(stepper(PhosphorIconsRegular.minus));
+    await tester.tap(stepper(PhosphorIconsBold.minus));
+    await tester.tap(stepper(PhosphorIconsBold.minus));
     await tester.pumpAndSettle();
 
     // Taps faster than the scroll animation still add up exactly.
@@ -134,11 +133,11 @@ void main() {
     await tester.pump();
 
     expect(
-      tester.widget<IconButton>(stepper(PhosphorIconsRegular.minus)).onPressed,
+      tester.widget<ElevatedButton>(stepper(PhosphorIconsBold.minus)).onPressed,
       isNull,
     );
     expect(
-      tester.widget<IconButton>(stepper(PhosphorIconsRegular.plus)).onPressed,
+      tester.widget<ElevatedButton>(stepper(PhosphorIconsBold.plus)).onPressed,
       isNotNull,
     );
   });

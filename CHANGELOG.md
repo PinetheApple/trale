@@ -23,7 +23,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Clearer labels for the trend, the time to the target weight and the changes over the last days
 - Choose the layout and the stats of the cards above the chart in the new home screen settings
 - The chart fills the free space of the home screen, which scrolls on short screens
-- A calmer look with a new font and clearer buttons
+- A calmer look with a new font, clearer buttons and a new ruler for setting your weight
 - A new default colour palette; all others stay available
 - Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
 - The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings
