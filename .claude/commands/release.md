@@ -56,10 +56,15 @@ What F-Droid and the stores show next to the update — the version section boil
 
 ## Step 4 — After merge
 
-Only once the PR is merged, and after asking: create the GitHub release, which tags `vX.Y.Z` and starts `flutter-release.yml`.
+Only once the PR is merged, and after asking. The APKs are built here from the merged `main`, because the signing key stays on this machine; GitHub holds none of it.
+
+1. `git switch main && git pull --ff-only`, tree clean. From `app/`: `make release-apks`.
+2. Check the signer against the release before: `apksigner verify --print-certs <apk>` must show the SHA-256 digest noted in the README. A different one cannot update installed apps; stop.
+3. Create the release, which also tags `vX.Y.Z`:
 
 ```bash
-gh release create vX.Y.Z --target main --title "vX.Y.Z" --notes "<the X.Y.Z changelog section, without its heading>"
+gh release create vX.Y.Z --repo PinetheApple/trale --target main --title "vX.Y.Z" \
+  --notes "<the X.Y.Z changelog section, without its heading>" app/build/app/outputs/release/*
 ```
 
 Never create or push a tag any other way.
