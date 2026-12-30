@@ -46,6 +46,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the backup interval and the default first day of the week showing in English in every language
 - Fixed dates below the chart that were cut off or ran into each other
 - Fixed the settings closing when an import is cancelled
+- Fixed the calendar ignoring the first day of the week you chose
 - Fixed the chart getting harder to read with a raised contrast
 - Fixed the wave on the about page moving with animations turned off
 - Fixed the Health Connect actions only reacting to a tap on their icon
