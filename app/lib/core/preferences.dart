@@ -19,7 +19,6 @@ part 'preferences/theme_prefs.dart';
 part 'preferences/unit_prefs.dart';
 part 'preferences/backup_prefs.dart';
 part 'preferences/display_prefs.dart';
-part 'preferences/ui_prefs.dart';
 part 'preferences/reminder_prefs.dart';
 part 'preferences/health_connect_prefs.dart';
 
@@ -80,6 +79,9 @@ class Preferences extends QPPreferences {
   /// Default for weightGoalChangedDate (never changed).
   final DateTime? defaultWeightGoalChangedDate = null;
 
+  /// Default for keptPlanDate: every late plan offers to move its date.
+  final DateTime? defaultKeptPlanDate = null;
+
   /// Default weight goal.
   final WeightGoal defaultWeightGoal = WeightGoal.lose;
 
@@ -127,8 +129,8 @@ class Preferences extends QPPreferences {
   /// Default zoom level.
   final ZoomLevel defaultZoomLevel = ZoomLevel.two;
 
-  /// Default for animatedMeasurements.
-  final bool defaultAnimatedMeasurements = true;
+  /// Default for animatedMeasurements: readings that hold still.
+  final bool defaultAnimatedMeasurements = false;
 
   /// Default for expressiveShapes: plain dots.
   final bool defaultExpressiveShapes = false;
@@ -138,6 +140,9 @@ class Preferences extends QPPreferences {
 
   /// Default for scientificChart: the shaded curve.
   final bool defaultScientificChart = false;
+
+  /// Default for trendOnly: scale readings show too.
+  final bool defaultTrendOnly = false;
 
   /// Default rows below the chart of Today.
   final List<TodayRow> defaultTodayRows = const <TodayRow>[
@@ -158,17 +163,17 @@ class Preferences extends QPPreferences {
   final DateTime defaultLatestBackupReminderDate =
       DateTime.fromMillisecondsSinceEpoch(0);
 
-  /// Default show stats hint banner.
-  final bool defaultShowStatsHintBanner = true;
-
-  /// Default show GitHub star banner.
-  final bool defaultShowGithubStarBanner = true;
-
   /// Default stats range.
   final StatsRange defaultStatsRange = StatsRange.all;
 
   /// Default for legacyReminderIdsCleared.
   final bool defaultLegacyReminderIdsCleared = false;
+
+  /// Default for remindersPausedUntil.
+  final DateTime? defaultRemindersPausedUntil = null;
+
+  /// Default for healthConnectSyncedAt.
+  final DateTime? defaultHealthConnectSyncedAt = null;
 
   /// Default for healthConnectEnabled.
   final bool defaultHealthConnectEnabled = false;
@@ -178,6 +183,15 @@ class Preferences extends QPPreferences {
 
   /// Default for healthConnectExportEnabled.
   final bool defaultHealthConnectExportEnabled = false;
+
+  /// Keys of released versions without a use: the interpolation is computed on
+  /// every start, and the hints that could be dismissed are gone.
+  static const List<String> _removedKeys = <String>[
+    'interpolation_cache',
+    'showStatsHintBanner',
+    'showMeasurementHintBanner',
+    'showGithubStarBanner',
+  ];
 
   // ---------------------------------------------------------------------------
   // loadDefaultSettings override
@@ -238,6 +252,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('userTargetWeightSetDate')) {
       userTargetWeightSetDate = defaultUserTargetWeightSetDate;
     }
+    if (override || !prefs.containsKey('keptPlanDate')) {
+      keptPlanDate = defaultKeptPlanDate;
+    }
     if (override || !prefs.containsKey('weightGoalChangedDate')) {
       weightGoalChangedDate = defaultWeightGoalChangedDate;
     }
@@ -255,7 +272,10 @@ class Preferences extends QPPreferences {
       zoomLevel = defaultZoomLevel;
     }
     if (override || !prefs.containsKey('animatedMeasurements')) {
-      animatedMeasurements = defaultAnimatedMeasurements;
+      // Released versions had one setting for the shapes and their motion.
+      animatedMeasurements = !override && prefs.containsKey('expressiveShapes')
+          ? expressiveShapes
+          : defaultAnimatedMeasurements;
     }
     if (override || !prefs.containsKey('expressiveShapes')) {
       expressiveShapes = defaultExpressiveShapes;
@@ -265,6 +285,9 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('scientificChart')) {
       scientificChart = defaultScientificChart;
+    }
+    if (override || !prefs.containsKey('trendOnly')) {
+      trendOnly = defaultTrendOnly;
     }
     if (override || !prefs.containsKey('todayRows')) {
       todayRows = defaultTodayRows;
@@ -277,12 +300,6 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('latestBackupReminderDate')) {
       latestBackupReminderDate = defaultLatestBackupReminderDate;
-    }
-    if (override || !prefs.containsKey('showStatsHintBanner')) {
-      showStatsHintBanner = defaultShowStatsHintBanner;
-    }
-    if (override || !prefs.containsKey('showGithubStarBanner')) {
-      showGithubStarBanner = defaultShowGithubStarBanner;
     }
     if (override || !prefs.containsKey('statsRange')) {
       statsRange = defaultStatsRange;
@@ -308,11 +325,13 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('healthConnectExportEnabled')) {
       healthConnectExportEnabled = defaultHealthConnectExportEnabled;
     }
-    // Released versions cached the interpolation here; it is recomputed on
-    // every start now.
-    if (prefs.containsKey('interpolation_cache')) {
-      prefs.remove('interpolation_cache');
+    if (override || !prefs.containsKey('remindersPausedUntil')) {
+      remindersPausedUntil = defaultRemindersPausedUntil;
     }
+    if (override || !prefs.containsKey('healthConnectSyncedAt')) {
+      healthConnectSyncedAt = defaultHealthConnectSyncedAt;
+    }
+    _removedKeys.forEach(prefs.remove);
   }
 
   // ---------------------------------------------------------------------------
@@ -358,6 +377,7 @@ class Preferences extends QPPreferences {
           defaultAnimatedMeasurements,
         ),
         'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
+        'trendOnly': QPBackupSetting<bool>(defaultTrendOnly),
         'todayRows': QPBackupSetting<String>(
           encodeTodayRows(defaultTodayRows),
           isValid: isTodayRows,

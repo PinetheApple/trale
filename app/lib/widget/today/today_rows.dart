@@ -1,15 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:trale/core/date_words.dart';
+import 'package:trale/core/goal_plan.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/stats_range.dart';
 import 'package:trale/core/today_row.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/weight_goal.dart';
+import 'package:trale/pages/goal_page.dart';
 import 'package:trale/pages/settings_profile.dart';
+import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/list_rows.dart';
+import 'package:trale/widget/trends/forecast_text.dart';
 import 'package:trale/widget/weight_texts.dart';
 
 /// Title and value of a row, and what a tap opens.
@@ -50,16 +55,18 @@ class TodayRows extends StatelessWidget {
       words: DateWords.of(context),
       stats: MeasurementStats(),
       timeOf: (DateTime date) => TimeOfDay.fromDateTime(date).format(context),
-      bmi: MeasurementStats().currentBMI(context),
+      bmi: MeasurementStats().bmiAt(notifier.userHeight),
       openDay: onOpenDay,
       openTrends: onOpenTrends,
-      openGoal: () => openProfile(context),
+      openGoal: () => openGoal(context),
+      openProfile: () => openPage(context, const ProfileSettingsPage()),
     );
     return RowGroup(
       children: <Widget>[
         for (final TodayRow row in notifier.todayRows)
-          if (summary.state == TodayState.current ||
-              _withoutTrend.contains(row))
+          if ((summary.state == TodayState.current ||
+                  _withoutTrend.contains(row)) &&
+              !(notifier.trendOnly && row == TodayRow.lastReading))
             _row(contents.of(row)),
       ],
     );
@@ -72,11 +79,6 @@ class TodayRows extends StatelessWidget {
     showChevron: true,
   );
 }
-
-/// Opens the settings with the goal and the height.
-void openProfile(BuildContext context) => Navigator.of(
-  context,
-).push(MaterialPageRoute<void>(builder: (_) => const ProfileSettingsPage()));
 
 /// Works out what the rows say.
 class _Contents {
@@ -91,6 +93,7 @@ class _Contents {
     required this.openDay,
     required this.openTrends,
     required this.openGoal,
+    required this.openProfile,
   });
 
   final TodaySummary summary;
@@ -103,6 +106,7 @@ class _Contents {
   final ValueChanged<DateTime> openDay;
   final VoidCallback openTrends;
   final VoidCallback openGoal;
+  final VoidCallback openProfile;
 
   _RowContent of(TodayRow row) => switch (row) {
     TodayRow.lastReading => _lastReading(),
@@ -116,21 +120,18 @@ class _Contents {
     TodayRow.monthChange => _trend(l10n.lastThirtyDays, _monthChange()),
     TodayRow.energyBalance => _trend(
       l10n.energyBalance,
-      l10n.energyPerDay(kcal: _signed(stats.dailyDeficit)),
+      l10n.energyPerDay(kcal: signedText(stats.dailyDeficit)),
     ),
     TodayRow.bmi => (
       title: l10n.bmi,
       value: bmi?.toStringAsFixed(1) ?? l10n.addYourHeight,
-      onTap: bmi == null ? openGoal : openTrends,
+      onTap: bmi == null ? openProfile : openTrends,
     ),
     TodayRow.extremes => _extremes(),
   };
 
   _RowContent _trend(String title, String value) =>
       (title: title, value: value, onTap: openTrends);
-
-  String _signed(int number) =>
-      number < 0 ? '\u2212${-number}' : (number > 0 ? '+$number' : '0');
 
   _RowContent _lastReading() {
     final Measurement last = summary.lastEntry!.measurement;
@@ -161,71 +162,49 @@ class _Contents {
     if (range.contains(trend)) {
       value = isHolding ? l10n.insideRange : l10n.reached;
     } else if (isHolding) {
-      value = trend > range.upper
-          ? l10n.weightAbove(weight: notifier.distanceText(trend - range.upper))
-          : l10n.weightBelow(
-              weight: notifier.distanceText(range.lower - trend),
-            );
+      value =
+          notifier.comparedText(
+            l10n,
+            trend,
+            trend > range.upper ? range.upper : range.lower,
+          ) ??
+          l10n.insideRange;
     } else {
       value = l10n.weightToGo(weight: notifier.distanceText(trend - target));
     }
-    return (
-      title: l10n.goalRow(
-        weight: isHolding
-            ? notifier.rangeText(l10n, range)
-            : notifier.weightText(target, trailingZeros: false),
-      ),
-      value: value,
-      onTap: openGoal,
-    );
+    return (title: notifier.goalTitle(l10n)!, value: value, onTap: openGoal);
   }
 
   _RowContent _plan() {
     final double? planned = stats.plannedWeightOn(summary.today);
-    final String value;
-    if (planned == null) {
-      value = l10n.setTargetDate;
-    } else {
-      final double difference = summary.weight! - planned;
-      final String size = notifier.distanceText(difference);
-      value = notifier.isShownAsZero(difference)
-          ? l10n.onPlan
-          : difference > 0
-          ? l10n.weightAbove(weight: size)
-          : l10n.weightBelow(weight: size);
-    }
-    return (title: l10n.comparedWithPlan, value: value, onTap: openGoal);
+    return (
+      title: l10n.comparedWithPlan,
+      value: planned == null
+          ? l10n.setTargetDate
+          : notifier.comparedText(l10n, summary.weight!, planned) ??
+                l10n.onPlan,
+      onTap: openGoal,
+    );
   }
 
   _RowContent _goalDate() {
     final TargetRange? range = notifier.effectiveTargetRange;
-    final Duration? left = stats.timeToTargetRange(range);
-    final String value;
-    if (range == null) {
-      value = l10n.setGoal;
-    } else if (left == null) {
-      value = l10n.notAtThisPace;
-    } else if (left.isNegative) {
-      value = l10n.reached;
-    } else {
-      value = l10n.aroundDay(day: words.day(summary.today.add(left)));
-    }
-    return (title: l10n.goalDate, value: value, onTap: openGoal);
+    return (
+      title: l10n.goalDate,
+      value: range == null
+          ? l10n.setGoal
+          : stats.forecastTo(range)!.text(l10n, words),
+      onTap: openGoal,
+    );
   }
 
-  static const int _daysOfMonthChange = 30;
-
   String _monthChange() {
-    final double? change = stats.deltaWeightLastMonth;
-    final int diaryDays = daysBetween(stats.db.firstDate, summary.today);
-    // Before the first entry the curve only leads in.
-    return change == null || diaryDays < _daysOfMonthChange
-        ? l10n.notEnoughEntries
-        : notifier.changeText(change);
+    final double? change = stats.changeOverDays(StatsRange.lastMonth.days!);
+    return change == null ? l10n.notEnoughEntries : notifier.changeText(change);
   }
 
   _RowContent _extremes() {
-    final bool isTrend = notifier.statsUseInterpolation;
+    final bool isTrend = notifier.statsShowTrend;
     final double highest =
         (isTrend
                 ? stats.globalMaxInterpolatedWeightDate

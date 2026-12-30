@@ -11,7 +11,7 @@ class CalendarMonth extends StatelessWidget {
   const CalendarMonth({
     required this.month,
     required this.selected,
-    required this.today,
+    required this.isEnabled,
     required this.hasEntry,
     required this.onSelected,
     super.key,
@@ -23,11 +23,11 @@ class CalendarMonth extends StatelessWidget {
   /// The chosen day, which may be of another month.
   final DateTime selected;
 
-  /// The last day that can be chosen.
-  final DateTime today;
+  /// Whether a day can be chosen.
+  final bool Function(DateTime day) isEnabled;
 
-  /// Whether a day of the month has an entry.
-  final bool Function(int day) hasEntry;
+  /// Whether a day has an entry.
+  final bool Function(DateTime day) hasEntry;
 
   /// Called with the day that was tapped.
   final ValueChanged<DateTime> onSelected;
@@ -107,8 +107,8 @@ class _Day extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final ColorScheme colors = theme.colorScheme;
     final bool isSelected = date.sameDay(calendar.selected);
-    final bool isEnabled = !date.isAfter(calendar.today);
-    final bool hasEntry = calendar.hasEntry(date.day);
+    final bool isEnabled = calendar.isEnabled(date);
+    final bool hasEntry = calendar.hasEntry(date);
     final String name = DateWords.of(context).day(date);
     return Semantics(
       button: true,

@@ -63,11 +63,14 @@ class BigNumber extends StatelessWidget {
         fit: BoxFit.scaleDown,
         alignment: AlignmentDirectional.centerStart,
         child: Transform.translate(
+          // From right to left, the unit is at the margin.
           offset: Directionality.of(context) == TextDirection.ltr
               ? Offset(-size.opticalInset, 0)
-              : Offset(size.opticalInset, 0),
+              : Offset.zero,
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            // A number goes before its unit in every language.
+            textDirection: TextDirection.ltr,
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             spacing: size.unitGap,

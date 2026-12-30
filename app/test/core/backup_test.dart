@@ -78,12 +78,27 @@ void main() {
           '"date": "2024-06-08T06:00:00.000", "weight_kg": 64.5, '
           '"note": "After breakfast"}]}]}';
 
-      final int added = await MeasurementDatabase().insertMeasurementList(
+      final int? added = await MeasurementDatabase().insertMeasurementList(
         Backup.parse(backup).measurements,
       );
 
       expect(added, 0);
       expect(box.values.single.note, 'After breakfast');
+    });
+
+    test('a failed import changes nothing', () async {
+      await box.add(Measurement(weight: 75.0, date: DateTime(2024, 1, 1)));
+      final MeasurementDatabase database = MeasurementDatabase();
+      await database.reinit();
+      await box.close();
+
+      final int? added = await database.insertMeasurementList(<Measurement>[
+        Measurement(weight: 74.0, date: DateTime(2024, 1, 2)),
+      ]);
+
+      expect(added, isNull);
+      box = await Hive.openBox<Measurement>('measurements_test');
+      expect(box.values.single.weight, 75.0);
     });
 
     test('reads back the exported measurements and settings', () async {

@@ -29,10 +29,7 @@ Future<void> deleteEntry(BuildContext context, SortedMeasurement entry) async {
   }
   showAppMessage(
     lasting,
-    text: lasting.l10n.deletedWeight(
-      weight: _weightOf(lasting, entry),
-      day: DateWords.of(lasting, listen: false).day(entry.measurement.date),
-    ),
+    text: _deletedText(lasting, entry),
     actionLabel: lasting.l10n.undo,
     onAction: () =>
         _undo(lasting, MeasurementDatabase().restoreMeasurement(entry)),
@@ -47,7 +44,10 @@ void showSaved(
   SortedMeasurement? previous,
 }) => showAppMessage(
   context,
-  text: context.l10n.savedWeight(weight: _weightOf(context, entry)),
+  text: switch (_weightOf(context, entry)) {
+    final String weight => context.l10n.savedWeight(weight: weight),
+    null => context.l10n.savedEntry,
+  },
   actionLabel: context.l10n.undo,
   onAction: () => _undo(
     context,
@@ -65,10 +65,7 @@ void showDuplicate(
   required String note,
 }) => showAppMessage(
   context,
-  text: context.l10n.alreadyLogged(
-    weight: _weightOf(context, entry),
-    time: TimeOfDay.fromDateTime(entry.measurement.date).format(context),
-  ),
+  text: _duplicateText(context, entry),
   actionLabel: context.l10n.editIt,
   onAction: () => showEditSheet(context, entry, draftNote: note),
 );
@@ -83,8 +80,37 @@ Future<void> _undo(BuildContext context, Future<bool> action) async {
   }
 }
 
-String _weightOf(BuildContext context, SortedMeasurement entry) =>
-    Provider.of<TraleNotifier>(
-      context,
-      listen: false,
-    ).weightText(entry.measurement.weight);
+String _deletedText(BuildContext context, SortedMeasurement entry) {
+  final String day = DateWords.of(
+    context,
+    listen: false,
+  ).day(entry.measurement.date);
+  return switch (_weightOf(context, entry)) {
+    final String weight => context.l10n.deletedWeight(weight: weight, day: day),
+    null => context.l10n.deletedEntry(day: day),
+  };
+}
+
+String _duplicateText(BuildContext context, SortedMeasurement entry) {
+  final String time = TimeOfDay.fromDateTime(
+    entry.measurement.date,
+  ).format(context);
+  return switch (_weightOf(context, entry)) {
+    final String weight => context.l10n.alreadyLogged(
+      weight: weight,
+      time: time,
+    ),
+    null => context.l10n.alreadyLoggedEntry(time: time),
+  };
+}
+
+/// The weight of [entry], null where scale readings are hidden.
+String? _weightOf(BuildContext context, SortedMeasurement entry) {
+  final TraleNotifier notifier = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  );
+  return notifier.trendOnly
+      ? null
+      : notifier.weightText(entry.measurement.weight);
+}

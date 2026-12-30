@@ -86,6 +86,15 @@ abstract final class AppLayout {
   /// Side of a chevron.
   static const double chevronSize = 16;
 
+  /// Side of the colour of a palette.
+  static const double swatchSize = 36;
+
+  /// Side of the icon of the app on the page about it.
+  static const double appIconSize = 64;
+
+  /// Width of the list of the settings beside their page.
+  static const double settingsListWidth = 360;
+
   /// Width of a hairline.
   static const double hairline = 1;
 
@@ -271,6 +280,64 @@ abstract final class ChartLayout {
 
   /// Least the weights of the chart cover, in kg.
   static const double minSpanKg = 2;
+
+  /// Height of the chart above the settings it shows.
+  static const double previewHeight = 210;
+
+  /// Smallest height of the window, relative to that chart, that keeps it in
+  /// view while the settings scroll.
+  static const double pinnedPreviewRatio = 3;
+
+  /// How far the grid goes on after the last day, before its numbers.
+  static const double axisInset = 14;
+
+  /// Gap between the grid and its numbers.
+  static const double axisGap = 8;
+
+  /// Least distance of two lines of a grid with numbers.
+  static const double minAxisSpacing = 44;
+
+  /// Opacity of the range readings are expected in.
+  static const double bandOpacity = 0.7;
+
+  /// Opacity of every other stripe between the lines of the grid.
+  static const double stripeOpacity = 0.6;
+
+  /// Width of the line at the chosen day.
+  static const double selectionWidth = 1.5;
+
+  /// Size of a mark of the legend.
+  static const Size legendMark = Size(18, 4);
+
+  /// Height of the bars of the weekdays above and below their line.
+  static const double weekdayBarHeight = 34;
+
+  /// Share of its column that the bar of a weekday is wide.
+  static const double weekdayBarWidth = 0.5;
+}
+
+/// Sizes of the ruler from the start to the goal.
+abstract final class GoalLayout {
+  /// Height of the ruler.
+  static const double height = 320;
+
+  /// Length of a tick, and of one at a round number.
+  static const ({double minor, double major}) tickLengths = (
+    minor: 14,
+    major: 30,
+  );
+
+  /// Width of the bar along the way that is covered.
+  static const double barWidth = 4;
+
+  /// How far the line of the trend begins before the ruler.
+  static const double lineOverhang = 8;
+
+  /// Distance of the marks from the start of the ruler.
+  static const double markInset = 38;
+
+  /// Side of the icon of a mark.
+  static const double markSize = 20;
 }
 
 /// Durations of animations.
@@ -283,6 +350,9 @@ abstract final class AppMotion {
 
   /// A sheet closing.
   static const Duration sheetClose = Duration(milliseconds: 200);
+
+  /// How long a button that cannot be undone waits before it reacts.
+  static const Duration dangerDelay = Duration(seconds: 1);
 
   /// How long a message with a way back stays.
   static const Duration message = Duration(seconds: 8);

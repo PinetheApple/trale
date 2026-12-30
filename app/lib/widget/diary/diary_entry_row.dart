@@ -86,7 +86,8 @@ class DiaryEntryRow extends StatelessWidget {
               child: item.isFirstOfDay || query != null ? _day(context) : null,
             ),
             Expanded(child: _text(context)),
-            _weight(context),
+            if (!Provider.of<TraleNotifier>(context).trendOnly)
+              _weight(context),
           ],
         ),
       ),

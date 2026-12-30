@@ -85,6 +85,24 @@ void main() {
     },
   );
 
+  test('a pause leaves out the reminders before it ends', () async {
+    final DateTime now = DateTime.now();
+    final DateTime end = DateTime(now.year, now.month, now.day + 14);
+    await seedPrefs(<String, Object>{
+      'qp_reminderEnabled': true,
+      'qp_reminderDays': '1,4',
+      'remindersPausedUntil': end.toIso8601String(),
+    });
+
+    await reschedule();
+
+    expect(service.armed, isNotEmpty);
+    for (final QPReminder reminder in service.armed) {
+      expect(reminder.scheduledFor.isBefore(end), isFalse);
+      expect(reminder.repeat, QPReminderRepeat.once);
+    }
+  });
+
   test('drops the ids of pre-registry builds once', () async {
     await seedPrefs(<String, Object>{'qp_reminderEnabled': false});
 

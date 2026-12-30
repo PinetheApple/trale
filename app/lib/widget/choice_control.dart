@@ -21,11 +21,15 @@ class SegmentedControl<T> extends StatelessWidget {
   /// Name of an option.
   final String Function(T option) labelOf;
 
-  /// Called with the option that was tapped.
-  final ValueChanged<T> onSelected;
+  /// Called with the option that was tapped; null while none can be chosen.
+  final ValueChanged<T>? onSelected;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => onSelected == null
+      ? Opacity(opacity: AppLayout.disabledOpacity, child: _bar(context))
+      : _bar(context);
+
+  Widget _bar(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
     return Material(
       color: colors.surfaceContainerHighest,
@@ -52,7 +56,7 @@ class SegmentedControl<T> extends StatelessWidget {
       active: active,
       label: labelOf(option),
       color: colors.onSurface,
-      onTap: () => onSelected(option),
+      onTap: onSelected == null ? null : () => onSelected!(option),
       decoration: ShapeDecoration(
         color: active ? colors.surfaceContainerLow : null,
         shape: RoundedRectangleBorder(
@@ -143,13 +147,14 @@ class _Choice extends StatelessWidget {
   final String? semanticsLabel;
   final Color color;
   final ShapeDecoration decoration;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final TextTheme text = Theme.of(context).textTheme;
     return Semantics(
       button: true,
+      enabled: onTap != null,
       selected: active,
       inMutuallyExclusiveGroup: true,
       child: Ink(

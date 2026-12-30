@@ -3,23 +3,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
-import 'package:trale/core/changelog.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/pages/changelog_page.dart';
 import 'package:trale/pages/diary_screen.dart';
 import 'package:trale/pages/settings_overview.dart';
-import 'package:trale/pages/stat_screen.dart';
 import 'package:trale/pages/today_screen.dart';
+import 'package:trale/pages/trends_screen.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_header.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_navigation.dart';
-import 'package:trale/widget/github_star_banner.dart';
-import 'package:trale/widget/io_widgets.dart';
+import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/log/log_sheet.dart';
+import 'package:trale/widget/settings/backup_actions.dart';
 
 /// The pages of the navigation.
 enum HomePage {
@@ -46,6 +46,9 @@ class Home extends StatefulWidget {
 class HomeState extends State<Home> with WidgetsBindingObserver {
   // Keeps the diary as it is while it moves between a page and a pane.
   final GlobalKey<DiaryScreenState> _diaryKey = GlobalKey<DiaryScreenState>();
+
+  // Keeps the chosen day when the window becomes wide.
+  final GlobalKey _trendsKey = GlobalKey();
 
   HomePage _page = HomePage.today;
 
@@ -108,11 +111,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     }
     if (Preferences().showChangelog) {
       Preferences().showChangelog = false;
-      showQPChangelog(
-        context,
-        changelog,
-        headerWidget: const GithubStarBanner(),
-      );
+      openPage(context, const ChangelogPage());
     }
     final TraleNotifier notifier = Provider.of<TraleNotifier>(
       context,
@@ -182,7 +181,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
         }
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: _overlayStyle(context),
+        value: overlayStyleOf(context),
         child: Scaffold(
           bottomNavigationBar: hasRail ? null : _bar(context),
           body: hasRail
@@ -198,23 +197,10 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     );
   }
 
-  /// Icons of the status bar that show on the page, as there is no app bar.
-  SystemUiOverlayStyle _overlayStyle(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.light
-      ? SystemUiOverlayStyle.dark
-      : SystemUiOverlayStyle.light;
-
   Widget _content(HomePage page, {required bool hasPane}) => switch (page) {
     HomePage.today => hasPane ? _todayWithDiary() : _column(_todayScreen()),
-    HomePage.trends => Column(
-      children: <Widget>[
-        AppHeader(
-          title: context.l10n.navTrends,
-          actions: <Widget>[_profileButton()],
-        ),
-        Expanded(child: StatsScreen(onLog: _log)),
-      ],
-    ),
+    HomePage.trends =>
+      hasPane ? _trends(hasPane: true) : _column(_trends(hasPane: false)),
     // On Today, the pane has it.
     HomePage.diary =>
       hasPane && _page == HomePage.today
@@ -250,6 +236,14 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     onOpenDay: openDay,
     onOpenTrends: () => open(HomePage.trends),
     profileButton: hasProfile ? _profileButton() : null,
+  );
+
+  Widget _trends({required bool hasPane}) => TrendsScreen(
+    key: _trendsKey,
+    today: _today,
+    onOpenDay: openDay,
+    hasPane: hasPane,
+    profileButton: _profileButton(),
   );
 
   Widget _diary() => DiaryScreen(

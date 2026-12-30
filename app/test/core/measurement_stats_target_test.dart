@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trale/core/date_words.dart';
+import 'package:trale/core/forecast.dart';
+import 'package:trale/core/goal_plan.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
@@ -51,10 +54,7 @@ void main() {
 
     final TargetRange range = WeightGoal.maintain.range(75);
 
-    expect(
-      MeasurementStats().timeToTargetRange(range),
-      const Duration(days: -1),
-    );
+    expect(MeasurementStats().forecastTo(range), isA<ForecastReached>());
     expect(MeasurementStats().daysInTargetRange(range), 1);
   });
 
@@ -130,11 +130,13 @@ void main() {
       ),
     );
 
-    final List<double?> deviation = MeasurementStats().weekdayDeviation;
+    final List<WeekdayDeviation> deviation =
+        MeasurementStats().weekdayDeviation;
 
-    expect(deviation.first, greaterThan(0.5));
-    for (final double? other in deviation.skip(1)) {
-      expect(other, lessThan(0));
+    expect(deviation.first.mean, greaterThan(0.5));
+    expect(deviation.first.days, 12);
+    for (final WeekdayDeviation other in deviation.skip(1)) {
+      expect(other.mean, lessThan(0));
     }
   });
 
@@ -156,6 +158,27 @@ void main() {
       expect(DateUtils.isSameDay(highest, first), isTrue, reason: range.name);
       expect(MeasurementStats().totalChange, lessThan(0), reason: range.name);
     }
+  });
+
+  test('the last month leaves out older entries', () async {
+    await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements(
+        (int daysAgo) => daysAgo > 30 ? 90 : 80,
+        days: 60,
+      ),
+    );
+    Preferences().statsRange = StatsRange.lastMonth;
+    MeasurementStats().reinit();
+
+    expect(MeasurementStats().nMeasurements, 31);
+    expect(MeasurementStats().maxWeightDate.weight, 80);
+    expect(
+      DateUtils.isSameDay(
+        MeasurementStats().fromDate,
+        dayAfter(DateTime.now(), -30),
+      ),
+      isTrue,
+    );
   });
 
   test('the range stats end today, not with the forecast', () async {

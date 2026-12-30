@@ -16,31 +16,36 @@ import 'package:trale/core/weight_typo.dart';
 import 'package:trale/theme/app_component_themes.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_sheet.dart';
-import 'package:trale/widget/big_number.dart';
 import 'package:trale/widget/log/change_row.dart';
 import 'package:trale/widget/log/day_sheet.dart';
 import 'package:trale/widget/log/entry_actions.dart';
 import 'package:trale/widget/log/note_field.dart';
 import 'package:trale/widget/log/typo_question.dart';
-import 'package:trale/widget/log/weight_keypad.dart';
-import 'package:trale/widget/ruler/horizontal_ruler.dart';
+import 'package:trale/widget/log/weight_editor.dart';
 import 'package:trale/widget/ruler/ruler_grid.dart';
-import 'package:trale/widget/ruler/ruler_step_buttons.dart';
 import 'package:trale/widget/weight_texts.dart';
 
 /// Opens the sheet to log a weight, starting at the last one.
-Future<void> showLogSheet(BuildContext context) {
-  final List<SortedMeasurement> entries =
-      MeasurementDatabase().sortedMeasurements;
-  return showAppSheet<void>(
-    context: context,
-    builder: (_) => LogSheet(
-      weight:
-          entries.firstOrNull?.measurement.weight ??
-          Preferences().defaultUserWeight,
-      date: DateTime.now(),
+Future<void> showLogSheet(BuildContext context) => showAppSheet<void>(
+  context: context,
+  builder: (_) => LogSheet(
+    weight: _startWeight(
+      isTrendOnly: Provider.of<TraleNotifier>(context, listen: false).trendOnly,
     ),
-  );
+    date: DateTime.now(),
+  ),
+);
+
+/// The last weight in kg, or the trend on its day where readings are hidden.
+double _startWeight({required bool isTrendOnly}) {
+  final Measurement? last =
+      MeasurementDatabase().sortedMeasurements.firstOrNull?.measurement;
+  if (last == null) {
+    return Preferences().defaultUserWeight;
+  }
+  return isTrendOnly
+      ? MeasurementInterpolation().interpolationForDay(last.date)!
+      : last.weight;
 }
 
 /// Opens the sheet to change or delete [entry].
@@ -131,15 +136,14 @@ class _LogSheetState extends State<LogSheet> {
     return closest?.measurement.weight;
   }
 
-  /// The trend on the chosen day in the unit of the user, if there is one.
+  /// The trend in kg on the chosen day, if there is one.
   double? get _trend {
     final List<SortedMeasurement> entries =
         MeasurementDatabase().sortedMeasurements;
     if (daysWithEntries(entries) < trendFirstDays) {
       return null;
     }
-    final double? trend = MeasurementInterpolation().interpolationForDay(_date);
-    return trend == null ? null : trend / _scaling;
+    return MeasurementInterpolation().interpolationForDay(_date);
   }
 
   bool get _canSave => !_isSaving && _weight > 0 && _input?.text != '';
@@ -148,39 +152,6 @@ class _LogSheetState extends State<LogSheet> {
   void dispose() {
     _note.dispose();
     super.dispose();
-  }
-
-  void _setWeight(double inUnit) => setState(() {
-    _weight = inUnit * _scaling;
-    _typo = null;
-  });
-
-  void _toggleKeypad() {
-    FocusScope.of(context).unfocus();
-    setState(() {
-      _input = _input != null
-          ? null
-          : WeightInput.startingAt(
-              _grid.format(_weight / _scaling),
-              integerDigits: (maxWeightKg / _scaling).floor().toString().length,
-              decimals: _grid.decimals,
-            );
-    });
-  }
-
-  void _onTyped(WeightInput input) {
-    final double? value = _notifier.unit.parseWeight(
-      input.text,
-      _notifier.unitPrecision,
-      grid: _grid.ticksPerStep,
-    );
-    setState(() {
-      _input = input;
-      _typo = null;
-      if (value != null) {
-        _weight = value * _scaling;
-      }
-    });
   }
 
   Future<void> _changeDate() async {
@@ -263,17 +234,27 @@ class _LogSheetState extends State<LogSheet> {
             value: _dateText(context),
             onTap: _changeDate,
           ),
-          _number(context),
-          if (_input case final WeightInput input)
+          WeightEditor(
+            weight: _weight,
+            input: _input,
+            trend: _trend,
+            semanticLabel: l10n.weight,
+            onWeight: (double weight) => setState(() {
+              _weight = weight;
+              _typo = null;
+            }),
+            onInput: (WeightInput? input) => setState(() {
+              _input = input;
+              _typo = null;
+            }),
+          ),
+          if (_input == null)
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppLayout.spaceLg,
-                vertical: AppLayout.spaceSm,
               ),
-              child: WeightKeypad(input: input, onChanged: _onTyped),
-            )
-          else
-            ..._rulerAndNote(context),
+              child: NoteField(controller: _note, autofocus: widget.focusNote),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppLayout.spaceLg,
@@ -298,80 +279,12 @@ class _LogSheetState extends State<LogSheet> {
           );
   }
 
-  Widget _number(BuildContext context) {
-    final WeightInput? input = _input;
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        onTapHint: input == null
-            ? context.l10n.typeWeight
-            : context.l10n.useRuler,
-        child: InkWell(
-          onTap: _toggleKeypad,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppLayout.spaceLg),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: AppLayout.innerRadius,
-              children: <Widget>[
-                Flexible(
-                  child: BigNumber(
-                    value: input?.text ?? _grid.format(_weight / _scaling),
-                    unit: _notifier.unit.name,
-                    size: BigNumberSize.medium,
-                    showCaret: input != null,
-                  ),
-                ),
-                if (input == null)
-                  Icon(
-                    PhosphorIconsRegular.pencilSimple,
-                    size: AppLayout.iconSize,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _rulerAndNote(BuildContext context) => <Widget>[
-    const SizedBox(height: AppLayout.spaceSm),
-    HorizontalRuler(
-      value: _weight / _scaling,
-      grid: _grid,
-      trend: _trend,
-      semanticLabel: context.l10n.weight,
-      formatValue: (double value) => _notifier.weightText(value * _scaling),
-      onChanged: _setWeight,
-    ),
-    Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppLayout.spaceLg,
-        AppLayout.spaceXs,
-        AppLayout.spaceLg,
-        AppLayout.spaceMd,
-      ),
-      child: RulerStepButtons(
-        value: _weight / _scaling,
-        grid: _grid,
-        onStep: (int ticks) =>
-            _setWeight(_grid.step(_weight / _scaling, ticks)),
-      ),
-    ),
-    Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppLayout.spaceLg),
-      child: NoteField(controller: _note, autofocus: widget.focusNote),
-    ),
-  ];
-
   Widget _footer(BuildContext context) {
     if (_typo case final WeightTypo typo) {
       return TypoQuestion(
         weight: _weight,
         typo: typo,
-        reference: _reference,
+        reference: _notifier.trendOnly ? null : _reference,
         notifier: _notifier,
         onKeep: _isSaving ? null : () => _store(_weight),
         onUse: _useSuggestion,

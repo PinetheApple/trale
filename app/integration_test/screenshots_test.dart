@@ -40,17 +40,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/palette.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/main.dart' as app;
 import 'package:trale/pages/home.dart';
-import 'package:trale/pages/settings_chart.dart';
+import 'package:trale/pages/settings_appearance.dart';
 import 'package:trale/pages/settings_overview.dart';
 import 'package:trale/pages/settings_profile.dart';
 import 'package:trale/pages/settings_reminder.dart';
-import 'package:trale/pages/settings_theme.dart';
+import 'package:trale/pages/settings_trend.dart';
 import 'package:trale/widget/app_navigation.dart';
 import 'package:trale/widget/log/log_sheet.dart';
 
@@ -66,7 +66,7 @@ const Set<String> _formFactors = <String>{'phone', 'foldable', 'tablet'};
 /// Comma-separated palette names to sweep, overridable with
 /// `--dart-define=SCREENSHOT_THEMES=...`.
 ///
-/// [QPCustomTheme.system] is deliberately not a sensible entry: it resolves to
+/// [Palette.system] is deliberately not a sensible entry: it resolves to
 /// the device's dynamic colour (or black), which is not reproducible.
 const String _themeNames = String.fromEnvironment(
   'SCREENSHOT_THEMES',
@@ -74,22 +74,22 @@ const String _themeNames = String.fromEnvironment(
 );
 
 /// Parses [_themeNames], skipping unknown entries.
-List<QPCustomTheme> _parseThemes() {
-  final List<QPCustomTheme> themes = <QPCustomTheme>[];
+List<Palette> _parseThemes() {
+  final List<Palette> themes = <Palette>[];
   for (final String name in _themeNames.split(',')) {
-    final QPCustomTheme? theme = name.trim().toQPCustomTheme();
-    if (theme != null && theme != QPCustomTheme.system) {
+    final Palette? theme = name.trim().toPalette();
+    if (theme != null && theme != Palette.system) {
       themes.add(theme);
     }
   }
-  return themes.isEmpty ? <QPCustomTheme>[QPCustomTheme.water] : themes;
+  return themes.isEmpty ? <Palette>[Palette.water] : themes;
 }
 
 void main() {
   final IntegrationTestWidgetsFlutterBinding binding =
       IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  final List<QPCustomTheme> themes = _parseThemes();
+  final List<Palette> themes = _parseThemes();
 
   /// Waits for the app to fully reach the Home screen (its navigation bar or
   /// rail visible).
@@ -238,12 +238,8 @@ void main() {
       await shoot(name);
     }
 
-    /// Pushes [page], runs [then] on it, captures it, then pops back to Home.
-    Future<void> capturePage(
-      String name,
-      Widget page, [
-      VoidCallback? then,
-    ]) async {
+    /// Pushes [page], captures it, then pops back to Home.
+    Future<void> capturePage(String name, Widget page) async {
       await live(
         const Duration(seconds: 3),
         () => unawaited(
@@ -252,17 +248,9 @@ void main() {
           ).push<void>(MaterialPageRoute<void>(builder: (_) => page)),
         ),
       );
-      if (then != null) {
-        await live(const Duration(seconds: 3), then);
-      }
       await shoot(name);
       await live(const Duration(seconds: 2), () => Navigator.of(ctx).pop());
     }
-
-    /// Shows the settings page of the tile titled [title] beside the list.
-    void openSetting(String title) => tester
-        .widget<ListTile>(find.widgetWithText(QPGroupedListTile, title).first)
-        .onTap!();
 
     /// Opens a sheet via [open], captures it, then closes it without saving.
     Future<void> captureSheet(String name, Future<void> Function() open) async {
@@ -272,7 +260,7 @@ void main() {
     }
 
     for (int i = 0; i < themes.length; i++) {
-      final QPCustomTheme theme = themes[i];
+      final Palette theme = themes[i];
 
       // Each theme gets its own persona, cycling when more themes than
       // personas are requested.  Re-applying the first persona on the first
@@ -284,7 +272,7 @@ void main() {
         ThemeMode.dark,
       ]) {
         await live(const Duration(seconds: 3), () {
-          notifier.theme = theme;
+          notifier.palette = theme;
           notifier.themeMode = mode;
         });
 
@@ -304,22 +292,23 @@ void main() {
         if (wide) {
           await capturePage(
             '$dir/07_theme',
-            const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.theme),
+            const SettingsOverviewPage(
+              initialSection: SettingsSection.appearance,
+            ),
           );
           await capturePage(
             '$dir/08_chart',
-            const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.trendAndChart),
+            const SettingsOverviewPage(initialSection: SettingsSection.trend),
           );
           await capturePage(
             '$dir/09_reminder',
-            const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.reminderTitle),
+            const SettingsOverviewPage(
+              initialSection: SettingsSection.reminders,
+            ),
           );
         } else {
-          await capturePage('$dir/07_theme', const ThemeSettingsPage());
-          await capturePage('$dir/08_chart', const ChartSettingsPage());
+          await capturePage('$dir/07_theme', const AppearanceSettingsPage());
+          await capturePage('$dir/08_chart', const TrendSettingsPage());
           await capturePage('$dir/09_reminder', const ReminderSettingsPage());
         }
       }

@@ -1,5 +1,4 @@
 import 'package:trale/core/constants.dart';
-import 'package:trale/core/measurement.dart';
 import 'package:trale/core/unit_precision.dart';
 
 /// Units of weight measurements
@@ -37,15 +36,6 @@ extension TraleUnitExtension on TraleUnit {
     TraleUnit.lb: 1,
   }[this]!;
 
-  /// convert weight of measurement to string
-  String measurementToString(
-    Measurement m,
-    TraleUnitPrecision tup, {
-    bool showUnit = true,
-  }) {
-    return weightToString(m.weight, tup, showUnit: showUnit);
-  }
-
   /// weight given in kg to string; [trailingZeros] keeps the zeros that end
   /// its decimals
   String weightToString(
@@ -66,8 +56,12 @@ extension TraleUnitExtension on TraleUnit {
   }
 
   /// change of a weight given in kg to string, with its sign
-  String changeToString(double change, TraleUnitPrecision tup) {
-    final String size = distanceToString(change, tup);
+  String changeToString(
+    double change,
+    TraleUnitPrecision tup, {
+    bool showUnit = true,
+  }) {
+    final String size = distanceToString(change, tup, showUnit: showUnit);
     if (isShownAsZero(change, tup)) {
       return size;
     }
@@ -77,8 +71,13 @@ extension TraleUnitExtension on TraleUnit {
   /// size of a difference between weights given in kg to string
   ///
   /// Not snapped to the steps of [tup], which are coarse for small changes.
-  String distanceToString(double difference, TraleUnitPrecision tup) =>
-      '${(difference.abs() / scaling).toStringAsFixed(decimals(tup))} $name';
+  String distanceToString(
+    double difference,
+    TraleUnitPrecision tup, {
+    bool showUnit = true,
+  }) =>
+      (difference.abs() / scaling).toStringAsFixed(decimals(tup)) +
+      (showUnit ? ' $name' : '');
 
   /// whether a difference between weights given in kg is written as zero
   bool isShownAsZero(double difference, TraleUnitPrecision tup) =>
@@ -86,10 +85,6 @@ extension TraleUnitExtension on TraleUnit {
         (difference.abs() / scaling).toStringAsFixed(decimals(tup)),
       ) ==
       0;
-
-  /// target of the maintain goal given in kg to string, with its tolerance
-  String maintainTargetToString(double target, TraleUnitPrecision tup) =>
-      '${weightToString(target, tup)} ± ${(maintainTolerance * 100).round()}%';
 
   /// round double to given precision
   double doubleToPrecision(double val, TraleUnitPrecision tup) {

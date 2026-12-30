@@ -1,66 +1,70 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:trale/core/date_words.dart';
 import 'package:trale/core/preferences.dart';
-import 'package:trale/l10n-gen/app_localizations.dart';
 
-/// Enum with all available ranges used for the statistics page
+/// Periods the statistics can cover.
 enum StatsRange {
-  /// all
+  /// All entries.
   all,
 
-  /// set date
+  /// Since the goal was set.
   sinceTarget,
 
-  /// year
+  /// The last 365 days.
   lastYear,
 
-  /// custom
+  /// From one chosen day to another.
   custom,
+
+  /// The last 30 days.
+  lastMonth,
+
+  /// The last 60 days.
+  lastTwoMonths,
+
+  /// The last 180 days.
+  lastHalfYear,
 }
 
-/// extend stats range
+/// Dates and names of a [StatsRange].
 extension StatsRangeExtension on StatsRange {
-  /// get international name
-  String nameLong(BuildContext context) => <StatsRange, String>{
-    StatsRange.all: AppLocalizations.of(context)!.all,
-    StatsRange.sinceTarget: AppLocalizations.of(context)!.sinceTarget,
-    StatsRange.lastYear: AppLocalizations.of(context)!.lastYear,
-    StatsRange.custom: AppLocalizations.of(context)!.custom,
-  }[this]!;
+  /// Length in days, null for the periods that start on a certain day.
+  int? get days => switch (this) {
+    StatsRange.lastMonth => 30,
+    StatsRange.lastTwoMonths => 60,
+    StatsRange.lastHalfYear => 180,
+    StatsRange.lastYear => 365,
+    StatsRange.all || StatsRange.sinceTarget || StatsRange.custom => null,
+  };
 
-  /// get international name
+  /// First and last day, null where the entries set them.
   ({DateTime? from, DateTime? to}) get dates {
-    if (this == StatsRange.all) {
-      return (from: null, to: null);
-    } else if (this == StatsRange.sinceTarget) {
-      final Preferences prefs = Preferences();
-      final DateTime? setDate = prefs.userTargetWeightSetDate;
-      return (from: setDate, to: null);
-    } else if (this == StatsRange.lastYear) {
-      return (
-        from: DateTime.now().subtract(const Duration(days: 365)),
-        to: DateTime.now(),
-      );
+    if (days case final int days) {
+      return (from: dayAfter(DateTime.now(), -days), to: null);
     }
-    // StatsRange.custom
-
     final Preferences prefs = Preferences();
-    return (from: prefs.statsRangeFrom, to: prefs.statsRangeTo);
+    return switch (this) {
+      StatsRange.sinceTarget => (from: prefs.userTargetWeightSetDate, to: null),
+      StatsRange.custom => (from: prefs.statsRangeFrom, to: prefs.statsRangeTo),
+      _ => (from: null, to: null),
+    };
   }
 
-  /// get string expression
-  String get name => toString().split('.').last;
+  /// The periods to choose from for a diary of [span] days: a year only once
+  /// there are entries to fill it.
+  static List<StatsRange> offered({required int span, required bool hasGoal}) =>
+      <StatsRange>[
+        StatsRange.lastMonth,
+        StatsRange.lastTwoMonths,
+        StatsRange.lastHalfYear,
+        if (span >= StatsRange.lastYear.days!) StatsRange.lastYear,
+        if (hasGoal) StatsRange.sinceTarget,
+        StatsRange.all,
+        StatsRange.custom,
+      ];
 }
 
-/// convert string to stats range
+/// Reads a stored [StatsRange].
 extension StatsRangeParsing on String {
-  /// convert string to stats range
-  StatsRange? toStatsRange() {
-    for (final StatsRange range in StatsRange.values) {
-      if (this == range.name) {
-        return range;
-      }
-    }
-    return null;
-  }
+  /// The range of this name, or null if there is none.
+  StatsRange? toStatsRange() => StatsRange.values.asNameMap()[this];
 }

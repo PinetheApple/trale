@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trale/core/bidi.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/trale_notifier.dart';
@@ -76,7 +77,7 @@ void main() {
       await tester.tap(find.widgetWithText(ElevatedButton, key));
       await tester.pump();
     }
-    await save(tester, 'Save 75.15 kg');
+    await save(tester, 'Save ${isolated('75.15 kg')}');
 
     expect(box.values.last.weight, closeTo(75.15, 1e-9));
   });

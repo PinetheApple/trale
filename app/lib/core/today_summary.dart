@@ -90,7 +90,9 @@ class TodaySummary {
       slopeWeekAgo: ip.slopeAtDay(
         DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
       ),
-      readingToday: last.date.sameDay(today) ? last.weight : null,
+      readingToday: !notifier.trendOnly && last.date.sameDay(today)
+          ? last.weight
+          : null,
       goal: notifier.weightGoal,
       target: notifier.effectiveTargetWeight,
       daysInRange: range == null

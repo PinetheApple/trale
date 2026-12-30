@@ -29,6 +29,28 @@ const double weightRoundingFactor = 1e10;
 /// of body weight per day: 0.005 kg/day at 83 kg.
 const double minSlopeToTarget = 0.00006;
 
+/// Body mass index a target weight must not go below.
+const double minTargetBmi = 18.5;
+
+/// Lowest target weight in kg while the height is not known.
+const double minTargetWithoutHeight = 50;
+
+/// Pace in kg a week a new plan starts with.
+const double defaultPacePerWeek = 0.5;
+
+/// Weeks whose pace a forecast looks back on, at most and at least.
+const int maxForecastWeeks = 8;
+
+/// See [maxForecastWeeks]: fewer do not show how much the pace varies.
+const int minForecastWeeks = 3;
+
+/// Least a forecast lets the pace vary, as a fraction of it: even a steady
+/// diary does not promise a day.
+const double minPaceSpread = 0.1;
+
+/// Days beyond which a forecast says nothing: two years.
+const int maxForecastDays = 730;
+
 /// Median gap in days between measurements from which a diary is read as
 /// sparse: its rate is then the tissue trend's level change over
 /// [sparseRateWindowInDays], which such a diary separates better from the
@@ -121,6 +143,16 @@ const String applicationId = 'io.github.pinetheapple.pinetrale';
 /// Source repository of this fork.
 const String repositoryUrl = 'https://github.com/PinetheApple/trale';
 
+/// Privacy policy of this app.
+const String privacyPolicyUrl =
+    '$repositoryUrl/blob/main/docs/privacy_policy.html';
+
+/// Where trale, and with it this app, is translated.
+const String translationUrl = 'https://hosted.weblate.org/engage/trale/';
+
+/// Donations to the developers of trale.
+const String donationUrl = 'https://ko-fi.com/quantumphysique';
+
 /// App name a backup file is marked with; trale's, so its backups import.
 const String backupApp = 'trale';
 
@@ -131,27 +163,6 @@ const int backupVersion = 1;
 ///
 /// Only the field enforces it, so longer notes from a backup stay whole.
 const int maxNoteLength = 200;
-
-/// BMI from which a weight counts as underweight rather than severe (WHO).
-const double bmiUnderweightMin = 17;
-
-/// BMI from which a weight counts as normal (WHO).
-const double bmiNormalMin = 18.5;
-
-/// BMI from which a weight counts as overweight (WHO).
-const double bmiOverweightMin = 25;
-
-/// BMI from which a weight counts as obese (WHO).
-const double bmiObeseMin = 30;
-
-/// Fewest measurements on a weekday for the weekday pattern to show it.
-const int minMeasurementsPerWeekday = 2;
-
-/// Decimals of a trend relative to body weight: a few tenths of a percent.
-const int trendPercentDecimals = 2;
-
-/// Decimals of the measurements per week.
-const int measurementFrequencyDecimals = 2;
 
 /// Days with measurements from which the trend is shown.
 const int trendFirstDays = 3;

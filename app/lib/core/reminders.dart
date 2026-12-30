@@ -32,25 +32,58 @@ Future<void> rescheduleWeightReminders({
   await prefs.loaded;
 
   await _cancelPreRegistryReminders(prefs);
+  final DateTime now = DateTime.now();
+  final DateTime? pausedUntil = prefs.remindersPausedUntil;
+  final bool isPaused = pausedUntil != null && pausedUntil.isAfter(now);
   await QPReminderRegistry().rearm(weightReminderTag, <QPReminderRequest>[
     if (prefs.reminderEnabled)
       for (final int day in prefs.reminderDays)
-        QPReminderRequest(
-          tag: '$weightReminderTag:$day',
-          title: title,
-          body: body,
-          scheduledFor: QPNotificationService.nextWeekdayInstance(
-            day,
-            prefs.reminderHour,
-            prefs.reminderMinute,
+        for (int week = 0; week < (isPaused ? _weeksAfterPause : 1); week++)
+          QPReminderRequest(
+            tag: '$weightReminderTag:$day',
+            title: title,
+            body: body,
+            scheduledFor: _occurrence(
+              prefs,
+              day,
+              from: isPaused ? pausedUntil : now,
+              week: week,
+            ),
+            channel: weightReminderChannel,
+            repeat: isPaused ? QPReminderRepeat.once : QPReminderRepeat.weekly,
+            route: addWeightRoute,
           ),
-          channel: weightReminderChannel,
-          repeat: QPReminderRepeat.weekly,
-          route: addWeightRoute,
-        ),
   ]);
 
   await skipTodaysWeightReminder();
+}
+
+/// Weeks of reminders armed for after a pause.
+///
+/// Android starts a weekly alarm at once, so until the app opens again and
+/// arms the series, single reminders stand in for it.
+const int _weeksAfterPause = 4;
+
+/// The reminder of [weekday] in the given [week] after [from].
+DateTime _occurrence(
+  Preferences prefs,
+  int weekday, {
+  required DateTime from,
+  required int week,
+}) {
+  final DateTime first = QPNotificationService.nextWeekdayInstance(
+    weekday,
+    prefs.reminderHour,
+    prefs.reminderMinute,
+    from: from,
+  );
+  return DateTime(
+    first.year,
+    first.month,
+    first.day + week * DateTime.daysPerWeek,
+    first.hour,
+    first.minute,
+  );
 }
 
 /// Cancels the ids the weekly reminders were armed under before the reminder

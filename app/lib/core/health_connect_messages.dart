@@ -1,4 +1,4 @@
-import 'package:trale/core/health_connect_service.dart';
+import 'package:trale/core/health_connect_result.dart';
 import 'package:trale/l10n-gen/app_localizations.dart';
 
 /// Message describing the outcome of a Health Connect import.

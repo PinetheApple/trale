@@ -3,31 +3,15 @@
     "@backupInterval": {
         "description": "Frequency of backup interval"
     },
-    "factoryResetSubtitle": "Сбросить все настройки и измерения.",
-    "@factoryResetSubtitle": {
-        "description": "Reset all settings and delete all measurements."
-    },
     "version": "Версия",
     "@version": {
         "description": "version"
-    },
-    "dangerzone": "Опасная зона",
-    "@dangerzone": {
-        "description": "Settings which cannot be undone."
-    },
-    "packages": "Пакеты",
-    "@packages": {
-        "description": "packages"
     },
     "looseWeight": "Показывать потерю веса",
     "@looseWeight": {
         "description": "Loose weight switch label."
     },
     "days": "Дни",
-    "dayUnit": "{count, plural, one{день} few{дня} many{дней} other{дня}}",
-    "weekUnit": "{count, plural, one{неделя} few{недели} many{недель} other{недели}}",
-    "monthUnit": "{count, plural, one{месяц} few{месяца} many{месяцев} other{месяца}}",
-    "yearUnit": "{count, plural, one{год} few{года} many{лет} other{года}}",
     "week": "Неделя",
     "month": "Месяц",
     "year": "Год",
@@ -50,14 +34,6 @@
     "backupReminderButton": "Сделать резервную копию сейчас",
     "@backupReminderButton": {
         "description": "Back up now"
-    },
-    "backupSuccess": "Резервная копия успешно экспортирована",
-    "@backupSuccess": {
-        "description": "Back successfully exported"
-    },
-    "lastBackup": "Последняя резервная копия",
-    "@lastBackup": {
-        "description": "Time of last backup"
     },
     "nextBackup": "Время следующей резервной копии",
     "@nextBackup": {
@@ -92,17 +68,9 @@
     "@language": {
         "description": "Language menu item."
     },
-    "defaultLang": "Системный",
-    "@defaultLang": {
-        "description": "System default language."
-    },
     "export": "Экспортировать все измерения",
     "@export": {
         "description": "Export all measurements"
-    },
-    "exportDialog": "Эта функция экспортирует все измерения во внешнюю память (за приложением). Необходимы права на доступ к памяти.",
-    "@exportDialog": {
-        "description": "This will export all measurements to the external storage. Writing permissions are needed."
     },
     "open": "Открыть файл",
     "@open": {
@@ -116,14 +84,6 @@
     "@import": {
         "description": "Import backup."
     },
-    "amoled": "Абсолютно чёрный",
-    "@amoled": {
-        "description": "AMOLED"
-    },
-    "amoledSubtitle": "Изменить цвет фона на глубокий чёрный.",
-    "@amoledSubtitle": {
-        "description": "Change background color to true black for dark mode."
-    },
     "reset": "Заводской сброс приложения",
     "@reset": {
         "description": "Factory reset app."
@@ -132,21 +92,9 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Импорт данных отменён.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Домашний экран",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Да",
-    "@yes": {
-        "description": "yes"
-    },
-    "ok": "ОК",
-    "@ok": {
-        "description": "ok"
     },
     "save": "Сохранить",
     "@save": {
@@ -168,21 +116,10 @@
     "@measurements": {
         "description": "measurements"
     },
-    "sourcecode": "Исходный код",
-    "@sourcecode": {
-        "description": "source code"
-    },
-    "openIssue": "Открыть запрос на GitHub",
-    "@openIssue": {
-        "description": "open issue"
-    },
     "addWeight": "Введите свой вес",
     "@addWeight": {
         "description": "Enter your weight"
     },
-    "enterWeightManually": "Нажмите, чтобы ввести вес",
-    "decreaseWeight": "Уменьшить вес",
-    "increaseWeight": "Увеличить вес",
     "interpolation": "Интерполяция",
     "@interpolation": {
         "description": "interpolation"
@@ -199,41 +136,9 @@
     "@strong": {
         "description": "strong interpolation"
     },
-    "welcome": "Добро пожаловать",
-    "@welcome": {
-        "description": "welcome"
-    },
     "targetWeight": "Целевой вес",
     "@targetWeight": {
         "description": "Your target weight."
-    },
-    "addTargetWeight": "Добавить целевой вес",
-    "@addTargetWeight": {
-        "description": "Press to add a target weight."
-    },
-    "intro1": "Нажмите",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "faq_q1": "Этой возможности пока что нет. Когда её наконец уже доделают?",
-    "@faq_q1": {
-        "description": "The feature/function X is missing. When will it be implemented?"
-    },
-    "faq_q2": "Могу ли я ещё раз увидеть вступительный экран?",
-    "@faq_q2": {
-        "description": "Can I see once again the intro/onboarding screen?"
-    },
-    "faq_a2": "Конечно же! Просто нажмите иконку ниже.",
-    "@faq_a2": {
-        "description": "Yes for sure! Simple press the icon below."
-    },
-    "faq_a2_widget": "Вернуться на главный экран",
-    "@faq_a2_widget": {
-        "description": "Return to onboarding screen"
-    },
-    "faq_q3": "Что показывает иконка приложения?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
     },
     "edit": "Редактировать",
     "@edit": {
@@ -271,25 +176,9 @@
     "@mean": {
         "description": "The mathematical quantity (arithmetic mean)"
     },
-    "achievements": "Достижения",
-    "@achievements": {
-        "description": "achievements"
-    },
     "gainWeight": "Показывать набор веса",
     "@gainWeight": {
         "description": "Gain weight switch label."
-    },
-    "looseWeightSubtitle": "Переключиться между показом потери или набора веса",
-    "@looseWeightSubtitle": {
-        "description": "Switching between loosing or gaining weight."
-    },
-    "tpl": "Лицензии 3 сторон",
-    "@tpl": {
-        "description": "third-party licences"
-    },
-    "importDialog": "Включить все измерения в текущую базу данных. Эта операция не отменяема!",
-    "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
     },
     "weekly": "Еженедельно",
     "@weekly": {
@@ -315,61 +204,13 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "importSubtitle": "Импортировать измерения из .txt .",
-    "@importSubtitle": {
-        "description": "Import measurements from txt backup file."
-    },
     "loading": "Загрузка",
     "@loading": {
         "description": "loading"
     },
-    "onBoarding2": "Выберите одну из шести тем для персонализации приложения. Какая бы вам подошла?",
-    "@onBoarding2": {
-        "description": "Text of 2nd onBoarding screen."
-    },
-    "onBoarding3": "Спасибо за то, что попробовали наше приложение. 🙂\n\nЕсли вам оно понравилось, мы были бы очень рады вашему отзыву или же помощи проекту на Github. Взамен мы предостерегаем вас от назойливых реклам.",
-    "@onBoarding3": {
-        "description": "Text of 3rd onBoarding screen."
-    },
-    "targetWeightMotivation": "Ставить цель для веса - очень важный этап для правильного пути. Если у вас есть цель, у вас есть больше мотивации для ее достижения.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
-    "targetWeightShort": "Цель",
-    "@targetWeightShort": {
-        "description": "Short label to show for indicating target weight in line chart."
-    },
-    "addUserName": "Как мы должны Вас называть?",
-    "@addUserName": {
-        "description": "How shall we call you?"
-    },
-    "intro2": "чтобы начать",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
-    "intro3": "Сегодня очень хороший день чтобы начать ваше первое измерение веса!",
-    "@intro3": {
-        "description": "Text shown on statsOverview in case of no measurements"
-    },
-    "faqtext": "Здесь вы найдете ответы на самые часто задаваемые вопросы. Если у вас есть другие вопросы, не стесняйтесь спрашивать их на нашем Github.",
-    "@faqtext": {
-        "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
-    },
-    "targetWeightReached": "Поздравляем, вы достигли своего целевого веса!",
-    "@targetWeightReached": {
-        "description": "Message shown when the user reached their target weight."
-    },
     "faq_a3": "На иконке изображён воющий волк, его хвост частично перекрывает букву 't' и 'r'.",
     "@faq_a3": {
         "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
-    "measurementFrequency": "Частота измерения",
-    "@measurementFrequency": {
-        "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
-    },
-    "maxStreak": "длиннейшая серия",
-    "@maxStreak": {
-        "description": "The longest streak of measurements"
     },
     "firstDay": "Первый день",
     "@firstDay": {
@@ -379,73 +220,11 @@
     "@factoryReset": {
         "description": "Factory reset app."
     },
-    "onBoarding2Title": "Стиль",
-    "@onBoarding2Title": {
-        "description": "Title of 2nd onBoarding screen."
-    },
-    "factoryResetDialog": "Сбросить все настройки до заводских? Это сбросит все измерения в том числе. Эта операция неизбежна.",
-    "@factoryResetDialog": {
-        "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
-    },
-    "onBoarding3Title": "Приватность",
-    "@onBoarding3Title": {
-        "description": "Title of 3rd onBoarding screen."
-    },
-    "startApp": "Начать",
-    "@startApp": {
-        "description": "Press to start the app."
-    },
     "totalChange": "Целевая разница",
     "@totalChange": {
         "description": "The quantity describing the overall change of body weight"
     },
-    "timeSinceFirstMeasurement": "время с первого измерения",
-    "@timeSinceFirstMeasurement": {
-        "description": "A brief sentence describing the duration from the first measurement to the present"
-    },
-    "targetWeightReachedIn": "осталось до достижения цели",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
-    "experimentalFeatures": "Экспериментальные возможности",
-    "@experimentalFeatures": {
-        "description": "Label for experimental features section"
-    },
-    "undertpl": "© {years} сделано {author} под лицензией {licence}",
-    "@undertpl": {
-        "description": "String to show third-party license.",
-        "placeholders": {
-            "years": {
-                "type": "String",
-                "example": "2019"
-            },
-            "author": {
-                "type": "String",
-                "example": "Linux foundation"
-            },
-            "licence": {
-                "type": "String",
-                "example": "MIT"
-            }
-        }
-    },
-    "onBoarding1": "Это просто приложение в стиле Material You поможет вам достичь веса, о котором вы мечтали! Если Вы бы хотели сбросить вес, набрать его, или же просто держать планку, это приложение для вас! Достоверное предсказание веса и точная статистика поможет вам держать строй.\n\nПрисоединяйтесь к нашему сообществу и совершенствуйте себя.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
-    "@onBoarding1": {
-        "description": "Text of 1st onBoarding screen."
-    },
-    "faq_a1": "Это приложение создаётся в наше свободное время и мы пытаемся сохранять приложение стильным и простым. Мы верим, что добавлять больше функций ≠ больше удобства. Если Вам кажется, что мы что-то упустили, можете написать нам в Github.",
-    "@faq_a1": {
-        "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
-    },
-    "target_weight_warning": "Анорексия - очень серьезное заболевание, которое из-за негативного влияния социальных сетей (и общества в целом) становится все более распространенной проблемой. И как наш вклад в уменьшение её влияния, в приложении невозможно будет установить вес меньше 50 кг.",
-    "@target_weight_warning": {
-        "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
     "today": "сегодня",
-    "weightForecast": "прогноз",
-    "@weightForecast": {
-        "description": "Header for the weight forecast card (today, +1 week, +1 month)"
-    },
     "all": "всё",
     "@all": {
         "description": "Stats range: use all data"
@@ -462,10 +241,6 @@
     "@custom": {
         "description": "Stats range: user-selected date range"
     },
-    "allTimeStats": "Статистика за всё время",
-    "@allTimeStats": {
-        "description": "Header for all-time statistics section"
-    },
     "precision": "Точность",
     "@precision": {
         "description": "Label for unit precision setting."
@@ -474,39 +249,9 @@
     "@translate": {
         "description": "translate {trale}"
     },
-    "translateSubtitle": "Помогите перевести приложение",
-    "@translateSubtitle": {
-        "description": "translate subtitle"
-    },
-    "exportSubtitle": "Это откроет доступ ко всем измерениям для всех приложений.",
-    "@exportSubtitle": {
-        "description": "This exposes all measurements to all apps."
-    },
-    "importSuccess": "Добавлено измерений: {count}",
-    "@importSuccess": {
-        "description": "Count of measurements successfully imported.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "importFileError": "Не удалось прочитать выбранный файл. Попробуйте ещё раз или используйте другой файл.",
-    "@importFileError": {
-        "description": "Error shown when the selected file cannot be read."
-    },
-    "importNoMeasurements": "В выбранном файле не найдено допустимых измерений. Проверьте формат файла.",
-    "@importNoMeasurements": {
-        "description": "Warning shown when the file was read but no valid measurements were parsed."
-    },
     "changelog": "История изменений",
     "@changelog": {
         "description": "changelog"
-    },
-    "addHeight": "Введите свой рост",
-    "@addHeight": {
-        "description": "Enter your height"
     },
     "height": "рост",
     "@height": {
@@ -516,14 +261,6 @@
     "@target": {
         "description": "Short label for target weight."
     },
-    "showUserData": "показать мои данные",
-    "@showUserData": {
-        "description": "Toggle label to show user's own data in the interpolation preview"
-    },
-    "personalization": "персонализация",
-    "@personalization": {
-        "description": "personalization"
-    },
     "name": "имя",
     "@name": {
         "description": "Name"
@@ -532,158 +269,19 @@
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."
     },
-    "targetWeightEnabledSubtitle": "Задайте целевой вес и отслеживайте свой прогресс.",
-    "@targetWeightEnabledSubtitle": {
-        "description": "Subtitle for the target weight toggle."
-    },
-    "targetWeightDate": "Целевая дата",
-    "@targetWeightDate": {
-        "description": "The date by which the user wants to reach their target weight."
-    },
-    "targetWeightDateSubtitle": "Задайте целевую дату или темп, чтобы достичь цели вовремя.",
-    "@targetWeightDateSubtitle": {
-        "description": "Subtitle for the target date toggle."
-    },
-    "addTargetWeightDate": "Задать целевую дату",
-    "@addTargetWeightDate": {
-        "description": "Press to set a target date for reaching target weight."
-    },
-    "targetWeightRate": "Темп",
-    "@targetWeightRate": {
-        "description": "The rate of weight change per week to reach target weight."
-    },
-    "perWeek": "/неделю",
-    "@perWeek": {
-        "description": "Per week suffix for weight rate."
-    },
-    "targetWeightPrompt": "Для расчёта целевой даты и темпа необходимо текущее измерение веса. Вы также можете выбрать более раннюю дату, чтобы начать целевую линию с этой точки.",
-    "@targetWeightPrompt": {
-        "description": "Explanation shown when prompting the user to add a weight for target date/rate."
-    },
     "targetWeightRateAdvice": "Выберите умеренный темп. Слишком низкий — и прогресс будет трудно заметить; слишком высокий — и вы рискуете терять мышечную массу вместо жира.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
-    },
-    "startDate": "Дата начала",
-    "@startDate": {
-        "description": "The starting date from which the target weight timeline begins."
-    },
-    "faq_q4": "Могу ли я указать целевой вес ниже 50 кг / 110 фунтов / 7,9 стоунов?",
-    "@faq_q4": {
-        "description": "Can I enter a target weight below 50kg / 110 lb / 7.9 st?"
-    },
-    "faq_a4": "Да, указав свой рост.\n\nАнорексия — серьёзное заболевание, которое всё больше становится проблемой для общества в целом, отчасти из-за множества негативных примеров в социальных сетях. Чтобы поддержать профилактику, мы не разрешаем целевой вес ниже 50 кг / 110 фунтов / 7,9 стоунов. Указание роста позволяет нам рассчитать минимальный целевой вес, соответствующий ИМТ 18,5.",
-    "@faq_a4": {
-        "description": "Yes, by providing your height.\nAnorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below 50 kg / 110 lb / 7.9 st. Entering your height allows us to calculate a minimum target weight corresponding to a BMI of 18.5."
     },
     "schemeVariant": "Вариант схемы",
     "@schemeVariant": {
         "description": "(Color) scheme variant label."
     },
-    "schemeVariantDescription": "Выберите вариант, чтобы определить, как цветовая схема создаётся из выбранного базового цвета.",
-    "@schemeVariantDescription": {
-        "description": "Description for scheme variant selection."
-    },
-    "themeDescription": "Выберите базовый цвет, чтобы определить цветовую схему.",
-    "@themeDescription": {
-        "description": "Description for theme selection."
-    },
-    "additionalSettings": "дополнительные настройки",
-    "@additionalSettings": {
-        "description": "additional settings"
-    },
     "median": "медиана",
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "currentStreak": "текущая серия",
-    "@currentStreak": {
-        "description": "The current streak of measurements"
-    },
-    "highContrast": "Высокая контрастность",
-    "@highContrast": {
-        "description": "High contrast mode label (accessibility setting)."
-    },
     "bmi": "ИМТ",
-    "back": "назад",
-    "userDialogTitle": "Настройки пользователя",
-    "@userDialogTitle": {
-        "description": "User settings"
-    },
-    "importLongDescription": "Вы можете импортировать данные. Это не удалит существующие данные, а любые повторяющиеся записи будут проигнорированы. Поддерживаются файлы 'txt' из trale и файлы 'csv' из OpenScales. В файлах 'csv' столбцы должны называться 'weight' и 'datetime'; в противном случае первый столбец будет считан как дата, а второй — как вес. Если вы используете собственный файл 'txt', он должен иметь один из следующих форматов:",
-    "@importLongDescription": {
-        "description": "Explanation of which files are supported by import."
-    },
-    "donation": "Пожертвование",
-    "@donation": {
-        "description": "Donation title"
-    },
-    "donationSubtitle": "Поддержите разработку trale",
-    "@donationSubtitle": {
-        "description": "Donation subtitle"
-    },
-    "customization": "Настройка",
-    "@customization": {
-        "description": "Customization section title"
-    },
-    "personalizationTitle": "Персонализация",
-    "@personalizationTitle": {
-        "description": "Personalization settings title"
-    },
-    "personalizationSubtitle": "Настройте приложение под себя",
-    "@personalizationSubtitle": {
-        "description": "Personalization settings subtitle"
-    },
-    "themeSubtitle": "Задайте цветовую схему",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Задайте язык",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Настройки данных",
-    "@dataSettings": {
-        "description": "Data settings section title"
-    },
-    "importAndExport": "Импорт и экспорт",
-    "@importAndExport": {
-        "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Сохраняйте и загружайте свои данные",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
-    },
-    "aboutTheApp": "О приложении",
-    "@aboutTheApp": {
-        "description": "About the app section title"
-    },
-    "faqSubtitle": "Найдите ответы на частые вопросы",
-    "@faqSubtitle": {
-        "description": "FAQ settings subtitle"
-    },
-    "aboutSubtitle": "Сведения о версии и лицензии",
-    "@aboutSubtitle": {
-        "description": "About settings subtitle"
-    },
-    "interpolationExplanation": "Интерполяция использует современную гауссову фильтрацию, чтобы сгладить кривую веса и создать более чёткий тренд. Более высокая степень снижает ежедневные колебания, но может скрывать краткосрочные изменения. Выберите '{noneInterpol}', чтобы видеть исходные измерения, хотя экстраполяция всё равно будет использовать лёгкое сглаживание.",
-    "@interpolationExplanation": {
-        "description": "Explanation text for interpolation settings",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
-    "unitTitle": "Единица измерения",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Настройки даты",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Формат",
     "@format": {
         "description": "Format label"
@@ -692,33 +290,9 @@
     "@defaultFormat": {
         "description": "Default format option"
     },
-    "openIssueSubtitle": "Помогите улучшить приложение, оставив отзыв.",
-    "@openIssueSubtitle": {
-        "description": "Open issue subtitle for feedback"
-    },
-    "aboutDescription1": "Простой дневник веса с краткосрочной экстраполяцией.",
-    "@aboutDescription1": {
-        "description": "About page first paragraph"
-    },
-    "aboutDescription2": "Ваша конфиденциальность соблюдается. В приложении нет источников дохода и не отправляются журналы ошибок. Пожалуйста, создайте issue, если у вас возникли проблемы.",
-    "@aboutDescription2": {
-        "description": "About page second paragraph"
-    },
-    "measurementDeleted": "Измерение удалено.",
-    "@measurementDeleted": {
-        "description": "Message shown when a measurement is deleted"
-    },
     "undo": "Отменить",
     "@undo": {
         "description": "Undo action label"
-    },
-    "measurementHintTitle": "Редактирование измерений",
-    "@measurementHintTitle": {
-        "description": "Title for measurement hint banner"
-    },
-    "measurementHintSubtitle": "Нажмите и удерживайте измерение, чтобы изменить или удалить его. Смахните это сообщение, чтобы скрыть его.",
-    "@measurementHintSubtitle": {
-        "description": "Subtitle explaining how to edit or delete measurements"
     },
     "heightUnit": "Единица роста",
     "@heightUnit": {
@@ -728,37 +302,9 @@
     "@notifications": {
         "description": "Notifications section title in settings"
     },
-    "reminderTitle": "Напоминание",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
-    },
-    "reminderSubtitle": "Напоминайте себе записывать вес",
-    "@reminderSubtitle": {
-        "description": "Subtitle shown in settings overview for reminder"
-    },
-    "reminderEnable": "Включить напоминание",
-    "@reminderEnable": {
-        "description": "Label for the reminder on/off toggle"
-    },
-    "reminderEnableSubtitle": "Получайте уведомление, чтобы записать вес",
-    "@reminderEnableSubtitle": {
-        "description": "Subtitle for the reminder toggle"
-    },
     "reminderDaysTitle": "Дни",
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
-    },
-    "reminderTimeTitle": "Время",
-    "@reminderTimeTitle": {
-        "description": "Section title for selecting reminder time"
-    },
-    "reminderTimeLabel": "Время напоминания",
-    "@reminderTimeLabel": {
-        "description": "Label next to the time picker"
-    },
-    "reminderExplanation": "Вы будете получать уведомление в выбранные дни в заданное время, но только если ещё не записали измерение в этот день.",
-    "@reminderExplanation": {
-        "description": "Explanation text shown below the reminder settings"
     },
     "reminderNotificationTitle": "Пора взвеситься!",
     "@reminderNotificationTitle": {
@@ -767,14 +313,6 @@
     "reminderNotificationBody": "Вы ещё не записали свой вес сегодня.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "дефицит калорий",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
-    "diffFromTarget": "Откл. от цели",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Диапазон статистики",
     "@statsRange": {
@@ -792,111 +330,13 @@
     "@dates": {
         "description": "Section title for the date range in the stats range selector"
     },
-    "customDateHint": "Нажмите и удерживайте дату, чтобы сбросить её. Не заданная дата начала означает «с первого измерения», не заданная дата окончания означает «до сегодняшнего дня».",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
-    },
-    "statsSourceTitle": "Основа статистики",
-    "@statsSourceTitle": {
-        "description": "Title for the stats data source selector (interpolation vs. raw measurements)"
-    },
-    "statsSourceExplanation": "Интерполированные значения сглаживают ежедневные колебания, вызванные гидратацией, временем приёма пищи и другими факторами, давая более чёткую картину вашего истинного тренда веса. Исходные измерения точно отражают то, что вы записали, но могут значительно меняться день ото дня. Использование интерполированной кривой помогает отслеживать реальный прогресс, а не краткосрочный шум.",
-    "@statsSourceExplanation": {
-        "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
-    },
-    "statsHintBanner": "Статистика основана на {sourceName}. Вы можете изменить это в настройках персонализации.",
-    "@statsHintBanner": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            }
-        }
-    },
-    "bmiSevereUnderweight": "Выраженный дефицит массы",
-    "@bmiSevereUnderweight": {
-        "description": "BMI category label for BMI < 17"
-    },
-    "bmiUnderweight": "Дефицит массы",
-    "@bmiUnderweight": {
-        "description": "BMI category label for BMI 17–18.5"
-    },
-    "bmiNormal": "Нормальный вес",
-    "@bmiNormal": {
-        "description": "BMI category label for BMI 18.5–25"
-    },
-    "bmiOverweight": "Избыточный вес",
-    "@bmiOverweight": {
-        "description": "BMI category label for BMI 25–30"
-    },
-    "bmiObese": "Ожирение",
-    "@bmiObese": {
-        "description": "BMI category label for BMI > 30"
-    },
-    "qp_defaultLangLabel": "Системный по умолчанию",
-    "@qp_defaultLangLabel": {
-        "description": "Label for the system-default language option"
-    },
     "qp_language": "Язык",
     "@qp_language": {
         "description": "Language settings title"
     },
-    "qp_languageSubtitle": "Выберите язык отображения",
-    "@qp_languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "qp_translate": "Перевести",
-    "@qp_translate": {
-        "description": "Banner title prompting users to help translate the app"
-    },
     "qp_theme": "Тема",
     "@qp_theme": {
         "description": "Theme settings title"
-    },
-    "qp_themeSubtitle": "Палитра и цветовая схема",
-    "@qp_themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "qp_darkMode": "Тёмная тема",
-    "@qp_darkMode": {
-        "description": "Dark mode setting label"
-    },
-    "qp_darkModeAuto": "Авто",
-    "@qp_darkModeAuto": {
-        "description": "Dark mode option: follow system"
-    },
-    "qp_darkModeLight": "Светлая",
-    "@qp_darkModeLight": {
-        "description": "Dark mode option: always light"
-    },
-    "qp_darkModeDark": "Тёмная",
-    "@qp_darkModeDark": {
-        "description": "Dark mode option: always dark"
-    },
-    "qp_amoled": "Истинно чёрный",
-    "@qp_amoled": {
-        "description": "AMOLED pure-black mode label"
-    },
-    "qp_amoledSubtitle": "Использовать чисто чёрный фон в тёмной теме",
-    "@qp_amoledSubtitle": {
-        "description": "AMOLED mode subtitle"
-    },
-    "qp_highContrast": "Контрастность",
-    "@qp_highContrast": {
-        "description": "Contrast level setting label"
-    },
-    "qp_themePalette": "Цветовая палитра",
-    "@qp_themePalette": {
-        "description": "Palette selection section title"
-    },
-    "qp_schemeVariant": "Вариант цветовой схемы",
-    "@qp_schemeVariant": {
-        "description": "Scheme variant selection section title"
-    },
-    "qp_reminderTitle": "Напоминания",
-    "@qp_reminderTitle": {
-        "description": "Reminder settings title"
     },
     "qp_reminderEnabled": "Включить напоминания",
     "@qp_reminderEnabled": {
@@ -906,85 +346,9 @@
     "@qp_reminderDays": {
         "description": "Section title for selecting reminder days"
     },
-    "qp_reminderTime": "Время напоминания",
-    "@qp_reminderTime": {
-        "description": "Section title for selecting reminder time"
-    },
-    "qp_firstDayOfWeek": "Первый день недели",
-    "@qp_firstDayOfWeek": {
-        "description": "First day of week setting label"
-    },
-    "qp_firstDayDefault": "По умолчанию (регион)",
-    "@qp_firstDayDefault": {
-        "description": "First day of week option: use locale default"
-    },
-    "qp_dateFormat": "Формат даты",
-    "@qp_dateFormat": {
-        "description": "Date format setting label"
-    },
-    "qp_changelogTitle": "Что нового",
-    "@qp_changelogTitle": {
-        "description": "Changelog sheet title"
-    },
-    "qp_settings": "Настройки",
-    "@qp_settings": {
-        "description": "Settings overview page title"
-    },
-    "qp_customization": "Настройка",
-    "@qp_customization": {
-        "description": "Customization settings group title"
-    },
-    "qp_notifications": "Уведомления",
-    "@qp_notifications": {
-        "description": "Notifications settings group title"
-    },
     "healthConnect": "Health Connect",
     "@healthConnect": {
         "description": "Title of the Health Connect page and tile"
-    },
-    "healthConnectSubtitle": "Синхронизация измерений с Health Connect",
-    "@healthConnectSubtitle": {
-        "description": "Subtitle of the Health Connect settings option"
-    },
-    "healthConnectWarningTitle": "Предупреждение о конфиденциальности",
-    "@healthConnectWarningTitle": {
-        "description": "Title of the privacy advisory card"
-    },
-    "healthConnectWarningText": "Включение Health Connect предоставляет другим разрешенным приложениям на вашем устройстве доступ к вашим данным о весе. Пожалуйста, проверьте эти приложения перед включением функции.",
-    "@healthConnectWarningText": {
-        "description": "Text warning the user about privacy implications of sharing data with Health Connect"
-    },
-    "healthConnectEnable": "Включить Health Connect",
-    "@healthConnectEnable": {
-        "description": "Label for the master toggle to enable/disable Health Connect integration"
-    },
-    "healthConnectImport": "Импортировать данные о весе",
-    "@healthConnectImport": {
-        "description": "Label for importing weight data from Health Connect"
-    },
-    "healthConnectImportDesc": "Автоматически импортировать записи веса из Health Connect",
-    "@healthConnectImportDesc": {
-        "description": "Description for the import toggle"
-    },
-    "healthConnectExport": "Экспортировать данные о весе",
-    "@healthConnectExport": {
-        "description": "Label for exporting weight data to Health Connect"
-    },
-    "healthConnectExportDesc": "Автоматически записывать данные веса из pine-trale в Health Connect",
-    "@healthConnectExportDesc": {
-        "description": "Description for the export toggle"
-    },
-    "healthConnectSyncNow": "Синхронизировать сейчас",
-    "@healthConnectSyncNow": {
-        "description": "Label for manual sync trigger button"
-    },
-    "healthConnectImportHistory": "Импортировать всю историю",
-    "@healthConnectImportHistory": {
-        "description": "Label for button to import all historical measurements"
-    },
-    "healthConnectExportHistory": "Экспортировать всю историю",
-    "@healthConnectExportHistory": {
-        "description": "Label for button to export all historical measurements"
     },
     "healthConnectNotAvailable": "Health Connect не поддерживается или не установлен на этом устройстве.",
     "@healthConnectNotAvailable": {
@@ -1020,14 +384,6 @@
             }
         }
     },
-    "healthConnectSyncError": "Не удалось выполнить синхронизацию с Health Connect.",
-    "@healthConnectSyncError": {
-        "description": "Error message shown when synchronization fails"
-    },
-    "healthConnectPermissionsRequired": "Для синхронизации требуются разрешения. Пожалуйста, включите их.",
-    "@healthConnectPermissionsRequired": {
-        "description": "Warning message when required permissions are not granted"
-    },
     "healthConnectImportNothingFound": "Записи о весе в Health Connect не найдены.",
     "@healthConnectImportNothingFound": {
         "description": "Message shown when Health Connect returned no weight records to import"
@@ -1053,62 +409,16 @@
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
     },
-    "profileAndTarget": "Профиль и цель",
-    "@profileAndTarget": {
-        "description": "Title of the settings page for the name, the height and the target weight"
-    },
-    "profileAndTargetSubtitle": "Ваше имя, рост и целевой вес",
-    "@profileAndTargetSubtitle": {
-        "description": "Subtitle of the profile and target settings"
-    },
     "trendAndChart": "Тренд и график",
     "@trendAndChart": {
         "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
-    },
-    "trendAndChartSubtitle": "Сглаживание и вид графика",
-    "@trendAndChartSubtitle": {
-        "description": "Subtitle of the trend and chart settings"
-    },
-    "unitsAndDates": "Единицы и даты",
-    "@unitsAndDates": {
-        "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Задайте единицы и формат даты",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
-    },
-    "statsBasisHint": "Источник статистики: {sourceName}. Вы можете изменить это в настройках, в разделе «{page}».",
-    "@statsBasisHint": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            },
-            "page": {
-                "type": "String",
-                "example": "Trend & chart"
-            }
-        }
     },
     "animatedMeasurements": "Анимированные измерения",
     "@animatedMeasurements": {
         "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
     },
-    "animatedMeasurementsSubtitle": "Сделать график чуть более живым.",
-    "@animatedMeasurementsSubtitle": {
-        "description": "Subtitle of the animated measurements setting"
-    },
     "expressiveShapes": "Выразительные фигуры",
     "@expressiveShapes": {
         "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
-    },
-    "expressiveShapesSubtitle": "Вращающиеся фигуры вместо точек при увеличении.",
-    "@expressiveShapesSubtitle": {
-        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
-    },
-    "needsAnimatedMeasurements": "Доступно только с анимированными измерениями.",
-    "@needsAnimatedMeasurements": {
-        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

@@ -17,11 +17,7 @@ import 'package:trale/core/zoom_level.dart';
 /// Number of days of history the demo dataset spans.
 ///
 /// Six months is a deliberate trade-off.  It keeps the chart legible — over a
-/// much longer span the daily points compress into a featureless band — at the
-/// cost of the "change / year" figure on the stats page, which renders `--`
-/// because [MeasurementStats.deltaWeightLastYear] needs an interpolated value
-/// a full 365 days back and the interpolation only reaches 21 days beyond the
-/// oldest measurement.
+/// much longer span the daily points compress into a featureless band.
 const int demoHistoryDays = 186;
 
 /// Number of most recent days that always carry a measurement.
@@ -404,9 +400,6 @@ Map<String, Object> demoPrefs({
     // showChangelog whenever the APK build number exceeds the stored one.
     'qp_showChangelog': false,
     'qp_lastBuildNumber': 999999,
-    // Hint banners that slide in on a 3 s timer.
-    'showStatsHintBanner': false,
-    'showMeasurementHintBanner': false,
     // Backup reminder snackbar — fires for any dataset larger than 5 entries.
     'backupInterval': 'never',
     // Deterministic locale, units and palette.

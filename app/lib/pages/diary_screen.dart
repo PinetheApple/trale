@@ -217,13 +217,14 @@ class DiaryScreenState extends State<DiaryScreen> {
   );
 
   Widget _week(BuildContext context, List<SortedMeasurement> entries) {
+    final bool isTrendOnly = Provider.of<TraleNotifier>(context).trendOnly;
     final DiaryWeek? week = diaryWeek(
       entries,
       MeasurementInterpolation(),
       today: DateTime.now(),
       hasTrend: daysWithEntries(entries) >= trendFirstDays,
     );
-    if (week == null) {
+    if (week == null || isTrendOnly && week.change == null) {
       return const SizedBox.shrink();
     }
     return Padding(
@@ -257,6 +258,6 @@ class DiaryScreenState extends State<DiaryScreen> {
         : change < 0
         ? l10n.weekTrendDown(weight: notifier.distanceText(change))
         : l10n.weekTrendUp(weight: notifier.distanceText(change));
-    return '$trend $readings';
+    return notifier.trendOnly ? trend : '$trend $readings';
   }
 }

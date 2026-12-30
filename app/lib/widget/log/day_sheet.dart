@@ -12,14 +12,19 @@ import 'package:trale/widget/app_sheet.dart';
 import 'package:trale/widget/log/calendar_month.dart';
 import 'package:trale/widget/log/change_row.dart';
 
-/// Lets the user choose a day up to today, and its time with [showTime].
+/// Lets the user choose a day from [firstDay] to [lastDay], or to today, and
+/// its time with [showTime].
 ///
-/// [confirmLabel] writes the button that takes a day.
+/// [confirmLabel] writes the button that takes a day, and [needsEntry] leaves
+/// only days with an entry.
 Future<DateTime?> showDaySheet(
   BuildContext context, {
   required String title,
   required String Function(String day) confirmLabel,
   required DateTime selected,
+  DateTime? firstDay,
+  DateTime? lastDay,
+  bool needsEntry = false,
   bool showTime = false,
 }) => showAppSheet<DateTime>(
   context: context,
@@ -27,6 +32,9 @@ Future<DateTime?> showDaySheet(
     title: title,
     confirmLabel: confirmLabel,
     selected: selected,
+    firstDay: firstDay,
+    lastDay: lastDay,
+    needsEntry: needsEntry,
     showTime: showTime,
   ),
 );
@@ -36,12 +44,18 @@ class _DaySheet extends StatefulWidget {
     required this.title,
     required this.confirmLabel,
     required this.selected,
+    required this.firstDay,
+    required this.lastDay,
+    required this.needsEntry,
     required this.showTime,
   });
 
   final String title;
   final String Function(String day) confirmLabel;
   final DateTime selected;
+  final DateTime? firstDay;
+  final DateTime? lastDay;
+  final bool needsEntry;
   final bool showTime;
 
   @override
@@ -49,8 +63,10 @@ class _DaySheet extends StatefulWidget {
 }
 
 class _DaySheetState extends State<_DaySheet> {
-  /// The first day dates can be chosen from.
-  static final DateTime _firstDay = DateTime(1970);
+  late final DateTime _firstDay = DateUtils.dateOnly(
+    widget.firstDay ?? DateTime(1970),
+  );
+  late final DateTime _lastDay = DateUtils.dateOnly(widget.lastDay ?? _today);
 
   late DateTime _selected = widget.selected;
   late DateTime _month = DateTime(_selected.year, _selected.month);
@@ -92,12 +108,30 @@ class _DaySheetState extends State<_DaySheet> {
     _month = DateTime(day.year, day.month);
   });
 
+  bool _hasEntry(DateTime day) =>
+      _entryDays[DateTime(day.year, day.month)]?.contains(day.day) ?? false;
+
+  bool _canTake(DateTime day) =>
+      !day.isBefore(_firstDay) &&
+      !day.isAfter(_lastDay) &&
+      (!widget.needsEntry || _hasEntry(day));
+
   /// Why [day] cannot be taken, null if it can.
   String? _errorOf(DateTime? day) {
-    if (day == null || day.isBefore(_firstDay)) {
-      return context.l10n.dateNotRead(date: _format.format(_today));
+    final AppLocalizations l10n = context.l10n;
+    if (day == null) {
+      return l10n.dateNotRead(date: _format.format(_today));
     }
-    return day.isAfter(_today) ? context.l10n.dateToCome : null;
+    if (_canTake(day)) {
+      return null;
+    }
+    if (widget.lastDay == null && day.isAfter(_lastDay)) {
+      return l10n.dateToCome;
+    }
+    final DateWords words = DateWords.of(context, listen: false);
+    return day.isBefore(_firstDay) || day.isAfter(_lastDay)
+        ? l10n.dateOutside(from: words.day(_firstDay), to: words.day(_lastDay))
+        : l10n.noEntryThatDay;
   }
 
   void _onTyped(String text) {
@@ -159,8 +193,8 @@ class _DaySheetState extends State<_DaySheet> {
           CalendarMonth(
             month: _month,
             selected: _selected,
-            today: _today,
-            hasEntry: (int day) => _entryDays[_month]?.contains(day) ?? false,
+            isEnabled: _canTake,
+            hasEntry: _hasEntry,
             onSelected: _choose,
           ),
         ],
@@ -196,7 +230,7 @@ class _DaySheetState extends State<_DaySheet> {
             PhosphorIconsBold.caretLeft,
             localizations.previousMonthTooltip,
             previous,
-            !previous.isBefore(_firstDay),
+            !_month.isBefore(_firstDay) && _month != _firstDay,
           ),
           Expanded(
             child: Semantics(
@@ -212,7 +246,7 @@ class _DaySheetState extends State<_DaySheet> {
             PhosphorIconsBold.caretRight,
             localizations.nextMonthTooltip,
             next,
-            !next.isAfter(_today),
+            !next.isAfter(_lastDay),
           ),
         ],
       ),
@@ -247,7 +281,9 @@ class _DaySheetState extends State<_DaySheet> {
         ),
       ),
       FilledButton(
-        onPressed: _confirm,
+        onPressed: _isTyping || _canTake(DateUtils.dateOnly(_selected))
+            ? _confirm
+            : null,
         child: Text(
           widget.confirmLabel(DateWords.of(context).day(_selected)),
           textAlign: TextAlign.center,

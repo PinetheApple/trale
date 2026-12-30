@@ -1,3 +1,4 @@
+import 'package:trale/core/bidi.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/unit_precision.dart';
@@ -16,24 +17,80 @@ extension WeightTexts on TraleNotifier {
     double weight, {
     bool showUnit = true,
     bool trailingZeros = true,
-  }) => unit.weightToString(
-    weight,
-    unitPrecision,
-    showUnit: showUnit,
-    trailingZeros: trailingZeros,
+  }) => isolated(
+    unit.weightToString(
+      weight,
+      unitPrecision,
+      showUnit: showUnit,
+      trailingZeros: trailingZeros,
+    ),
   );
 
   /// A change with its sign, such as '−0.2 kg'.
-  String changeText(double change) =>
-      unit.changeToString(change, unitPrecision);
+  String changeText(double change, {bool showUnit = true}) =>
+      isolated(unit.changeToString(change, unitPrecision, showUnit: showUnit));
 
   /// A difference without its sign, such as '0.2 kg'.
   String distanceText(double difference) =>
-      unit.distanceToString(difference, unitPrecision);
+      isolated(unit.distanceToString(difference, unitPrecision));
+
+  /// A pace in kg a week, such as '0.35 kg', finer than weights are.
+  String paceText(double pace) => isolated('${_paceNumber(pace)} ${unit.name}');
+
+  /// A pace in kg a week with its sign, such as '−0.35 kg'.
+  String signedPaceText(double pace) {
+    final String sign = double.parse(_paceNumber(pace)) == 0
+        ? ''
+        : pace < 0
+        ? '\u2212'
+        : '+';
+    return isolated('$sign${_paceNumber(pace)} ${unit.name}');
+  }
+
+  String _paceNumber(double pace) =>
+      (pace.abs() / unit.scaling).toStringAsFixed(_paceDecimals);
+
+  static const int _paceDecimals = 2;
+
+  /// How [weight] compares with [other], such as '0.3 kg above', null while
+  /// both are written the same.
+  String? comparedText(AppLocalizations l10n, double weight, double other) {
+    final double difference = weight - other;
+    if (isShownAsZero(difference)) {
+      return null;
+    }
+    final String size = distanceText(difference);
+    return difference > 0
+        ? l10n.weightAbove(weight: size)
+        : l10n.weightBelow(weight: size);
+  }
+
+  /// How far readings are on either side, such as '±0.4 kg'.
+  String swingText(double deviation) =>
+      isolated('±${unit.distanceToString(deviation, unitPrecision)}');
 
   /// Whether a difference is written as zero.
   bool isShownAsZero(double difference) =>
       unit.isShownAsZero(difference, unitPrecision);
+
+  /// A height in cm, such as '178 cm' or '5'10"'.
+  String heightText(double height) => isolated(switch (heightUnit) {
+    TraleUnitHeight.metric =>
+      '${heightUnit.heightToString(height)} ${heightUnit.suffixText}',
+    TraleUnitHeight.imperial => heightUnit.heightToString(height),
+  });
+
+  /// The goal by its weight, such as 'Goal, 78 kg'; null without one.
+  String? goalTitle(AppLocalizations l10n) {
+    final double? target = effectiveTargetWeight;
+    return target == null
+        ? null
+        : l10n.goalRow(
+            weight: weightGoal == WeightGoal.maintain
+                ? rangeText(l10n, weightGoal.range(target))
+                : weightText(target, trailingZeros: false),
+          );
+  }
 
   /// A range, such as '77.2 to 78.8 kg'.
   String rangeText(AppLocalizations l10n, TargetRange range) =>
@@ -42,3 +99,19 @@ extension WeightTexts on TraleNotifier {
         upper: weightText(range.upper),
       );
 }
+
+/// A share without its sign, such as '0.4%'.
+String percentText(double percent) =>
+    isolated('${percent.abs().toStringAsFixed(1)}%');
+
+/// A share without decimals, such as '66%'.
+String wholePercentText(double percent) => isolated('${percent.round()}%');
+
+/// A whole number with its sign, such as '−170'.
+String signedText(int number) => isolated(
+  number < 0
+      ? '\u2212${-number}'
+      : number > 0
+      ? '+$number'
+      : '0',
+);

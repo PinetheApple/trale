@@ -5,10 +5,11 @@ import 'package:quantumphysique/quantumphysique.dart'
     show QPReminderStateExtension;
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/pages/settings_export.dart';
+import 'package:trale/pages/goal_page.dart';
+import 'package:trale/pages/settings_backup.dart';
 import 'package:trale/pages/settings_reminder.dart';
+import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/list_rows.dart';
-import 'package:trale/widget/today/today_rows.dart';
 
 /// What to set up next, below the first entries.
 class FirstSteps extends StatelessWidget {
@@ -29,7 +30,7 @@ class FirstSteps extends StatelessWidget {
             icon: PhosphorIconsRegular.flag,
             title: l10n.setGoal,
             subtitle: l10n.setGoalHint,
-            onTap: () => openProfile(context),
+            onTap: () => openGoal(context),
             showChevron: true,
           ),
         if (!notifier.reminderEnabled)
@@ -37,20 +38,17 @@ class FirstSteps extends StatelessWidget {
             icon: PhosphorIconsRegular.bell,
             title: l10n.setReminder,
             subtitle: l10n.setReminderHint,
-            onTap: () => _open(context, const ReminderSettingsPage()),
+            onTap: () => openPage(context, const ReminderSettingsPage()),
             showChevron: true,
           ),
         AppListRow(
           icon: PhosphorIconsRegular.downloadSimple,
           title: l10n.bringData,
           subtitle: l10n.bringDataHint,
-          onTap: () => _open(context, const ExportSettingsPage()),
+          onTap: () => openPage(context, const BackupSettingsPage()),
           showChevron: true,
         ),
       ],
     );
   }
-
-  void _open(BuildContext context, Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 }

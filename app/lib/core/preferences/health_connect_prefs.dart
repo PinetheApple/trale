@@ -10,6 +10,14 @@ extension HealthConnectPrefsExtension on Preferences {
   set healthConnectEnabled(bool enabled) =>
       prefs.setBool('healthConnectEnabled', enabled);
 
+  /// When weights last went in or out, null before the first time.
+  DateTime? get healthConnectSyncedAt =>
+      DateTime.tryParse(prefs.getString('healthConnectSyncedAt')!);
+
+  /// Sets when weights last went in or out.
+  set healthConnectSyncedAt(DateTime? date) =>
+      prefs.setString('healthConnectSyncedAt', date?.toIso8601String() ?? '');
+
   /// get healthConnectImportEnabled
   bool get healthConnectImportEnabled =>
       prefs.getBool('healthConnectImportEnabled') ?? false;

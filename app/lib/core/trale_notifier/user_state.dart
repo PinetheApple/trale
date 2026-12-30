@@ -132,6 +132,17 @@ extension UserStateExtension on TraleNotifier {
     }
   }
 
+  /// Whether the user keeps the target date although the pace is behind it.
+  bool get keepsPlan =>
+      userTargetWeightDate != null &&
+      _prefs.keptPlanDate == userTargetWeightDate;
+
+  /// Keeps the target date until another one is set.
+  void keepPlan() {
+    _prefs.keptPlanDate = userTargetWeightDate;
+    notify;
+  }
+
   /// getter for date when target weight was set.
   /// Returns null if the stored date has no measurement (e.g. it was deleted).
   DateTime? get userTargetWeightSetDate {
