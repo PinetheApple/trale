@@ -26,9 +26,20 @@ extension WeightTexts on TraleNotifier {
     ),
   );
 
-  /// A change with its sign, such as '−0.2 kg'.
-  String changeText(double change, {bool showUnit = true}) =>
-      isolated(unit.changeToString(change, unitPrecision, showUnit: showUnit));
+  /// A change with its sign, such as '−0.2 kg', with one more decimal for one
+  /// close to zero if [showSmall].
+  String changeText(
+    double change, {
+    bool showUnit = true,
+    bool showSmall = false,
+  }) => isolated(
+    unit.changeToString(
+      change,
+      unitPrecision,
+      showUnit: showUnit,
+      showSmall: showSmall,
+    ),
+  );
 
   /// A difference without its sign, such as '0.2 kg'.
   String distanceText(double difference) =>

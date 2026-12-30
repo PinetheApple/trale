@@ -56,13 +56,21 @@ extension TraleUnitExtension on TraleUnit {
   }
 
   /// change of a weight given in kg to string, with its sign
+  ///
+  /// With [showSmall], a change that would be written as zero gets one more
+  /// decimal.
   String changeToString(
     double change,
     TraleUnitPrecision tup, {
     bool showUnit = true,
+    bool showSmall = false,
   }) {
-    final String size = distanceToString(change, tup, showUnit: showUnit);
-    if (isShownAsZero(change, tup)) {
+    final bool isFiner = showSmall && isShownAsZero(change, tup);
+    final String size = isFiner
+        ? (change.abs() / scaling).toStringAsFixed(decimals(tup) + 1) +
+              (showUnit ? ' $name' : '')
+        : distanceToString(change, tup, showUnit: showUnit);
+    if (double.parse(size.split(' ').first) == 0) {
       return size;
     }
     return change < 0 ? '\u2212$size' : '+$size';

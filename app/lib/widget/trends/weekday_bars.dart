@@ -133,7 +133,7 @@ class _WeekdayBar extends StatelessWidget {
     final ColorScheme colors = Theme.of(context).colorScheme;
     return Semantics(
       label: words.weekdayName(weekday),
-      value: notifier.changeText(deviation),
+      value: notifier.changeText(deviation, showSmall: true),
       excludeSemantics: true,
       child: Column(
         children: <Widget>[
@@ -175,7 +175,7 @@ class _WeekdayBar extends StatelessWidget {
                   context,
                   Provider.of<TraleNotifier>(
                     context,
-                  ).changeText(deviation, showUnit: false),
+                  ).changeText(deviation, showUnit: false, showSmall: true),
                 ),
               ],
             )
