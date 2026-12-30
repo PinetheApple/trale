@@ -125,6 +125,7 @@ internal object ReminderNotification {
     private fun builder(context: Context) =
         Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
+            .setColor(WidgetLook.accent(context))
 
     private fun action(context: Context, plan: JSONObject, action: JSONObject): Notification.Action {
         val isInput = action.optBoolean("isInput")

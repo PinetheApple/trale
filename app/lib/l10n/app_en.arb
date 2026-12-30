@@ -3611,5 +3611,21 @@
     "hideNumbersWhenLocked": "Hide numbers on the lock screen",
     "@hideNumbersWhenLocked": {
         "description": "Setting of the reminder notification"
+    },
+    "widgets": "Widgets",
+    "@widgets": {
+        "description": "Title of the settings of the home-screen widgets"
+    },
+    "hideWidgetNumbers": "Hide numbers",
+    "@hideWidgetNumbers": {
+        "description": "Setting of the home-screen widgets"
+    },
+    "hideWidgetNumbersHint": "Tap a widget to show them for a moment",
+    "@hideWidgetNumbersHint": {
+        "description": "Below the setting that hides the numbers of the widgets"
+    },
+    "tapToShow": "Tap to show",
+    "@tapToShow": {
+        "description": "On a widget whose numbers are hidden"
     }
 }

@@ -49,6 +49,16 @@ class TraleNotifier extends QPNotifier {
     _ => palette.qpTheme!.seed,
   };
 
+  /// The widgets have these colours too, so a change is told to all listeners.
+  @override
+  void setSystemColors(QPSystemColors? colors) {
+    final bool isNew = !identical(colors, systemColors);
+    super.setSystemColors(colors);
+    if (isNew) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => notifyListeners());
+    }
+  }
+
   /// Whether a recompute for a changed goal is already scheduled.
   bool _goalRecomputePending = false;
 

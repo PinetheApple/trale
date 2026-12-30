@@ -186,6 +186,9 @@ class Preferences extends QPPreferences {
   /// Default for hidesNumbersWhenLocked.
   final bool defaultHidesNumbersWhenLocked = true;
 
+  /// Default for hidesWidgetNumbers.
+  final bool defaultHidesWidgetNumbers = false;
+
   /// Default for pendingMilestone: none.
   final String defaultPendingMilestone = '';
 
@@ -362,6 +365,9 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('hidesNumbersWhenLocked')) {
       hidesNumbersWhenLocked = defaultHidesNumbersWhenLocked;
+    }
+    if (override || !prefs.containsKey('hidesWidgetNumbers')) {
+      hidesWidgetNumbers = defaultHidesWidgetNumbers;
     }
     if (override || !prefs.containsKey('pendingMilestone')) {
       pendingMilestone = defaultPendingMilestone;

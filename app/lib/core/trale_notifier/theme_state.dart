@@ -115,6 +115,17 @@ extension ThemeStateExtension on TraleNotifier {
     }
   }
 
+  /// Whether the widgets show their numbers only after a tap.
+  bool get hidesWidgetNumbers => _prefs.hidesWidgetNumbers;
+
+  /// Sets whether the widgets show their numbers only after a tap.
+  set hidesWidgetNumbers(bool value) {
+    if (value != hidesWidgetNumbers) {
+      _prefs.hidesWidgetNumbers = value;
+      notify;
+    }
+  }
+
   /// Rows below the chart of Today, from top to bottom.
   List<TodayRow> get todayRows => _prefs.todayRows;
 

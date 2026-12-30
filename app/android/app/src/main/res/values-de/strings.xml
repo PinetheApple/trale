@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small">Trend</string>
+    <string name="widget_medium">Trend und Tempo</string>
+    <string name="widget_large">Trend mit Diagramm</string>
+    <string name="widget_description">Dein Trendgewicht auf dem Startbildschirm</string>
+    <string name="widget_first_entry">Erstes Gewicht eintragen</string>
+    <string name="widget_trend">Trend</string>
+    <string name="widget_log">Eintragen</string>
+    <string name="widget_example_pace">−0.2 kg pro Woche</string>
+</resources>

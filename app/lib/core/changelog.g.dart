@@ -41,6 +41,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Type your weight in the reminder itself, without opening the app: it asks about a likely typo and can undo',
         'Put the reminder off for an hour',
         'The reminder keeps your numbers off the lock screen unless you turn that off',
+        'Widgets for the home screen in three sizes: your trend, its pace and the chart, with the numbers hidden until you tap if you like',
         'An import shows what it would add before anything changes, leaves everything as it was if it fails, and deleting everything offers a backup first',
         'Animated readings are now off by default, and their shapes have their own setting',
         'A scientific chart style: the trend with the range your readings are expected in',

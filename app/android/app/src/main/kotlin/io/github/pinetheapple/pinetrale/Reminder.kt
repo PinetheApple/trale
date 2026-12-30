@@ -152,6 +152,7 @@ class ReplyReceiver : BroadcastReceiver() {
 class SystemEventReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         Reminder.schedule(context)
+        Widgets.updateAll(context)
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             ReminderNotification.askAgain(context, isSilent = true)
         }

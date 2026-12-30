@@ -846,5 +846,9 @@
     "measureReminderChannelHint": "Alle paar Wochen, gezählt ab deinem letzten Messwert",
     "inTheNotification": "In der Benachrichtigung",
     "logFromReminder": "Eintragen, ohne die App zu öffnen",
-    "hideNumbersWhenLocked": "Zahlen auf dem Sperrbildschirm ausblenden"
+    "hideNumbersWhenLocked": "Zahlen auf dem Sperrbildschirm ausblenden",
+    "widgets": "Widgets",
+    "hideWidgetNumbers": "Zahlen ausblenden",
+    "hideWidgetNumbersHint": "Tippe auf ein Widget, um sie kurz zu sehen",
+    "tapToShow": "Tippen zum Zeigen"
 }

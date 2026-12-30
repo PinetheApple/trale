@@ -1,0 +1,23 @@
+<!-- The chart of the widget picker. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="276dp"
+    android:height="136dp"
+    android:autoMirrored="true"
+    android:viewportWidth="276"
+    android:viewportHeight="136">
+    <path
+        android:fillColor="@color/widget_raised"
+        android:pathData="M236,0h40v122h-40z" />
+    <path
+        android:pathData="M236,109.2h14M236,95h22M236,80.8h14M236,66.7h22M236,52.5h14M236,38.3h22M236,24.2h14M236,10h22"
+        android:strokeColor="@color/widget_tick"
+        android:strokeWidth="1" />
+    <path
+        android:pathData="M0.0,24.7C3.7,25.8 14.8,29.2 22.3,31.2C29.7,33.3 36.4,35.0 44.5,37.2C52.7,39.4 60.1,41.5 71.2,44.6C82.4,47.6 99.8,52.6 111.3,55.6C122.8,58.6 131.4,60.0 140.3,62.4C149.2,64.9 155.5,66.7 164.8,70.3C174.0,74.0 187.0,80.8 195.9,84.2C204.8,87.7 211.5,89.2 218.2,91.0C224.9,92.8 233.0,94.3 236.0,95.0H273"
+        android:strokeColor="@color/widget_accent"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="@color/widget_accent"
+        android:pathData="M231,95a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" />
+</vector>

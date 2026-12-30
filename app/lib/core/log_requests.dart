@@ -2,8 +2,8 @@ import 'package:quick_actions/quick_actions.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/widget/log/log_sheet.dart';
 
-/// Opens the log sheet for the shortcuts of the launcher icon and the
-/// reminder.
+/// Opens the log sheet for the shortcuts of the launcher icon, the widgets and
+/// the reminder.
 ///
 /// What starts the app is kept until the home page is ready for it.
 class LogRequests {

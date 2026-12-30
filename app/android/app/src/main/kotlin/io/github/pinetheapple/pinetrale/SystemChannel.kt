@@ -48,9 +48,16 @@ internal class SystemChannel(private val context: Context, messenger: BinaryMess
         "clearAnswer" -> ReminderNotification.cancel(context)
         "remindAgain" -> Reminder.remindAgain(context)
         "saveReminder" -> Reminder.save(context, call.json())
+        "saveWidgets" -> saveWidgets(SystemStore.WIDGETS, call)
+        "saveWidgetLook" -> saveWidgets(SystemStore.WIDGET_LOOK, call)
         "takeLogRequest" -> takeLogRequest()
         "is24Hour" -> DateFormat.is24HourFormat(context)
         else -> null
+    }
+
+    private fun saveWidgets(key: String, call: MethodCall) {
+        store.write(key, call.json())
+        Widgets.updateAll(context)
     }
 
     private fun MethodCall.json() = JSONObject(arguments as String)

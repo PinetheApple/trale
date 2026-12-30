@@ -43,6 +43,12 @@ internal class SystemStore(context: Context) {
         /** When a reminder that was put off comes back. */
         const val SNOOZED = "snoozed"
 
+        /** Numbers and texts of the widgets. */
+        const val WIDGETS = "widgets"
+
+        /** Colours of the widgets. */
+        const val WIDGET_LOOK = "widgetLook"
+
         private const val REPLIES = "replies"
         private const val REPLY_ID = "id"
     }

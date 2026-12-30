@@ -9,17 +9,21 @@ import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/reminder_plan.dart';
 import 'package:trale/core/reply_handler.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/core/widget_content.dart';
 import 'package:trale/widget/log/log_sheet.dart';
 
-/// Keeps the reminder as the diary and the settings are, and stores what is
-/// typed in it.
+/// Keeps the widgets and the reminder as the diary and the settings are, and
+/// stores what is typed in the reminder.
 class SystemLink {
   /// Creates the link for the settings of [_notifier].
   SystemLink(this._notifier);
 
   final TraleNotifier _notifier;
 
-  late final ReplyHandler _replies = ReplyHandler(_notifier, onStored: push);
+  late final ReplyHandler _replies = ReplyHandler(
+    _notifier,
+    onStored: () => push(withLook: false),
+  );
 
   Timer? _timer;
 
@@ -58,14 +62,24 @@ class SystemLink {
   }
 
   /// Hands over what changed since the last time.
-  Future<void> push() async {
+  ///
+  /// Only the app itself knows the colours of the phone, so without a screen
+  /// the look stays [withLook] false.
+  Future<void> push({bool withLook = true}) async {
     final AppSystem system = AppSystem();
     final DateTime today = DateTime.now();
     try {
       final AppTexts texts = await AppTexts.load(_notifier);
+      if (withLook) {
+        await _save(system.saveWidgetLook, widgetLook(_notifier));
+      }
       await _save(
         system.saveReminder,
         reminderPlan(_notifier, texts, today: today),
+      );
+      await _save(
+        system.saveWidgets,
+        widgetContent(_notifier, texts, today: today),
       );
     } catch (e) {
       QPAppLogger.error('Failed to update', tag: 'SystemLink', error: e);

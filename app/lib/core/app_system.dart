@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:trale/core/reply.dart';
 
-/// The native side of the app: the reminder to weigh in and the replies typed
-/// in it.
+/// The native side of the app: the reminder to weigh in, the replies typed in
+/// it and the widgets on the home screen.
 class AppSystem {
   /// Returns the singleton instance.
   factory AppSystem() => _instance;
@@ -85,4 +85,12 @@ class AppSystem {
   /// Hands over when to remind, and in which words.
   Future<void> saveReminder(String plan) =>
       _channel.invokeMethod<void>('saveReminder', plan);
+
+  /// Hands over what the widgets show on the next days.
+  Future<void> saveWidgets(String content) =>
+      _channel.invokeMethod<void>('saveWidgets', content);
+
+  /// Hands over the colours of the widgets.
+  Future<void> saveWidgetLook(String look) =>
+      _channel.invokeMethod<void>('saveWidgetLook', look);
 }
