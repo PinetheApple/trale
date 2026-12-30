@@ -150,11 +150,18 @@ const String privacyPolicyUrl =
 /// Donations to the developers of trale.
 const String donationUrl = 'https://ko-fi.com/quantumphysique';
 
-/// App name a backup file is marked with; trale's, so its backups import.
-const String backupApp = 'trale';
+/// The app and the version a backup file is marked with; every change to the
+/// format raises the version.
+const ({String app, int version}) backupFormat = (
+  app: 'pine-trale',
+  version: 2,
+);
 
-/// Version of the backup format; every change to the format raises it.
-const int backupVersion = 1;
+/// The format trale writes, and this app did before it had one of its own.
+const ({String app, int version}) traleBackupFormat = (
+  app: 'trale',
+  version: 1,
+);
 
 /// Difference in kg up to which the trend counts as at a milestone: the noise
 /// of converting units.

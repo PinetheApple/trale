@@ -40,6 +40,20 @@ abstract class DayStore<T> {
     return records.any((T other) => keyOf(other) == key);
   }
 
+  /// Those of [records] whose keys are free, one of each.
+  List<T> newOf(Iterable<T> records) {
+    final Set<String> taken = this.records.map(keyOf).toSet();
+    return <T>[
+      for (final T record in records)
+        if (taken.add(keyOf(record))) record,
+    ];
+  }
+
+  /// Writes [records] to the box; throws if the storage reports an error.
+  Future<void> write(Iterable<T> records) => box.putAll(<String, T>{
+    for (final T record in records) keyOf(record): record,
+  });
+
   /// Stores [put], instead of those at the same keys, and deletes [delete];
   /// false, with nothing changed, if the storage reports an error.
   Future<bool> change({
@@ -48,9 +62,7 @@ abstract class DayStore<T> {
   }) async {
     final bool isDone = await changeTogether(<Box<dynamic>>[box], () async {
       await box.deleteAll(delete.map(keyOf).toList());
-      await box.putAll(<String, T>{
-        for (final T record in put) keyOf(record): record,
-      });
+      await write(put);
     });
     if (isDone) {
       reload();

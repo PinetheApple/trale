@@ -686,7 +686,7 @@
     "nextReminder": "Nächstes Mal am {day}",
     "saveAFile": "Datei speichern",
     "share": "Teilen",
-    "backupNotEncrypted": "Die Datei ist nicht verschlüsselt. Wer sie hat, kann dein Gewicht lesen.",
+    "backupNotEncrypted": "Die Datei ist nicht verschlüsselt. Wer sie hat, kann dein Gewicht und deine Messwerte lesen.",
     "backupSaved": "Sicherung gespeichert",
     "importTitle": "Import",
     "chooseFile": "Datei auswählen",
@@ -719,7 +719,7 @@
     "deleteEverything": "Alles löschen",
     "deleteEverythingHint": "Alle Einträge und Einstellungen auf diesem Telefon",
     "deleteEverythingTitle": "Alles löschen?",
-    "deleteEverythingText": "{count, plural, =0{Das entfernt alle Einstellungen von diesem Telefon.} one{Das entfernt {count} Eintrag und alle Einstellungen von diesem Telefon.} other{Das entfernt {count} Einträge und alle Einstellungen von diesem Telefon.}} Es lässt sich nicht rückgängig machen.",
+    "deleteEverythingText": "Das löscht {entries} und alle Einstellungen von diesem Telefon. Das lässt sich nicht rückgängig machen.",
     "deleteKeepsHealthConnect": "Gewichte, die an Health Connect gesendet wurden, bleiben dort.",
     "saveBackupFirst": "Erst eine Sicherung speichern",
     "everythingDeleted": "Alles wurde gelöscht",
@@ -823,5 +823,10 @@
     "editMeasurements": "Messwerte bearbeiten",
     "noMeasurements": "Noch keine Messwerte",
     "noMeasurementsWith": "Keine Messwerte mit „{query}“",
-    "measurementsStayHere": "Maßband-Werte und Körperfett bleiben in dieser App. Sie werden nicht mit Health Connect geteilt."
+    "measurementsStayHere": "Maßband-Werte und Körperfett bleiben in dieser App. Sie werden nicht mit Health Connect geteilt.",
+    "weighInCount": "{count, plural, one{{count} Gewicht} other{{count} Gewichte}}",
+    "milestoneCount": "{count, plural, one{{count} Meilenstein} other{{count} Meilensteine}}",
+    "deleteSettingsText": "Das löscht alle Einstellungen von diesem Telefon. Das lässt sich nicht rückgängig machen.",
+    "importUnknown": "{file} stammt aus einer Version, die diese App nicht kennt",
+    "importUnknownHint": "Aktualisiere die App und importiere die Datei noch einmal. Es wurde nichts geändert."
 }

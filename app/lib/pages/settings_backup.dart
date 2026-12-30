@@ -6,6 +6,7 @@ import 'package:trale/core/backup_interval.dart';
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/core/user_data.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/choice_rows.dart';
@@ -146,10 +147,16 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
     final AppLocalizations l10n = context.l10n;
     return <Widget>[
       InfoBox(
-        title: failed.isOpened
-            ? l10n.importNoWeights(file: failed.name)
-            : l10n.importCannotOpen(file: failed.name),
-        text: failed.isOpened ? l10n.importNoWeightsHint : l10n.nothingChanged,
+        title: switch (failed.problem) {
+          ImportProblem.empty => l10n.importNoWeights(file: failed.name),
+          ImportProblem.closed => l10n.importCannotOpen(file: failed.name),
+          ImportProblem.unknown => l10n.importUnknown(file: failed.name),
+        },
+        text: switch (failed.problem) {
+          ImportProblem.empty => l10n.importNoWeightsHint,
+          ImportProblem.closed => l10n.nothingChanged,
+          ImportProblem.unknown => l10n.importUnknownHint,
+        },
         isError: true,
       ),
       ButtonRow(
@@ -178,24 +185,22 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
       if (picked.file == null) {
         return;
       }
-      final bool? restoresSettings = await showImportSheet(
-        context,
-        picked.file!,
-      );
+      final FileImport import = FileImport(picked.file!);
+      final bool? restoresSettings = await showImportSheet(context, import);
       if (restoresSettings == null || !mounted) {
         return;
       }
-      final int? count = await applyImport(
+      final bool isDone = await applyImport(
         context,
-        picked.file!,
+        import,
         restoresSettings: restoresSettings,
       );
       if (mounted) {
         showAppMessage(
           context,
-          text: count == null
-              ? context.l10n.actionFailed
-              : context.l10n.importDone(count: count),
+          text: isDone
+              ? context.l10n.importDone(count: import.added)
+              : context.l10n.actionFailed,
         );
       }
     } finally {

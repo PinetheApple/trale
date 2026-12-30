@@ -424,6 +424,14 @@ class Preferences extends QPPreferences {
       defaultWeightGoal.name,
       isValid: (String value) => value.toWeightGoal() != null,
     ),
+    'milestoneStep': QPBackupSetting<String>(
+      defaultMilestoneStep.name,
+      isValid: MilestoneStep.values.asNameMap().containsKey,
+    ),
+    'trackedParts': QPBackupSetting<String>(
+      encodeBodyParts(defaultTrackedParts),
+      isValid: isBodyParts,
+    ),
   };
 
   /// Whether the target date getters can read [value].

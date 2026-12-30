@@ -19,6 +19,7 @@ import 'package:trale/core/stats_range.dart';
 import 'package:trale/core/today_row.dart';
 import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/units.dart';
+import 'package:trale/core/user_data.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
 import 'package:trale/theme/app_colors.dart';
@@ -54,7 +55,7 @@ class TraleNotifier extends QPNotifier {
   /// Deletes all entries, settings and reminders; false, with everything still
   /// there, if the storage reports an error.
   Future<bool> deleteEverything() async {
-    if (!await MeasurementDatabase().deleteAllMeasurements()) {
+    if (!await deleteAllEntries()) {
       return false;
     }
     await factoryReset();

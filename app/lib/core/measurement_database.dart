@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/box_change.dart';
 import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/measurement.dart';
@@ -308,24 +309,17 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     if (plan.added.isEmpty && plan.notes.isEmpty) {
       return 0;
     }
-    try {
-      final Iterable<int> keys = await box.addAll(plan.added);
-      try {
-        await box.putAll(plan.notes);
-      } catch (_) {
-        await box.deleteAll(keys);
-        rethrow;
-      }
-    } catch (e) {
-      QPAppLogger.error(
-        'Failed to insert measurements',
-        tag: 'Database',
-        error: e,
-      );
+    if (!await changeTogether(<Box<dynamic>>[box], () => write(plan))) {
       return null;
     }
     await reinit(hasNewWeight: true);
     return plan.added.length;
+  }
+
+  /// Writes [plan] to the box; throws if the storage reports an error.
+  Future<void> write(ImportPlan plan) async {
+    await box.addAll(plan.added);
+    await box.putAll(plan.notes);
   }
 
   /// Deletes [m]; false if the storage reports an error.
@@ -335,22 +329,6 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     } catch (e) {
       QPAppLogger.error(
         'Failed to delete measurement',
-        tag: 'Database',
-        error: e,
-      );
-      return false;
-    }
-    await reinit();
-    return true;
-  }
-
-  /// Deletes all measurements; false if the storage reports an error.
-  Future<bool> deleteAllMeasurements() async {
-    try {
-      await box.clear();
-    } catch (e) {
-      QPAppLogger.error(
-        'Failed to delete all measurements',
         tag: 'Database',
         error: e,
       );

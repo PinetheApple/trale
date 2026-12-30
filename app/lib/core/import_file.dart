@@ -4,7 +4,9 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/backup.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/measurement.dart';
+import 'package:trale/core/milestone.dart';
 
 /// What a file to import holds.
 @immutable
@@ -16,7 +18,9 @@ class ImportFile {
   });
 
   /// Reads the [content] of a file by its [extension], null if it holds
-  /// neither weights nor settings.
+  /// neither entries nor settings.
+  ///
+  /// Throws an [UnknownBackupFormat] for a backup of another version.
   static ImportFile? read(String content, {required String extension}) {
     final ImportFile? file = switch (extension.toLowerCase()) {
       'json' => _readBackup(content),
@@ -30,9 +34,7 @@ class ImportFile {
       ),
       _ => null,
     };
-    return file == null || file.measurements.isEmpty && !file.hasSettings
-        ? null
-        : file;
+    return file == null || file.count == 0 && !file.hasSettings ? null : file;
   }
 
   static ImportFile? _readBackup(String content) {
@@ -43,6 +45,8 @@ class ImportFile {
         unreadLines: 0,
         backup: backup,
       );
+    } on UnknownBackupFormat {
+      rethrow;
     } on FormatException catch (e) {
       QPAppLogger.warning('Invalid backup', tag: 'Import', error: e);
       return null;
@@ -78,6 +82,15 @@ class ImportFile {
 
   /// The backup the file is, null for other formats.
   final Backup? backup;
+
+  /// The body measurements in the file.
+  List<BodyMeasurement> get body => backup?.body ?? const <BodyMeasurement>[];
+
+  /// The milestones in the file.
+  List<Milestone> get milestones => backup?.milestones ?? const <Milestone>[];
+
+  /// How many entries of all kinds the file holds.
+  int get count => measurements.length + body.length + milestones.length;
 
   /// Whether the file holds settings.
   bool get hasSettings => backup?.hasSettings ?? false;
