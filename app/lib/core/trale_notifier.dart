@@ -10,6 +10,7 @@ import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/palette.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/print_format.dart';
 import 'package:trale/core/stats_range.dart';
@@ -17,6 +18,8 @@ import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
+import 'package:trale/theme/app_colors.dart';
+import 'package:trale/theme/app_theme.dart';
 
 part 'trale_notifier/backup_state.dart';
 part 'trale_notifier/reminder_state.dart';
@@ -32,6 +35,16 @@ class TraleNotifier extends QPNotifier {
 
   /// Typed access to trale's own [Preferences] subclass.
   Preferences get _prefs => prefs as Preferences;
+
+  @override
+  Color get seedColor => seedOf(palette);
+
+  /// The colour the accents of [palette] are made from.
+  Color seedOf(Palette palette) => switch (palette) {
+    Palette.standard => appSeedColor,
+    Palette.system => systemSeedColor,
+    _ => palette.qpTheme!.seed,
+  };
 
   /// Whether a recompute for a changed goal is already scheduled.
   bool _goalRecomputePending = false;

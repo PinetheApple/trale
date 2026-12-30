@@ -1004,5 +1004,6 @@
     "homeLayout": "Anordnung",
     "homeStatsHint": "Tippe auf eine Karte, um auszuwählen, was sie zeigt.",
     "timeToTarget": "Zeit bis zum Ziel",
-    "defaultHomeStat": "Standard: {stat}"
+    "defaultHomeStat": "Standard: {stat}",
+    "defaultPalette": "Standard"
 }

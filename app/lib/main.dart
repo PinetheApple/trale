@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/app.dart';
 import 'package:trale/core/health_connect_service.dart';
-import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/preferences.dart';
@@ -26,42 +26,32 @@ Future<void> main() async {
   QuickActionsService().init();
 
   runApp(
-    QPApp<TraleNotifier>(
+    TraleApp(
       notifier: TraleNotifier(),
-      expressive: true,
       // Monochrome trale icon for the notification tray.
       notificationIcon: '@drawable/ic_notification',
-      onExtraInit: () async {
-        await Hive.initFlutter();
-        Hive.registerAdapter<Measurement>(MeasurementAdapter());
-        await Hive.openBox<Measurement>(measurementBoxName);
-        try {
-          await HealthConnectService().init();
-          if (Preferences().healthConnectEnabled &&
-              Preferences().healthConnectImportEnabled) {
-            unawaited(HealthConnectService().importMeasurements(days: 30));
-          }
-        } catch (e) {
-          QPAppLogger.error(
-            'HealthConnectService init failed',
-            tag: 'Main',
-            error: e,
-          );
-        }
-      },
-      buildRoutes: () => <String, WidgetBuilder>{'/': (_) => const Splash()},
+      onInit: _initData,
+      home: const Splash(),
       onGenerateRoute: buildReminderRoute,
-      buildStrings: (BuildContext ctx) => qpStringsFromL10n(ctx.l10n),
-      // AppLocalizations.localizationsDelegates is generated against
-      // flutter_localizations, whose delegates provide the legacy
-      // MaterialLocalizations type. material_ui's MaterialApp needs its own,
-      // so pair the generated app delegate with material_ui's delegates.
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      onGenerateTitle: (BuildContext ctx) => ctx.l10n.trale,
     ),
   );
+}
+
+Future<void> _initData() async {
+  await Hive.initFlutter();
+  Hive.registerAdapter<Measurement>(MeasurementAdapter());
+  await Hive.openBox<Measurement>(measurementBoxName);
+  try {
+    await HealthConnectService().init();
+    if (Preferences().healthConnectEnabled &&
+        Preferences().healthConnectImportEnabled) {
+      unawaited(HealthConnectService().importMeasurements(days: 30));
+    }
+  } catch (e) {
+    QPAppLogger.error(
+      'HealthConnectService init failed',
+      tag: 'Main',
+      error: e,
+    );
+  }
 }

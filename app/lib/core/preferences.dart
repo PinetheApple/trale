@@ -6,6 +6,7 @@ import 'package:trale/core/constants.dart';
 import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
+import 'package:trale/core/palette.dart';
 import 'package:trale/core/smoothing.dart';
 import 'package:trale/core/stats_range.dart';
 import 'package:trale/core/unit_precision.dart';
@@ -53,6 +54,10 @@ class Preferences extends QPPreferences {
 
   @override
   String get defaultThemeName => QPCustomTheme.water.name;
+
+  /// Default colour palette. Not [defaultThemeName], which quantumphysique
+  /// looks up among its own palettes.
+  final Palette defaultPalette = Palette.standard;
 
   // ---------------------------------------------------------------------------
   // Trale-specific default values
@@ -181,10 +186,14 @@ class Preferences extends QPPreferences {
 
   @override
   void loadDefaultSettings({bool override = false}) {
+    final bool paletteMissing = !prefs.containsKey('qp_theme');
     // Apply all QP-owned defaults first.
     super.loadDefaultSettings(override: override);
 
     // Trale-specific defaults.
+    if (override || paletteMissing) {
+      palette = defaultPalette;
+    }
     if (override || !prefs.containsKey('unit')) {
       unit = defaultUnit;
     }
@@ -324,6 +333,10 @@ class Preferences extends QPPreferences {
   Map<String, QPBackupSetting<Object>> get backupSettings =>
       <String, QPBackupSetting<Object>>{
         ...super.backupSettings,
+        'qp_theme': QPBackupSetting<String>(
+          defaultPalette.name,
+          isValid: (String value) => value.toPalette() != null,
+        ),
         'unit': QPBackupSetting<String>(
           defaultUnit.name,
           isValid: (String value) => value.toTraleUnit() != null,

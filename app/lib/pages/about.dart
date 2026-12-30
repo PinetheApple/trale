@@ -11,6 +11,13 @@ import 'package:trale/widget/sinewave.dart';
 final List<QPThirdPartyLicence> tplsAssets =
     <QPThirdPartyLicence>[
       const QPThirdPartyLicence(
+        name: 'Instrument Sans',
+        url: 'https://github.com/Instrument/instrument-sans',
+        licence: 'SIL Open Font',
+        author: 'Instrument Sans Project Authors',
+        years: '2022',
+      ),
+      const QPThirdPartyLicence(
         name: 'Roboto Flex',
         url: 'https://github.com/TypeNetwork/Roboto-Flex',
         licence: 'SIL Open Font',

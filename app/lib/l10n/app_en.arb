@@ -1336,5 +1336,9 @@
                 "example": "Monthly trend"
             }
         }
+    },
+    "defaultPalette": "Default",
+    "@defaultPalette": {
+        "description": "Name of the app's own colour palette"
     }
 }

@@ -230,7 +230,7 @@ class _StatsScreen extends State<StatsScreen>
                 child: Center(
                   child: Text(
                     l10n.stats,
-                    style: Theme.of(context).textTheme.sporty.displaySmall,
+                    style: Theme.of(context).textTheme.sporty.headlineLarge,
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -286,7 +286,7 @@ class _StatsScreen extends State<StatsScreen>
                 child: Center(
                   child: Text(
                     l10n.allTimeStats,
-                    style: Theme.of(context).textTheme.sporty.displaySmall,
+                    style: Theme.of(context).textTheme.sporty.headlineLarge,
                     textAlign: TextAlign.center,
                   ),
                 ),
