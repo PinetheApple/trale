@@ -3,14 +3,16 @@ import 'package:provider/provider.dart';
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/trend_chart_data.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/core/zoom_level.dart';
 import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/chart/chart_summary.dart';
+import 'package:trale/widget/chart/trend_chart.dart';
 import 'package:trale/widget/choice_control.dart';
-import 'package:trale/widget/today/trend_chart.dart';
 import 'package:trale/widget/weight_texts.dart';
 
 /// The chart of Today with the tabs for its period.
@@ -33,11 +35,14 @@ class TodayChart extends StatelessWidget {
         ? notifier.zoomLevel
         : ZoomLevel.all;
     final double scaling = notifier.unit.scaling;
+    final int? days = period.days;
     final TrendChartData data = TrendChartData.of(
+      MeasurementInterpolation(),
+      from: days == null ? null : dayAfter(summary.trendDay!, -days),
       end: summary.trendDay!,
-      days: period.days,
       unitInKg: scaling,
       minSpan: ChartLayout.minSpanKg / scaling,
+      showBand: notifier.showsBand,
     );
     return Column(
       children: <Widget>[
@@ -45,7 +50,7 @@ class TodayChart extends StatelessWidget {
           data: data,
           grid: notifier.rulerGrid,
           reading: summary.lastEntry!.measurement.weight / scaling,
-          summary: _summary(context, data),
+          summary: chartSummary(context, data),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(
@@ -83,24 +88,4 @@ class TodayChart extends StatelessWidget {
           count: months ~/ DateTime.monthsPerYear,
         ),
       };
-
-  String _summary(BuildContext context, TrendChartData data) {
-    final AppLocalizations l10n = context.l10n;
-    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
-    final double scaling = notifier.unit.scaling;
-    String text(double inUnit) => notifier.weightText(inUnit * scaling);
-    final String from = text(data.trend.first);
-    final String to = text(data.trend.last);
-    final String day = DateWords.of(context).day(data.start);
-    final String trend = from == to
-        ? l10n.chartHeld(weight: to, day: day)
-        : data.trend.last < data.trend.first
-        ? l10n.chartFell(from: from, to: to, day: day)
-        : l10n.chartRose(from: from, to: to, day: day);
-    return <String>[
-      trend,
-      if (data.plan.lastOrNull case final ChartPoint plan)
-        l10n.chartPlan(weight: text(plan.weight)),
-    ].join(' ');
-  }
 }

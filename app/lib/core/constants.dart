@@ -29,6 +29,19 @@ const double weightRoundingFactor = 1e10;
 /// of body weight per day: 0.005 kg/day at 83 kg.
 const double minSlopeToTarget = 0.00006;
 
+/// Weeks whose pace a forecast looks back on, at most and at least.
+const int maxForecastWeeks = 8;
+
+/// See [maxForecastWeeks]: fewer do not show how much the pace varies.
+const int minForecastWeeks = 3;
+
+/// Least a forecast lets the pace vary, as a fraction of it: even a steady
+/// diary does not promise a day.
+const double minPaceSpread = 0.1;
+
+/// Days beyond which a forecast says nothing: two years.
+const int maxForecastDays = 730;
+
 /// Median gap in days between measurements from which a diary is read as
 /// sparse: its rate is then the tissue trend's level change over
 /// [sparseRateWindowInDays], which such a diary separates better from the

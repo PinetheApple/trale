@@ -72,6 +72,10 @@ extension StatsStateExtension on TraleNotifier {
   /// getter for stats use interpolation
   bool get statsUseInterpolation => _prefs.statsUseInterpolation;
 
+  /// Whether statistics are shown from the trend, as they have to be while
+  /// readings are hidden.
+  bool get statsShowTrend => trendOnly || statsUseInterpolation;
+
   /// setter for stats use interpolation
   set statsUseInterpolation(bool useInterpolation) {
     if (statsUseInterpolation != useInterpolation) {

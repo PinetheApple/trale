@@ -2145,5 +2145,463 @@
     "clearSearch": "Clear search",
     "@clearSearch": {
         "description": "Button that empties the search field"
+    },
+    "trendToday": "Trend today",
+    "@trendToday": {
+        "description": "Label of the trend weight above the chart of Trends"
+    },
+    "trendOnDay": "Trend on {day}",
+    "@trendOnDay": {
+        "description": "Label of the trend weight above the chart of a period that is over",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "10 October"
+            }
+        }
+    },
+    "sinceDay": "Since {day}",
+    "@sinceDay": {
+        "description": "A period from a day until today, and the change of the trend over it",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "4 June"
+            }
+        }
+    },
+    "dayRange": "{from} to {to}",
+    "@dayRange": {
+        "description": "A period between two days or parts of a month",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "4 June"
+            },
+            "to": {
+                "type": "String",
+                "example": "10 October"
+            }
+        }
+    },
+    "dayCount": "{count, plural, one{{count} day} other{{count} days}}",
+    "@dayCount": {
+        "description": "Length of a period",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "193"
+            }
+        }
+    },
+    "daysAgo": "{count, plural, =0{Today} one{{count} day ago} other{{count} days ago}}",
+    "@daysAgo": {
+        "description": "How long ago the first entry is",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "193"
+            }
+        }
+    },
+    "period": "Period",
+    "@period": {
+        "description": "Title of the sheet to choose the period of Trends"
+    },
+    "choosePeriod": "Choose the period",
+    "@choosePeriod": {
+        "description": "Hint of the button that opens the periods, for screen readers"
+    },
+    "periodLastMonth": "Last month",
+    "@periodLastMonth": {
+        "description": "A period of Trends"
+    },
+    "periodLastTwoMonths": "Last 2 months",
+    "@periodLastTwoMonths": {
+        "description": "A period of Trends"
+    },
+    "periodLastHalfYear": "Last 6 months",
+    "@periodLastHalfYear": {
+        "description": "A period of Trends"
+    },
+    "periodLastYear": "Last year",
+    "@periodLastYear": {
+        "description": "A period of Trends"
+    },
+    "periodSinceGoal": "Since goal",
+    "@periodSinceGoal": {
+        "description": "A period of Trends, from the day the goal was set"
+    },
+    "periodAllEntries": "All entries",
+    "@periodAllEntries": {
+        "description": "A period of Trends"
+    },
+    "periodCustom": "Custom",
+    "@periodCustom": {
+        "description": "A period of Trends with two chosen days"
+    },
+    "chooseBothDates": "Choose both dates",
+    "@chooseBothDates": {
+        "description": "Value of the custom period before it has dates"
+    },
+    "periodFrom": "From",
+    "@periodFrom": {
+        "description": "First day of the custom period"
+    },
+    "periodTo": "To",
+    "@periodTo": {
+        "description": "Last day of the custom period"
+    },
+    "showPeriod": "Show this period",
+    "@showPeriod": {
+        "description": "Button that takes the custom period"
+    },
+    "dateOutside": "Choose a day from {from} to {to}",
+    "@dateOutside": {
+        "description": "A typed date cannot be taken here",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "4 June"
+            },
+            "to": {
+                "type": "String",
+                "example": "14 December"
+            }
+        }
+    },
+    "noEntryThatDay": "That day has no entry",
+    "@noEntryThatDay": {
+        "description": "A typed date cannot be taken here"
+    },
+    "showAsList": "Show as a list",
+    "@showAsList": {
+        "description": "Button of Trends"
+    },
+    "showAsChart": "Show the chart",
+    "@showAsChart": {
+        "description": "Button of Trends"
+    },
+    "readDay": "Read a single day",
+    "@readDay": {
+        "description": "Button that marks a day of the chart"
+    },
+    "previousDay": "Previous day",
+    "@previousDay": {
+        "description": "Button that moves the mark on the chart"
+    },
+    "nextDay": "Next day",
+    "@nextDay": {
+        "description": "Button that moves the mark on the chart"
+    },
+    "noWeighIn": "No weigh-in",
+    "@noWeighIn": {
+        "description": "The chosen day of the chart has no entry"
+    },
+    "weighedIn": "Weighed in",
+    "@weighedIn": {
+        "description": "The chosen day of the chart has an entry, whose weight is hidden"
+    },
+    "scaleRead": "Scale {weight}",
+    "@scaleRead": {
+        "description": "Reading of the chosen day of the chart",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "84.2 kg"
+            }
+        }
+    },
+    "withPlan": "{reading}, plan {weight}",
+    "@withPlan": {
+        "description": "What the chosen day of the chart had, and its planned weight",
+        "placeholders": {
+            "reading": {
+                "type": "String",
+                "example": "No weigh-in"
+            },
+            "weight": {
+                "type": "String",
+                "example": "83.6 kg"
+            }
+        }
+    },
+    "sinceThen": "Since then",
+    "@sinceThen": {
+        "description": "Change of the trend since the chosen day"
+    },
+    "openInDiary": "Open in Diary",
+    "@openInDiary": {
+        "description": "Row that opens the chosen day in the diary"
+    },
+    "backToAllNumbers": "Back to all numbers",
+    "@backToAllNumbers": {
+        "description": "Row that ends reading a single day"
+    },
+    "changeGroup": "Change",
+    "@changeGroup": {
+        "description": "Group of numbers in Trends"
+    },
+    "lastSevenDays": "Last 7 days",
+    "@lastSevenDays": {
+        "description": "Change of the trend over the last days"
+    },
+    "lastYearDays": "Last 365 days",
+    "@lastYearDays": {
+        "description": "Change of the trend over the last days"
+    },
+    "pacePerMonth": "{change} a month, {percent} of your weight a week",
+    "@pacePerMonth": {
+        "description": "Below the pace per week",
+        "placeholders": {
+            "change": {
+                "type": "String",
+                "example": "−1.3 kg"
+            },
+            "percent": {
+                "type": "String",
+                "example": "−0.4%"
+            }
+        }
+    },
+    "headingGroup": "Where it is heading",
+    "@headingGroup": {
+        "description": "Group of numbers in Trends"
+    },
+    "inAWeek": "In a week",
+    "@inAWeek": {
+        "description": "Expected weight"
+    },
+    "inAMonth": "In a month",
+    "@inAMonth": {
+        "description": "Expected weight"
+    },
+    "estimatesNote": "Estimates from your current pace. They move as you log.",
+    "@estimatesNote": {
+        "description": "Below the expected weights"
+    },
+    "forecastOpen": "{from} or later",
+    "@forecastOpen": {
+        "description": "The goal is reached at the earliest then",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "late Apr"
+            }
+        }
+    },
+    "forecastTooFar": "More than two years away",
+    "@forecastTooFar": {
+        "description": "The goal is reached then"
+    },
+    "monthEarly": "early {month}",
+    "@monthEarly": {
+        "description": "The first ten days of a month",
+        "placeholders": {
+            "month": {
+                "type": "String",
+                "example": "Jun"
+            }
+        }
+    },
+    "monthMiddle": "mid {month}",
+    "@monthMiddle": {
+        "description": "The middle ten days of a month",
+        "placeholders": {
+            "month": {
+                "type": "String",
+                "example": "Jun"
+            }
+        }
+    },
+    "monthLate": "late {month}",
+    "@monthLate": {
+        "description": "The last days of a month",
+        "placeholders": {
+            "month": {
+                "type": "String",
+                "example": "Apr"
+            }
+        }
+    },
+    "periodGroup": "In this period",
+    "@periodGroup": {
+        "description": "Group of numbers in Trends"
+    },
+    "lowest": "Lowest",
+    "@lowest": {
+        "description": "Lowest weight of the period"
+    },
+    "highest": "Highest",
+    "@highest": {
+        "description": "Highest weight of the period"
+    },
+    "average": "Average",
+    "@average": {
+        "description": "Average weight of the period"
+    },
+    "medianValue": "Median {weight}",
+    "@medianValue": {
+        "description": "Below the average weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "85.6"
+            }
+        }
+    },
+    "dailySwing": "Usual daily swing",
+    "@dailySwing": {
+        "description": "How far readings usually are from the trend"
+    },
+    "fromYourHeight": "From your height, {height}",
+    "@fromYourHeight": {
+        "description": "Below the body mass index",
+        "placeholders": {
+            "height": {
+                "type": "String",
+                "example": "178 cm"
+            }
+        }
+    },
+    "noWeighInsInPeriod": "No weigh-ins in this period",
+    "@noWeighInsInPeriod": {
+        "description": "Instead of numbers that need readings"
+    },
+    "weekdayGroup": "By weekday",
+    "@weekdayGroup": {
+        "description": "Group of numbers in Trends"
+    },
+    "weekdayHigh": "Compared with your trend. Your {weekday}s run a little high, so one high {weekday} means little.",
+    "@weekdayHigh": {
+        "description": "Below the title of the weekdays",
+        "placeholders": {
+            "weekday": {
+                "type": "String",
+                "example": "Monday"
+            }
+        }
+    },
+    "weekdayLow": "Compared with your trend. Your {weekday}s run a little low, so one low {weekday} means little.",
+    "@weekdayLow": {
+        "description": "Below the title of the weekdays",
+        "placeholders": {
+            "weekday": {
+                "type": "String",
+                "example": "Friday"
+            }
+        }
+    },
+    "weekdayEven": "Compared with your trend. No weekday stands out.",
+    "@weekdayEven": {
+        "description": "Below the title of the weekdays"
+    },
+    "weekdayTooFew": "This appears once every weekday has two weigh-ins.",
+    "@weekdayTooFew": {
+        "description": "Instead of the weekdays with too few entries"
+    },
+    "weekdayNeedsOne": "{count, plural, one{{days} still needs one more.} other{{days} still need one more.}}",
+    "@weekdayNeedsOne": {
+        "description": "Which weekdays have one entry",
+        "placeholders": {
+            "days": {
+                "type": "String",
+                "example": "Thursday and Sunday"
+            },
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "weekdayNeedsTwo": "{count, plural, one{{days} still needs two.} other{{days} still need two.}}",
+    "@weekdayNeedsTwo": {
+        "description": "Which weekdays have no entry",
+        "placeholders": {
+            "days": {
+                "type": "String",
+                "example": "Thursday and Sunday"
+            },
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "listEnd": "{items} and {last}",
+    "@listEnd": {
+        "description": "End of a list",
+        "placeholders": {
+            "items": {
+                "type": "String",
+                "example": "Monday, Thursday"
+            },
+            "last": {
+                "type": "String",
+                "example": "Sunday"
+            }
+        }
+    },
+    "entriesGroup": "All your entries",
+    "@entriesGroup": {
+        "description": "Group of numbers in Trends"
+    },
+    "weighIns": "Weigh-ins",
+    "@weighIns": {
+        "description": "Number of entries"
+    },
+    "entriesPerWeek": "Per week",
+    "@entriesPerWeek": {
+        "description": "Entries per week"
+    },
+    "daysInARow": "Most days in a row",
+    "@daysInARow": {
+        "description": "Longest run of days with an entry"
+    },
+    "daysInARowNow": "{count} now",
+    "@daysInARowNow": {
+        "description": "Days with an entry in a row up to today",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "5"
+            }
+        }
+    },
+    "longestGapRow": "Longest gap",
+    "@longestGapRow": {
+        "description": "Longest run of days without an entry"
+    },
+    "firstEntry": "First entry",
+    "@firstEntry": {
+        "description": "Day of the first entry"
+    },
+    "weekOf": "Week of",
+    "@weekOf": {
+        "description": "Column of the list of weeks"
+    },
+    "weekSummary": "{change}, {count, plural, one{{count} weigh-in} other{{count} weigh-ins}}",
+    "@weekSummary": {
+        "description": "Change of the trend in a week and its number of entries",
+        "placeholders": {
+            "change": {
+                "type": "String",
+                "example": "−0.3 kg"
+            },
+            "count": {
+                "type": "int",
+                "example": "7"
+            }
+        }
+    },
+    "weekOfDay": "Week of {day}",
+    "@weekOfDay": {
+        "description": "A row of the list of weeks, for screen readers",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "7 Dec"
+            }
+        }
     }
 }

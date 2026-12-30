@@ -271,6 +271,40 @@ abstract final class ChartLayout {
 
   /// Least the weights of the chart cover, in kg.
   static const double minSpanKg = 2;
+
+  /// Height of the chart above the settings it shows.
+  static const double previewHeight = 210;
+
+  /// Smallest height of the window, relative to that chart, that keeps it in
+  /// view while the settings scroll.
+  static const double pinnedPreviewRatio = 3;
+
+  /// How far the grid goes on after the last day, before its numbers.
+  static const double axisInset = 14;
+
+  /// Gap between the grid and its numbers.
+  static const double axisGap = 8;
+
+  /// Least distance of two lines of a grid with numbers.
+  static const double minAxisSpacing = 44;
+
+  /// Opacity of the range readings are expected in.
+  static const double bandOpacity = 0.7;
+
+  /// Opacity of every other stripe between the lines of the grid.
+  static const double stripeOpacity = 0.6;
+
+  /// Width of the line at the chosen day.
+  static const double selectionWidth = 1.5;
+
+  /// Size of a mark of the legend.
+  static const Size legendMark = Size(18, 4);
+
+  /// Height of the bars of the weekdays above and below their line.
+  static const double weekdayBarHeight = 34;
+
+  /// Share of its column that the bar of a weekday is wide.
+  static const double weekdayBarWidth = 0.5;
 }
 
 /// Durations of animations.

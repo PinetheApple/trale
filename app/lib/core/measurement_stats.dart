@@ -3,17 +3,21 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:ml_linalg/linalg.dart';
 import 'package:ml_linalg/vector.dart';
-import 'package:provider/provider.dart';
 
 import 'package:trale/core/constants.dart' as constants;
 import 'package:trale/core/date_words.dart';
+import 'package:trale/core/forecast.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/stats_range.dart';
-import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/core/vector_stats.dart';
 import 'package:trale/core/weight_goal.dart';
+
+/// How far the readings of a weekday are from the trend on average [kg], zero
+/// without any, and on how many [days] there were readings.
+typedef WeekdayDeviation = ({double mean, int days});
 
 /// class providing an API to handle interpolation of measurements
 class MeasurementStats {
@@ -78,17 +82,28 @@ class MeasurementStats {
 
   /// get weights in stats range
   Vector get weights =>
-      _weights ??= ip.weightsInRange(from: fromDate, to: toDate);
+      _weights ??= ip.weightsInRange(from: fromDate, to: _trendEnd);
 
-  /// get toDate, default to now if null
-  DateTime get toDate => _dates.to ?? DateTime.now();
+  /// End of the trend in the stats range: after a long break the curve only
+  /// leads out behind the last measurement.
+  DateTime get _trendEnd =>
+      weightToday == null && toDate.isAfter(db.lastDate) ? db.lastDate : toDate;
+
+  /// End of the stats range: now, or an earlier day the user chose.
+  DateTime get toDate {
+    final DateTime? to = _dates.to;
+    // The first entry may be newer than a stored day.
+    return to == null || to.isBefore(db.firstDate) ? DateTime.now() : to;
+  }
 
   /// Start of the stats range, at the earliest the first measurement: before
   /// it the interpolation only leads in.
   DateTime get fromDate {
     final DateTime first = db.firstDate;
     final DateTime? from = _dates.from;
-    return from == null || from.isBefore(first) ? first : from;
+    return from == null || from.isBefore(first) || from.isAfter(toDate)
+        ? first
+        : from;
   }
 
   /// get number of measurements in stats range
@@ -106,9 +121,6 @@ class MeasurementStats {
   /// re initialize database
   void reinit() {
     _globalStreakList = null;
-    _deltaWeightLastWeek = null;
-    _deltaWeightLastMonth = null;
-    _deltaWeightLastYear = null;
     _measurements = null;
     _weights = null;
     _diff = null;
@@ -119,30 +131,19 @@ class MeasurementStats {
   /// initialize database
   void init() {}
 
-  /// return difference of smoothed weights over last [nDays]
-  double? deltaWeightLastNDays(int nDays) {
+  /// Change of the trend over the last [days] in kg, null while the diary does
+  /// not cover them.
+  double? changeOverDays(int days) {
     final DateTime today = DateTime.now();
+    final DateTime start = dayAfter(today, -days);
     final double? weight = ip.interpolationForDay(today);
-    final double? weightLastN = ip.interpolationForDay(
-      today.subtract(Duration(days: nDays)),
-    );
-    if (weight == null || weightLastN == null) {
+    if (db.isEmpty ||
+        weight == null ||
+        start.isBefore(DateUtils.dateOnly(db.firstDate))) {
       return null;
     }
-    return weight - weightLastN;
+    return weight - ip.interpolationForDay(start)!;
   }
-
-  /// get max weight
-  double? get maxWeight => measurements.max();
-
-  /// get max interpolated weight in stats range
-  double? get maxInterpolatedWeight => weights.max();
-
-  /// get min weight
-  double? get minWeight => measurements.min();
-
-  /// get min interpolated weight in stats range
-  double? get minInterpolatedWeight => weights.min();
 
   /// get max measured weight with date in stats range
   ({double? weight, DateTime? date}) get maxWeightDate {
@@ -181,7 +182,7 @@ class MeasurementStats {
     if (nMeasurements == 0) {
       return (weight: null, date: null);
     }
-    final Vector dates = ip.timesInRange(from: fromDate, to: toDate);
+    final Vector dates = ip.timesInRange(from: fromDate, to: _trendEnd);
     final int maxIndex = weights.argmax();
     return (
       weight: weights[maxIndex],
@@ -194,7 +195,7 @@ class MeasurementStats {
     if (nMeasurements == 0) {
       return (weight: null, date: null);
     }
-    final Vector dates = ip.timesInRange(from: fromDate, to: toDate);
+    final Vector dates = ip.timesInRange(from: fromDate, to: _trendEnd);
     final int minIndex = weights.argmin();
     return (
       weight: weights[minIndex],
@@ -202,33 +203,27 @@ class MeasurementStats {
     );
   }
 
-  /// get mean weight
-  double? get meanWeight => measurements.mean();
+  /// Mean measurement in the stats range, null without one.
+  double? get meanWeight => nMeasurements == 0 ? null : measurements.mean();
 
-  /// get mean interpolated weight in stats range
-  double? get meanInterpolatedWeight => weights.mean();
+  /// Mean of the trend in the stats range.
+  double get meanInterpolatedWeight => weights.mean();
 
-  /// get median weight
-  double? get medianWeight => measurements.median();
+  /// Median measurement in the stats range, null without one.
+  double? get medianWeight => nMeasurements == 0 ? null : measurements.median();
 
-  /// get median weight
-  double? get medianInterpolatedWeight => weights.median();
+  /// Median of the trend in the stats range.
+  double get medianInterpolatedWeight => weights.median();
 
-  /// get current BMI
-  double? currentBMI(BuildContext context) {
-    final TraleNotifier notifier = Provider.of<TraleNotifier>(
-      context,
-      listen: false,
-    );
-    if (notifier.userHeight == null) {
-      return null;
-    }
+  /// Body mass index of the trend today at [height] cm, null without either.
+  double? bmiAt(double? height) {
     final double? weight = weightToday;
-    if (weight == null) {
-      return null;
-    }
-    return weight / (notifier.userHeight! * notifier.userHeight! * 0.0001);
+    return height == null || weight == null
+        ? null
+        : weight / pow(height / _cmPerMetre, 2);
   }
+
+  static const double _cmPerMetre = 100;
 
   /// Trend weight at the start of the stats range [kg].
   double? get weightAtStart => ip.interpolationForDay(fromDate);
@@ -243,22 +238,12 @@ class MeasurementStats {
     return end - start;
   }
 
-  /// the start of the first measurement until now
-  /// get time of records
-  Duration get deltaTime => toDate.difference(fromDate);
-
-  /// get frequency of taking measurements (in stats range) [/week]
-  double? get frequency => 7 * nMeasurements / (deltaTime.inDays + 1);
-
   ////////////////////////////////////////////////////////////////////
   // Global stats (always computed over the full measurement range) //
   ////////////////////////////////////////////////////////////////////
 
   /// get total number of measurements (all time)
   int get globalNMeasurements => db.nMeasurements;
-
-  /// the start of the first measurement until now (all time)
-  Duration get globalDeltaTime => DateTime.now().difference(db.firstDate);
 
   Vector? _globalStreakList;
 
@@ -394,37 +379,38 @@ class MeasurementStats {
     return Vector.fromList(streakList);
   }
 
-  double? _deltaWeightLastYear;
-
-  /// get weight change [kg] within last month from last measurement
-  double? get deltaWeightLastYear =>
-      _deltaWeightLastYear ??= deltaWeightLastNDays(365);
-
-  double? _deltaWeightLastMonth;
-
-  /// get weight change [kg] within last month from last measurement
-  double? get deltaWeightLastMonth =>
-      _deltaWeightLastMonth ??= deltaWeightLastNDays(30);
-
-  double? _deltaWeightLastWeek;
-
-  /// get weight change [kg] within last week from last measurement
-  double? get deltaWeightLastWeek =>
-      _deltaWeightLastWeek ??= deltaWeightLastNDays(7);
-
-  /// get time until the trend enters [range]
-  Duration? timeToTargetRange(TargetRange? range) {
-    if (range == null) {
-      return null;
-    }
-
+  /// Change of the trend per day [kg] in each of the last full weeks, newest
+  /// first and up to [constants.maxForecastWeeks].
+  List<double> get recentPaces {
+    final DateTime today = DateTime.now();
     final double? weight = weightToday;
-    // if no interpolation value for today, no prediction
-    if (weight == null) {
-      return null;
+    if (db.isEmpty || weight == null) {
+      return const <double>[];
     }
-    return range.timeToEnter(weight: weight, slope: rate);
+    final int weeks = min(
+      constants.maxForecastWeeks,
+      daysBetween(db.firstDate, today) ~/ DateTime.daysPerWeek,
+    );
+    final List<double> ends = <double>[
+      for (int week = 0; week <= weeks; week++)
+        ip.interpolationForDay(dayAfter(today, -week * DateTime.daysPerWeek))!,
+    ];
+    return <double>[
+      for (int week = 0; week < weeks; week++)
+        (ends[week] - ends[week + 1]) / DateTime.daysPerWeek,
+    ];
   }
+
+  /// When the trend enters [range], null without a trend that reaches today.
+  GoalForecast? forecastTo(TargetRange range) => switch (weightToday) {
+    final double weight => forecastGoal(
+      range: range,
+      weight: weight,
+      pace: rate,
+      recentPaces: recentPaces,
+    ),
+    null => null,
+  };
 
   /// get number of days up to today on which the trend stayed in [range]
   int daysInTargetRange(TargetRange range) {
@@ -440,86 +426,6 @@ class MeasurementStats {
     }
     return days;
   }
-
-  /// Return the target-weight reference value [kg] for a given day
-  ///
-  /// * Before [setDate]: constant at [targetWeight].
-  /// * Between [setDate] and [targetDate]: linear from [setWeight] to
-  ///   [targetWeight].
-  /// * After [targetDate]: constant at [targetWeight].
-  /// * Maintain goal: constant at [targetWeight], the centre of its range.
-  double? referenceAtDay(DateTime day) {
-    final TraleNotifier notifier = TraleNotifier();
-    final double? targetWeight = notifier.effectiveTargetWeight;
-    if (targetWeight == null) {
-      return null;
-    }
-
-    final DateTime? targetDate = notifier.effectiveTargetWeightDate;
-    if (targetDate == null) {
-      return targetWeight;
-    }
-
-    final DateTime? setDate = notifier.userTargetWeightSetDate;
-    final double? setWeight = notifier.userTargetWeightSetWeight;
-    if (setDate == null || setWeight == null) {
-      return targetWeight;
-    }
-
-    final DateTime d = DateTime(day.year, day.month, day.day);
-    final DateTime sd = DateTime(setDate.year, setDate.month, setDate.day);
-    final DateTime td = DateTime(
-      targetDate.year,
-      targetDate.month,
-      targetDate.day,
-    );
-
-    // Before setDate or after targetDate -> constant at targetWeight
-    if (d.compareTo(sd) <= 0 || d.compareTo(td) >= 0) {
-      return targetWeight;
-    }
-
-    // Between setDate and targetDate -> linear interpolation
-    final int totalDays = td.difference(sd).inDays;
-    final int elapsedDays = d.difference(sd).inDays;
-    return setWeight + (targetWeight - setWeight) * (elapsedDays / totalDays);
-  }
-
-  /// The days the plan leads from and to, null without a target and its date.
-  ({DateTime from, DateTime to})? get planDates {
-    final TraleNotifier notifier = TraleNotifier();
-    final DateTime? from = notifier.userTargetWeightSetDate;
-    final DateTime? to = notifier.effectiveTargetWeightDate;
-    return notifier.effectiveTargetWeight == null || from == null || to == null
-        ? null
-        : (from: from, to: to);
-  }
-
-  /// Weight [kg] the plan has for [day]: from the weight at its start straight
-  /// to the target; null before the start and without a plan.
-  double? plannedWeightOn(DateTime day) {
-    final DateTime? start = planDates?.from;
-    if (start == null || daysBetween(start, day) < 0) {
-      return null;
-    }
-    return daysBetween(start, day) == 0
-        ? TraleNotifier().userTargetWeightSetWeight
-        : referenceAtDay(day);
-  }
-
-  /// Return the difference between the interpolated weight and the
-  /// target-weight reference for a given [day].
-  double? differenceAtDay(DateTime day) {
-    final double? interpolation = ip.interpolationForDay(day);
-    final double? reference = referenceAtDay(day);
-    if (interpolation == null || reference == null) {
-      return null;
-    }
-    return interpolation - reference;
-  }
-
-  /// Difference between the trend and the target-weight reference today.
-  double? get currentDifference => differenceAtDay(DateTime.now());
 
   /// The rate in kg/day the cards show and the forecasts continue, see
   /// [MeasurementInterpolationBaseclass.slopeAtDay].
@@ -541,28 +447,9 @@ class MeasurementStats {
   /// Trend [kg/month], see [rate].
   double get monthlyTrend => rate * 30;
 
-  /// Share of the way from the weight the target was set at to the target
-  /// that the trend has covered, from 0 to 1; null for the maintain goal and
-  /// without a target.
-  double? get targetProgress {
-    final TraleNotifier notifier = TraleNotifier();
-    final double? target = notifier.effectiveTargetWeight;
-    final double? start = notifier.userTargetWeightSetWeight;
-    final double? weight = weightToday;
-    if (notifier.weightGoal == WeightGoal.maintain ||
-        target == null ||
-        start == null ||
-        weight == null ||
-        start == target) {
-      return null;
-    }
-    return ((start - weight) / (start - target)).clamp(0, 1);
-  }
-
   /// Mean difference of the measurements from the trend in the stats range
-  /// on each weekday [kg], from Monday to Sunday; null for a weekday with
-  /// fewer than [constants.minMeasurementsPerWeekday] measurements.
-  List<double?> get weekdayDeviation {
+  /// on each weekday [kg], from Monday to Sunday, and the days it is from.
+  List<WeekdayDeviation> get weekdayDeviation {
     final ({Vector times, Vector difference}) data = ip.measuredDiff(
       from: fromDate,
       to: toDate,
@@ -577,11 +464,9 @@ class MeasurementStats {
       sums[weekday - DateTime.monday] -= data.difference[i];
       counts[weekday - DateTime.monday]++;
     }
-    return <double?>[
+    return <WeekdayDeviation>[
       for (int day = 0; day < DateTime.daysPerWeek; day++)
-        counts[day] < constants.minMeasurementsPerWeekday
-            ? null
-            : sums[day] / counts[day],
+        (mean: sums[day] / max(1, counts[day]), days: counts[day]),
     ];
   }
 
@@ -603,26 +488,6 @@ class MeasurementStats {
   /// get forecast weight in 1 month [kg], continued at [rate]
   double? get weightInOneMonth => weightInNDays(30);
 
-  /// get standard deviation from interpolation
-  double? stdLastNDays(int nDays) {
-    final Vector diff = ip
-        .measuredDiff(
-          from: toDate.subtract(Duration(days: nDays)),
-          to: toDate,
-        )
-        .difference;
-    if (diff.isEmpty) {
-      return null;
-    }
-    return sqrt(diff.pow(2).mean());
-  }
-
-  /// get standard deviation from interpolation in last month
-  double? get stdLastMonth => stdLastNDays(30);
-
-  /// get standard deviation from interpolation in last year
-  double? get stdLastYear => stdLastNDays(365);
-
   /// get standard deviation from interpolation in stats range
   double? get std {
     final Vector diff = this.diff;
@@ -630,30 +495,5 @@ class MeasurementStats {
       return null;
     }
     return sqrt(diff.pow(2).mean());
-  }
-}
-
-/// add extension to Vector for standard deviation
-extension VectorStats on Vector {
-  /// get index of max value in vector
-  int argmax() {
-    int maxIndex = 0;
-    for (int i = 1; i < length; i++) {
-      if (this[i] > this[maxIndex]) {
-        maxIndex = i;
-      }
-    }
-    return maxIndex;
-  }
-
-  /// get index of min value in vector
-  int argmin() {
-    int minIndex = 0;
-    for (int i = 1; i < length; i++) {
-      if (this[i] <= this[minIndex]) {
-        minIndex = i;
-      }
-    }
-    return minIndex;
   }
 }

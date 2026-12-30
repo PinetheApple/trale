@@ -66,8 +66,12 @@ extension TraleUnitExtension on TraleUnit {
   }
 
   /// change of a weight given in kg to string, with its sign
-  String changeToString(double change, TraleUnitPrecision tup) {
-    final String size = distanceToString(change, tup);
+  String changeToString(
+    double change,
+    TraleUnitPrecision tup, {
+    bool showUnit = true,
+  }) {
+    final String size = distanceToString(change, tup, showUnit: showUnit);
     if (isShownAsZero(change, tup)) {
       return size;
     }
@@ -77,8 +81,13 @@ extension TraleUnitExtension on TraleUnit {
   /// size of a difference between weights given in kg to string
   ///
   /// Not snapped to the steps of [tup], which are coarse for small changes.
-  String distanceToString(double difference, TraleUnitPrecision tup) =>
-      '${(difference.abs() / scaling).toStringAsFixed(decimals(tup))} $name';
+  String distanceToString(
+    double difference,
+    TraleUnitPrecision tup, {
+    bool showUnit = true,
+  }) =>
+      (difference.abs() / scaling).toStringAsFixed(decimals(tup)) +
+      (showUnit ? ' $name' : '');
 
   /// whether a difference between weights given in kg is written as zero
   bool isShownAsZero(double difference, TraleUnitPrecision tup) =>

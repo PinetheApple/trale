@@ -59,6 +59,29 @@ class GroupTitle extends StatelessWidget {
   );
 }
 
+/// An explanation below a title or a group of rows.
+class GroupNote extends StatelessWidget {
+  /// Creates the note.
+  const GroupNote(this.text, {super.key});
+
+  /// The text.
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppLayout.spaceLg,
+      vertical: AppLayout.spaceSm,
+    ),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+    ),
+  );
+}
+
 /// A row of a list: what it is at the start, its value at the end.
 class AppListRow extends StatelessWidget {
   /// Creates a row, which cannot be tapped without [onTap].
@@ -66,6 +89,7 @@ class AppListRow extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.icon,
+    this.leading,
     this.value,
     this.trailing,
     this.onTap,
@@ -83,6 +107,9 @@ class AppListRow extends StatelessWidget {
 
   /// Icon at the start.
   final IconData? icon;
+
+  /// Control at the start, such as a radio button.
+  final Widget? leading;
 
   /// Value at the end.
   final String? value;
@@ -107,7 +134,7 @@ class AppListRow extends StatelessWidget {
     final ColorScheme colors = Theme.of(context).colorScheme;
     return MergeSemantics(
       child: Semantics(
-        button: onTap != null && trailing == null,
+        button: onTap != null && trailing == null && leading == null,
         enabled: enabled,
         child: InkWell(
           onTap: enabled ? onTap : null,
@@ -122,6 +149,7 @@ class AppListRow extends StatelessWidget {
               child: Row(
                 spacing: AppLayout.spaceMd,
                 children: <Widget>[
+                  ?leading,
                   if (icon != null)
                     Icon(
                       icon,

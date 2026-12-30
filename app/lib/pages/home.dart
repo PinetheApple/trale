@@ -11,8 +11,8 @@ import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/pages/diary_screen.dart';
 import 'package:trale/pages/settings_overview.dart';
-import 'package:trale/pages/stat_screen.dart';
 import 'package:trale/pages/today_screen.dart';
+import 'package:trale/pages/trends_screen.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_header.dart';
 import 'package:trale/widget/app_message.dart';
@@ -46,6 +46,9 @@ class Home extends StatefulWidget {
 class HomeState extends State<Home> with WidgetsBindingObserver {
   // Keeps the diary as it is while it moves between a page and a pane.
   final GlobalKey<DiaryScreenState> _diaryKey = GlobalKey<DiaryScreenState>();
+
+  // Keeps the chosen day when the window becomes wide.
+  final GlobalKey _trendsKey = GlobalKey();
 
   HomePage _page = HomePage.today;
 
@@ -206,15 +209,8 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
 
   Widget _content(HomePage page, {required bool hasPane}) => switch (page) {
     HomePage.today => hasPane ? _todayWithDiary() : _column(_todayScreen()),
-    HomePage.trends => Column(
-      children: <Widget>[
-        AppHeader(
-          title: context.l10n.navTrends,
-          actions: <Widget>[_profileButton()],
-        ),
-        Expanded(child: StatsScreen(onLog: _log)),
-      ],
-    ),
+    HomePage.trends =>
+      hasPane ? _trends(hasPane: true) : _column(_trends(hasPane: false)),
     // On Today, the pane has it.
     HomePage.diary =>
       hasPane && _page == HomePage.today
@@ -250,6 +246,14 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     onOpenDay: openDay,
     onOpenTrends: () => open(HomePage.trends),
     profileButton: hasProfile ? _profileButton() : null,
+  );
+
+  Widget _trends({required bool hasPane}) => TrendsScreen(
+    key: _trendsKey,
+    today: _today,
+    onOpenDay: openDay,
+    hasPane: hasPane,
+    profileButton: _profileButton(),
   );
 
   Widget _diary() => DiaryScreen(

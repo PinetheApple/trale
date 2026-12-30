@@ -127,6 +127,21 @@ extension ThemeStateExtension on TraleNotifier {
       physiologicalModel &&
       (autoStrength || interpolStrength != InterpolStrength.none);
 
+  /// Whether the charts show the range readings are expected in.
+  bool get showsBand =>
+      scientificChart && scientificChartAvailable && !trendOnly;
+
+  /// Whether the app shows the trend only and hides what the scale read.
+  bool get trendOnly => _prefs.trendOnly;
+
+  /// Sets whether the app hides what the scale read.
+  set trendOnly(bool value) {
+    if (trendOnly != value) {
+      _prefs.trendOnly = value;
+      notify;
+    }
+  }
+
   /// Rows below the chart of Today, from top to bottom.
   List<TodayRow> get todayRows => _prefs.todayRows;
 

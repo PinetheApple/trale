@@ -82,6 +82,23 @@ class DateWords {
   /// Month and year, such as 'December 2026'.
   String month(DateTime date) => DateFormat.yMMMM(locale).format(date);
 
+  /// Day and month in short, such as '12 Dec'.
+  String shortDay(DateTime date) =>
+      (date.year == today.year
+              ? _format(DateFormat.MMMd(locale), 'd MMM', 'MMM d')
+              : _format(DateFormat.yMMMd(locale), 'd MMM y', 'MMM d, y'))
+          .format(date);
+
+  /// Name of a [weekday] as [DateTime] counts them, such as 'Saturday'.
+  String weekdayName(int weekday) =>
+      DateFormat.EEEE(locale).format(_dayOfWeek(weekday));
+
+  /// Name of a [weekday] in short, such as 'Sat'.
+  String shortWeekdayName(int weekday) => shortWeekday(_dayOfWeek(weekday));
+
+  static DateTime _dayOfWeek(int weekday) =>
+      DateTime(2024, DateTime.january, weekday);
+
   /// Weekday in short, such as 'Sat'.
   String shortWeekday(DateTime date) => DateFormat.E(locale).format(date);
 
@@ -91,6 +108,12 @@ class DateWords {
               ? DateFormat.MMM(locale)
               : DateFormat.yMMM(locale))
           .format(date);
+
+  /// Month in short, such as 'Dec' or 'Dec 2026'.
+  String monthName(DateTime date, {required bool withYear}) =>
+      (withYear ? DateFormat.yMMM(locale) : DateFormat.MMM(locale)).format(
+        date,
+      );
 
   /// The two ends of a range of days, the month once if they share it.
   ({String from, String to}) range(DateTime from, DateTime to) {
@@ -107,6 +130,10 @@ class DateWords {
     return (from: day(from), to: day(to));
   }
 }
+
+/// The day [days] after [day], or before it if negative.
+DateTime dayAfter(DateTime day, int days) =>
+    DateTime(day.year, day.month, day.day + days);
 
 /// Days from [from] to [to], ignoring the time of day.
 int daysBetween(DateTime from, DateTime to) => DateTime.utc(

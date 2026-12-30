@@ -127,8 +127,8 @@ class Preferences extends QPPreferences {
   /// Default zoom level.
   final ZoomLevel defaultZoomLevel = ZoomLevel.two;
 
-  /// Default for animatedMeasurements.
-  final bool defaultAnimatedMeasurements = true;
+  /// Default for animatedMeasurements: readings that hold still.
+  final bool defaultAnimatedMeasurements = false;
 
   /// Default for expressiveShapes: plain dots.
   final bool defaultExpressiveShapes = false;
@@ -138,6 +138,9 @@ class Preferences extends QPPreferences {
 
   /// Default for scientificChart: the shaded curve.
   final bool defaultScientificChart = false;
+
+  /// Default for trendOnly: scale readings show too.
+  final bool defaultTrendOnly = false;
 
   /// Default rows below the chart of Today.
   final List<TodayRow> defaultTodayRows = const <TodayRow>[
@@ -255,7 +258,10 @@ class Preferences extends QPPreferences {
       zoomLevel = defaultZoomLevel;
     }
     if (override || !prefs.containsKey('animatedMeasurements')) {
-      animatedMeasurements = defaultAnimatedMeasurements;
+      // Released versions had one setting for the shapes and their motion.
+      animatedMeasurements = !override && prefs.containsKey('expressiveShapes')
+          ? expressiveShapes
+          : defaultAnimatedMeasurements;
     }
     if (override || !prefs.containsKey('expressiveShapes')) {
       expressiveShapes = defaultExpressiveShapes;
@@ -265,6 +271,9 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('scientificChart')) {
       scientificChart = defaultScientificChart;
+    }
+    if (override || !prefs.containsKey('trendOnly')) {
+      trendOnly = defaultTrendOnly;
     }
     if (override || !prefs.containsKey('todayRows')) {
       todayRows = defaultTodayRows;
@@ -358,6 +367,7 @@ class Preferences extends QPPreferences {
           defaultAnimatedMeasurements,
         ),
         'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
+        'trendOnly': QPBackupSetting<bool>(defaultTrendOnly),
         'todayRows': QPBackupSetting<String>(
           encodeTodayRows(defaultTodayRows),
           isValid: isTodayRows,

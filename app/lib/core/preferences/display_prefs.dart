@@ -41,6 +41,12 @@ extension DisplayPrefsExtension on Preferences {
   set scientificChart(bool enabled) =>
       prefs.setBool('scientificChart', enabled);
 
+  /// Whether the app shows the trend only and hides what the scale read.
+  bool get trendOnly => prefs.getBool('trendOnly')!;
+
+  /// Sets whether the app hides what the scale read.
+  set trendOnly(bool value) => prefs.setBool('trendOnly', value);
+
   /// Rows below the chart of Today, from top to bottom.
   List<TodayRow> get todayRows =>
       decodeTodayRows(prefs.getString('todayRows')!);
