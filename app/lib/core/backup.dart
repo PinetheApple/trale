@@ -128,10 +128,10 @@ class Backup {
   Future<void> restoreSettings() async {
     final Preferences prefs = Preferences();
     if (settings case final Map<String, Object?> values) {
-      await prefs.restoreSettings(prefs.backupSettings, values);
+      await _restore(prefs.backupSettings, values);
     }
     if (userSettings case final Map<String, Object?> values) {
-      await prefs.restoreSettings(
+      await _restore(
         <String, QPBackupSetting<Object>>{
           ...prefs.userBackupSettings,
         }..removeWhere((String key, _) => !isOwn && _ownSettings.contains(key)),
@@ -139,6 +139,18 @@ class Backup {
       );
     }
   }
+
+  /// JSON written elsewhere can hold a decimal as a whole number.
+  static Future<void> _restore(
+    Map<String, QPBackupSetting<Object>> settings,
+    Map<String, Object?> values,
+  ) => Preferences().restoreSettings(settings, <String, Object?>{
+    for (final MapEntry<String, Object?>(:String key, :Object? value)
+        in values.entries)
+      key: value is int && settings[key] is QPBackupSetting<double>
+          ? value.toDouble()
+          : value,
+  });
 
   static Map<String, Object?>? _settings(Map<String, dynamic> json) =>
       switch (json['settings']) {

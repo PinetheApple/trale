@@ -62,6 +62,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the chart getting harder to read with a raised contrast
 - Fixed the Health Connect actions only reacting to a tap on their icon
 - Fixed weights with their unit and sign out of order in right-to-left languages
+- Fixed settings missing after importing a backup in which a height or weight is a whole number
 
 ### API Changes Warning ⚠️:
 - Backups now hold your measurements and milestones too, in a new format that trale cannot read; backups of trale still import
