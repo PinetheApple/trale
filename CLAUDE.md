@@ -2,7 +2,7 @@
 
 A fork of [trale](https://github.com/QuantumPhysique/trale); the Dart package keeps the name `trale` so upstream merges stay small. Open PRs with `gh pr create --repo PinetheApple/trale`: without `--repo`, `gh` targets upstream.
 
-Flutter body-weight diary. Android only, all data on-device (Hive + SharedPreferences). The app builds on the package [quantumphysique](https://github.com/QuantumPhysique/quantumphysique) (theme, notifier and preferences base classes, widget library, changelog generator), pulled from its release tags. All commands run from `app/`.
+Flutter body-weight diary. Android only, all data on-device (Hive + SharedPreferences). The app has its own theme and widgets and uses the package [quantumphysique](https://github.com/QuantumPhysique/quantumphysique) for the notifier and preferences base classes, reminders, palettes and the changelog generator, pulled from its release tags. All commands run from `app/`.
 
 ## Setup
 
@@ -35,7 +35,7 @@ Never force-add that file: no other checkout has the path, so CI and F-Droid wou
 | One test file | `flutter test test/core/units_test.dart` |
 | Changelog check (as CI) | `dart run quantumphysique:generate_changelog --check` |
 | Newer quantumphysique | `flutter pub upgrade quantumphysique` (`--major-versions` across a breaking release) |
-| Hive adapters | `make hive` (after editing `measurement.dart`) |
+| Hive adapters | `make hive` (after editing a class with `@HiveType`) |
 | Release APK | `make build` |
 | Accrescent APK set | `make build-apks` (needs bundletool + `android/key.properties`) |
 
@@ -94,9 +94,7 @@ Released state is different: Hive fields, preference keys and the backup format 
 
 - Types everywhere (`always_specify_types`); `const` where possible; single quotes; 80 columns
 - Theme only through `Theme.of(context)` and the constants in `lib/theme/app_layout.dart` — no literal colours, sizes or radii. `lib/theme/` holds the colours, text styles and component themes; put a look there before styling a widget
-- `QPTheme.of(context)` and `QPLayout` only in screens the redesign has not reached yet
 - Strings only through `context.l10n`; new keys go in `app_en.arb` and `app_de.arb`; the other languages fall back to English. Their translations come from trale's Weblate through upstream merges, so edit them by hand only for the app name or to drop a key
-- `qp_*` keys are the vocabulary shared with the other quantumphysique apps, which copy them over verbatim, so they must never name trale or weight tracking. A `QPStrings` field that does (`translateSubtitle`, `reminderSubtitle`) is fed from an app-owned key in `l10n_extension.dart`; `test/core/qp_strings_test.dart` enforces it
 - Enums carry behaviour in extensions (see `units.dart`)
 - Constants in `lib/core/constants.dart` (`dayInMs`, `kcalPerKg`), no magic numbers
 - Adding a setting: getter/setter in the matching `preferences/*.dart` part, default in `loadDefaultSettings()`, property plus `notifyListeners()` in the matching `trale_notifier/*.dart` part

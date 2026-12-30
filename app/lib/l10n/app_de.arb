@@ -263,22 +263,6 @@
     "@dates": {
         "description": "Section title for the date range in the stats range selector"
     },
-    "qp_language": "Sprache",
-    "@qp_language": {
-        "description": "Language settings title"
-    },
-    "qp_theme": "Design",
-    "@qp_theme": {
-        "description": "Theme settings title"
-    },
-    "qp_reminderEnabled": "Erinnerungen einschalten",
-    "@qp_reminderEnabled": {
-        "description": "Label for the reminder on/off toggle"
-    },
-    "qp_reminderDays": "Tage, an denen erinnert wird",
-    "@qp_reminderDays": {
-        "description": "Section title for selecting reminder days"
-    },
     "healthConnect": "Health Connect",
     "@healthConnect": {
         "description": "Title of the Health Connect page and tile"
