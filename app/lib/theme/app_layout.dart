@@ -322,6 +322,48 @@ abstract final class ChartLayout {
   static const double weekdayBarWidth = 0.5;
 }
 
+/// Sizes of the body measurements.
+abstract final class BodyLayout {
+  /// Smallest height of a measurement in the list.
+  static const double rowHeight = 84;
+
+  /// Smallest width of a value in the list, so that the charts line up.
+  static const double valueWidth = 100;
+
+  /// Size of the small chart of a measurement.
+  static const Size sparkline = Size(96, 44);
+
+  /// Width of the line of the small chart.
+  static const double sparklineWidth = 3;
+
+  /// Radius of the end of the small chart.
+  static const double sparklineEnd = 3.5;
+
+  /// Width of the gap around that end.
+  static const double sparklineRing = 2;
+
+  /// Height of the chart of a measurement.
+  static const double chartHeight = 250;
+
+  /// Least the values of the chart cover, in their unit.
+  static const double chartMinSpan = 2;
+
+  /// Radius of an entry in the chart, and the width of the ring it is.
+  static const ({double radius, double ring}) entryDot = (radius: 4, ring: 2);
+
+  /// Least distance between entries that are drawn as dots.
+  static const double minDotSpacing = 14;
+
+  /// Size of the drawing of a tape measure.
+  static const Size tape = Size(348, 150);
+
+  /// Width of the tape.
+  static const double tapeWidth = 26;
+
+  /// Width of the field for a measurement.
+  static const double fieldWidth = 120;
+}
+
 /// Sizes of the ruler from the start to the goal.
 abstract final class GoalLayout {
   /// Height of the ruler.

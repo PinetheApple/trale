@@ -215,6 +215,7 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage>
         imports: isEnabled && notifier.healthConnectImportEnabled,
         exports: isEnabled && notifier.healthConnectExportEnabled,
       ),
+      GroupNote(l10n.measurementsStayHere),
     ];
   }
 

@@ -45,7 +45,7 @@ class ChartLayers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
-    final ChartLook look = _look(context, notifier);
+    final ChartLook look = chartLook(context, data, axisWidth: axisWidth);
     return RepaintBoundary(
       child: CustomPaint(
         painter: ChartBackgroundPainter(look),
@@ -58,37 +58,58 @@ class ChartLayers extends StatelessWidget {
       ),
     );
   }
+}
 
-  ChartLook _look(BuildContext context, TraleNotifier notifier) {
-    final ColorScheme colors = Theme.of(context).colorScheme;
-    final String locale = Localizations.localeOf(context).toString();
-    final RulerStyle style = RulerStyle.of(
-      context,
-      label: Theme.of(context).textTheme.bodySmall!,
+/// How a chart of [data] looks with the settings and the theme of [context].
+ChartLook chartLook(
+  BuildContext context,
+  TrendChartData data, {
+  required double axisWidth,
+}) {
+  final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+  final ColorScheme colors = Theme.of(context).colorScheme;
+  final String locale = Localizations.localeOf(context).toString();
+  final RulerStyle style = RulerStyle.of(
+    context,
+    label: Theme.of(context).textTheme.bodySmall!,
+  );
+  return ChartLook(
+    data: data,
+    style: style,
+    padding: chartPadding(style),
+    axisWidth: axisWidth,
+    ticksPerStep: notifier.rulerGrid.ticksPerStep,
+    hasStripes: notifier.chartStripes,
+    colors: (
+      background: colors.surface,
+      grid: colors.outlineVariant,
+      trend: colors.primary,
+      reading: colors.outline,
+      plan: colors.onSurfaceVariant,
+      band: colors.primaryContainer.withValues(alpha: ChartLayout.bandOpacity),
+      selection: colors.onSurface,
+    ),
+    formatTick: (DateTick tick) => switch (tick.kind) {
+      DateTickKind.day => '${tick.day.day}',
+      DateTickKind.month => DateFormat.MMM(locale).format(tick.day),
+      DateTickKind.year => '${tick.day.year}',
+    },
+  );
+}
+
+/// Width of the numbers beside the grid of [data].
+double chartAxisWidth(RulerStyle style, TrendChartData data) {
+  double widest = 0;
+  for (final double weight in <double>[data.min, data.max]) {
+    final TextPainter label = style.layOut(
+      weight.toStringAsFixed(1),
+      style.note,
     );
-    return ChartLook(
-      data: data,
-      style: style,
-      padding: chartPadding(style),
-      axisWidth: axisWidth,
-      ticksPerStep: notifier.rulerGrid.ticksPerStep,
-      hasStripes: notifier.chartStripes,
-      colors: (
-        background: colors.surface,
-        grid: colors.outlineVariant,
-        trend: colors.primary,
-        reading: colors.outline,
-        plan: colors.onSurfaceVariant,
-        band: colors.primaryContainer.withValues(
-          alpha: ChartLayout.bandOpacity,
-        ),
-        selection: colors.onSurface,
-      ),
-      formatTick: (DateTick tick) => switch (tick.kind) {
-        DateTickKind.day => '${tick.day.day}',
-        DateTickKind.month => DateFormat.MMM(locale).format(tick.day),
-        DateTickKind.year => '${tick.day.year}',
-      },
-    );
+    widest = max(widest, label.width);
+    label.dispose();
   }
+  return ChartLayout.axisInset +
+      ChartLayout.axisGap +
+      widest +
+      AppLayout.spaceMd;
 }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup_interval.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/milestone_plan.dart';
@@ -88,6 +89,9 @@ class Preferences extends QPPreferences {
 
   /// Default distance between two milestones.
   final MilestoneStep defaultMilestoneStep = MilestoneStep.medium;
+
+  /// Default for trackedParts: not chosen yet.
+  final List<BodyPart> defaultTrackedParts = const <BodyPart>[];
 
   /// Default for statsRangeFrom.
   final DateTime? defaultStatsRangeFrom = null;
@@ -271,6 +275,9 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('milestoneStep')) {
       milestoneStep = defaultMilestoneStep;
+    }
+    if (override || !prefs.containsKey('trackedParts')) {
+      trackedParts = defaultTrackedParts;
     }
     if (override || !prefs.containsKey('userHeight')) {
       userHeight = defaultUserHeight;

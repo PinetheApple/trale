@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/goal_plan.dart';
@@ -15,8 +17,10 @@ import 'package:trale/core/weight_goal.dart';
 import 'package:trale/pages/goal_page.dart';
 import 'package:trale/pages/settings_profile.dart';
 import 'package:trale/widget/app_page.dart';
+import 'package:trale/widget/body/body_texts.dart';
 import 'package:trale/widget/goal/milestone_texts.dart';
 import 'package:trale/widget/list_rows.dart';
+import 'package:trale/widget/today/today_row_name.dart';
 import 'package:trale/widget/trends/forecast_text.dart';
 import 'package:trale/widget/weight_texts.dart';
 
@@ -30,6 +34,7 @@ class TodayRows extends StatelessWidget {
     required this.summary,
     required this.onOpenDay,
     required this.onOpenTrends,
+    required this.onOpenBody,
     super.key,
   });
 
@@ -42,9 +47,13 @@ class TodayRows extends StatelessWidget {
   /// Opens the statistics.
   final VoidCallback onOpenTrends;
 
+  /// Opens the measurements of the body.
+  final VoidCallback onOpenBody;
+
   /// Rows that say something without a trend that reaches today.
   static const Set<TodayRow> _withoutTrend = <TodayRow>{
     TodayRow.lastReading,
+    TodayRow.waist,
     TodayRow.extremes,
   };
 
@@ -61,6 +70,7 @@ class TodayRows extends StatelessWidget {
       bmi: MeasurementStats().bmiAt(notifier.userHeight),
       openDay: onOpenDay,
       openTrends: onOpenTrends,
+      openBody: onOpenBody,
       openGoal: () => openGoal(context),
       openProfile: () => openPage(context, const ProfileSettingsPage()),
     );
@@ -98,6 +108,7 @@ class _Contents {
     required this.bmi,
     required this.openDay,
     required this.openTrends,
+    required this.openBody,
     required this.openGoal,
     required this.openProfile,
   });
@@ -111,6 +122,7 @@ class _Contents {
   final double? bmi;
   final ValueChanged<DateTime> openDay;
   final VoidCallback openTrends;
+  final VoidCallback openBody;
   final VoidCallback openGoal;
   final VoidCallback openProfile;
 
@@ -134,6 +146,7 @@ class _Contents {
       value: bmi?.toStringAsFixed(1) ?? l10n.addYourHeight,
       onTap: bmi == null ? openProfile : openTrends,
     ),
+    TodayRow.waist => _waist(),
     TodayRow.extremes => _extremes(),
   };
 
@@ -231,6 +244,17 @@ class _Contents {
   String _monthChange() {
     final double? change = stats.changeOverDays(StatsRange.lastMonth.days!);
     return change == null ? l10n.notEnoughEntries : notifier.changeText(change);
+  }
+
+  _RowContent _waist() {
+    final BodyMeasurement? last = BodyDatabase().of(BodyPart.waist).firstOrNull;
+    return (
+      title: TodayRow.waist.title(l10n),
+      value: last == null
+          ? l10n.notMeasuredYet
+          : notifier.bodyValue(BodyPart.waist, last.value),
+      onTap: openBody,
+    );
   }
 
   _RowContent _extremes() {

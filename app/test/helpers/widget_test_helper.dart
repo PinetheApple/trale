@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
@@ -37,6 +39,9 @@ Future<TraleNotifier> setUpWidgetTestDependencies({
   MilestoneDatabase.testInstance = MilestoneDatabase.forTesting(
     testRecords: <Milestone>[],
   );
+  BodyDatabase.testInstance = BodyDatabase.forTesting(
+    testRecords: <BodyMeasurement>[],
+  );
   // Reset derived singletons so they pick up the new DB instance.
   MeasurementInterpolation.resetInstance();
   MeasurementStats.resetInstance();
@@ -55,6 +60,7 @@ void resetWidgetTestDependencies() {
   MeasurementStats.resetInstance();
   Preferences.resetInstance();
   MilestoneDatabase.resetInstance();
+  BodyDatabase.resetInstance();
   MeasurementDatabase.resetInstance();
 }
 

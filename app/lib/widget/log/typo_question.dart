@@ -1,62 +1,61 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/l10n_extension.dart';
-import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/core/weight_typo.dart';
+import 'package:trale/core/typo.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/theme/app_text_theme.dart';
-import 'package:trale/widget/weight_texts.dart';
 
-/// Asks about an unlikely weight; both answers store an entry or go back.
+/// Asks about an unlikely value; both answers store an entry or go back.
 class TypoQuestion extends StatelessWidget {
-  /// Creates the question about [weight].
+  /// Creates the question about [value].
   const TypoQuestion({
-    required this.weight,
+    required this.value,
+    required this.shown,
     required this.typo,
     required this.reference,
-    required this.notifier,
+    required this.format,
     required this.onKeep,
     required this.onUse,
     required this.onChange,
     super.key,
   });
 
-  /// The unlikely weight in kg.
-  final double weight;
+  /// The unlikely value, as it is stored.
+  final double value;
+
+  /// The value as the question names it, with its unit.
+  final String shown;
 
   /// What was probably meant.
-  final WeightTypo typo;
+  final Typo typo;
 
-  /// The weight in kg it was compared with, null for the first entry.
-  final double? reference;
+  /// The value it was compared with, with its unit; null if there is none to
+  /// name.
+  final String? reference;
 
-  /// The settings the weights are written in.
-  final TraleNotifier notifier;
+  /// Writes a stored value without its unit.
+  final String Function(double value) format;
 
-  /// Stores the weight as it is; null while something is being stored.
+  /// Stores the value as it is; null while something is being stored.
   final VoidCallback? onKeep;
 
-  /// Stores the suggested weight.
+  /// Stores the suggested value.
   final ValueChanged<double> onUse;
 
-  /// Goes back to the weight.
+  /// Goes back to the value.
   final VoidCallback onChange;
 
-  String _short(double weight, {bool showUnit = false}) =>
-      notifier.weightText(weight, showUnit: showUnit, trailingZeros: false);
-
-  String _question(AppLocalizations l10n) {
-    final String shown = _short(weight, showUnit: true);
-    if (typo.suggestion case final double suggestion) {
-      return l10n.typoMeant(weight: shown, suggestion: _short(suggestion));
-    }
-    return switch (reference) {
-      final double reference => l10n.typoFar(
-        weight: shown,
-        reference: _short(reference, showUnit: true),
-      ),
-      null => l10n.typoFirst(weight: shown),
-    };
-  }
+  String _question(AppLocalizations l10n) =>
+      switch ((typo.suggestion, reference)) {
+        (final double suggestion, _) => l10n.typoMeant(
+          weight: shown,
+          suggestion: format(suggestion),
+        ),
+        (null, final String reference) => l10n.typoFar(
+          weight: shown,
+          reference: reference,
+        ),
+        (null, null) => l10n.typoFirst(weight: shown),
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +80,7 @@ class TypoQuestion extends StatelessWidget {
             Expanded(
               child: ElevatedButton(
                 onPressed: onKeep,
-                child: Text(l10n.keepWeight(weight: _short(weight))),
+                child: Text(l10n.keepWeight(weight: format(value))),
               ),
             ),
             Expanded(
@@ -94,7 +93,7 @@ class TypoQuestion extends StatelessWidget {
                 child: Text(
                   suggestion == null
                       ? l10n.changeIt
-                      : l10n.useWeight(weight: _short(suggestion)),
+                      : l10n.useWeight(weight: format(suggestion)),
                 ),
               ),
             ),

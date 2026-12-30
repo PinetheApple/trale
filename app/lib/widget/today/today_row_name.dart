@@ -1,3 +1,4 @@
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/today_row.dart';
 
@@ -14,6 +15,7 @@ extension TodayRowName on TodayRow {
     TodayRow.monthChange => l10n.lastThirtyDays,
     TodayRow.energyBalance => l10n.energyBalance,
     TodayRow.bmi => l10n.bmi,
+    TodayRow.waist => l10n.bodyPart(part: BodyPart.waist.name),
     TodayRow.extremes => l10n.highestAndLowest,
   };
 }

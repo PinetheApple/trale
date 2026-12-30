@@ -29,6 +29,9 @@ enum TodayRow {
   /// Body mass index.
   bmi,
 
+  /// The last waist measurement.
+  waist,
+
   /// Highest and lowest weight.
   extremes,
 }

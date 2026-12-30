@@ -4,6 +4,8 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/app.dart';
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/measurement.dart';
@@ -43,8 +45,11 @@ Future<void> _initData() async {
   await Hive.initFlutter();
   Hive
     ..registerAdapter<Measurement>(MeasurementAdapter())
+    ..registerAdapter<BodyMeasurement>(BodyMeasurementAdapter())
+    ..registerAdapter<BodyPart>(BodyPartAdapter())
     ..registerAdapter<Milestone>(MilestoneAdapter());
   await Hive.openBox<Measurement>(measurementBoxName);
+  await Hive.openBox<BodyMeasurement>(BodyDatabase.name);
   await Hive.openBox<Milestone>(MilestoneDatabase.name);
   try {
     await HealthConnectService().init();

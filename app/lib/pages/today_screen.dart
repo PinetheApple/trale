@@ -33,6 +33,7 @@ class TodayScreen extends StatelessWidget {
     required this.today,
     required this.onOpenDay,
     required this.onOpenTrends,
+    required this.onOpenBody,
     this.profileButton,
     super.key,
   });
@@ -45,6 +46,9 @@ class TodayScreen extends StatelessWidget {
 
   /// Opens the statistics.
   final VoidCallback onOpenTrends;
+
+  /// Opens the measurements of the body.
+  final VoidCallback onOpenBody;
 
   /// Opens the settings, null where the screen beside has it.
   final Widget? profileButton;
@@ -113,6 +117,7 @@ class TodayScreen extends StatelessWidget {
         summary: summary,
         onOpenDay: onOpenDay,
         onOpenTrends: onOpenTrends,
+        onOpenBody: onOpenBody,
       ),
     ];
   }

@@ -1,5 +1,5 @@
 import 'package:hive_ce/hive.dart';
-import 'package:quantumphysique/quantumphysique.dart' show QPAppLogger;
+import 'package:trale/core/box_change.dart';
 
 /// Records of single days in a box of their own.
 abstract class DayStore<T> {
@@ -40,29 +40,24 @@ abstract class DayStore<T> {
     return records.any((T other) => keyOf(other) == key);
   }
 
-  /// Stores [records], instead of those at the same keys; false if the storage
-  /// reports an error.
-  Future<bool> putAll(Iterable<T> records) => _change(
-    (Box<T> box) => box.putAll(<String, T>{
-      for (final T record in records) keyOf(record): record,
-    }),
-  );
-
-  /// Deletes [records]; false if the storage reports an error.
-  Future<bool> deleteAll(Iterable<T> records) =>
-      _change((Box<T> box) => box.deleteAll(records.map(keyOf)));
+  /// Stores [put], instead of those at the same keys, and deletes [delete];
+  /// false, with nothing changed, if the storage reports an error.
+  Future<bool> change({
+    Iterable<T> put = const <Never>[],
+    Iterable<T> delete = const <Never>[],
+  }) async {
+    final bool isDone = await changeTogether(<Box<dynamic>>[box], () async {
+      await box.deleteAll(delete.map(keyOf).toList());
+      await box.putAll(<String, T>{
+        for (final T record in put) keyOf(record): record,
+      });
+    });
+    if (isDone) {
+      reload();
+    }
+    return isDone;
+  }
 
   /// Reads the records again with the next use.
   void reload() => _records = null;
-
-  Future<bool> _change(Future<void> Function(Box<T> box) change) async {
-    try {
-      await change(box);
-    } catch (e) {
-      QPAppLogger.error('Failed to change $boxName', tag: 'Store', error: e);
-      return false;
-    }
-    reload();
-    return true;
-  }
 }

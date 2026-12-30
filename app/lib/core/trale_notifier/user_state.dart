@@ -154,6 +154,17 @@ extension UserStateExtension on TraleNotifier {
     }
   }
 
+  /// The measurements the user wants to log, none before the first choice.
+  List<BodyPart> get trackedParts => _prefs.trackedParts;
+
+  /// setter
+  set trackedParts(List<BodyPart> parts) {
+    if (!listEquals(trackedParts, parts)) {
+      _prefs.trackedParts = parts;
+      notify;
+    }
+  }
+
   /// The day the goal began, whether or not it still has an entry.
   DateTime? get goalStartDay => _prefs.userTargetWeightSetDate;
 

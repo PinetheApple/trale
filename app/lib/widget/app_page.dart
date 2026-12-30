@@ -19,6 +19,7 @@ class AppPage extends StatelessWidget {
   const AppPage({
     required this.title,
     required this.children,
+    this.slivers = const <Widget>[],
     this.actions = const <Widget>[],
     this.pinned,
     this.isClosed = false,
@@ -39,6 +40,9 @@ class AppPage extends StatelessWidget {
 
   /// The content from top to bottom.
   final List<Widget> children;
+
+  /// What follows, built only where it is in view.
+  final List<Widget> slivers;
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
@@ -64,12 +68,19 @@ class AppPage extends StatelessWidget {
                 ),
                 ?pinned,
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.only(bottom: AppLayout.spaceXl),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: children,
-                    ),
+                  child: CustomScrollView(
+                    slivers: <Widget>[
+                      SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: children,
+                        ),
+                      ),
+                      ...slivers,
+                      const SliverPadding(
+                        padding: EdgeInsets.only(bottom: AppLayout.spaceXl),
+                      ),
+                    ],
                   ),
                 ),
               ],

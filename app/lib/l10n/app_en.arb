@@ -180,7 +180,7 @@
     },
     "measurements": "Measurements",
     "@measurements": {
-        "description": "measurements"
+        "description": "Body measurements, as the name of a choice beside the weight"
     },
     "version": "Version",
     "@version": {
@@ -3225,5 +3225,251 @@
                 "example": "80"
             }
         }
+    },
+    "navBody": "Body",
+    "@navBody": {
+        "description": "Name of the page with the body measurements"
+    },
+    "bodyPart": "{part, select, waist{Waist} hips{Hips} chest{Chest} upperArm{Upper arm} thigh{Thigh} other{Body fat}}",
+    "@bodyPart": {
+        "description": "Name of what is measured",
+        "placeholders": {
+            "part": {
+                "type": "String",
+                "example": "waist"
+            }
+        }
+    },
+    "bodyPartValue": "{part, select, waist{waist {value}} hips{hips {value}} chest{chest {value}} upperArm{upper arm {value}} thigh{thigh {value}} other{body fat {value}}}",
+    "@bodyPartValue": {
+        "description": "A measurement within a list or a sentence, so without a capital letter if the language has none there",
+        "placeholders": {
+            "part": {
+                "type": "String",
+                "example": "waist"
+            },
+            "value": {
+                "type": "String",
+                "example": "88.5 cm"
+            }
+        }
+    },
+    "lastMeasured": "Last measured {day}",
+    "@lastMeasured": {
+        "description": "When the body was last measured",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "Saturday 12 December"
+            }
+        }
+    },
+    "notMeasuredYet": "Not measured yet",
+    "@notMeasuredYet": {
+        "description": "Instead of a change where there is no measurement"
+    },
+    "changeInMonth": "{change} in a month",
+    "@changeInMonth": {
+        "description": "How a measurement changed over the last month",
+        "placeholders": {
+            "change": {
+                "type": "String",
+                "example": "−1.5"
+            }
+        }
+    },
+    "changeSince": "{change} since {day}",
+    "@changeSince": {
+        "description": "How a measurement changed since the one before",
+        "placeholders": {
+            "change": {
+                "type": "String",
+                "example": "−1.5"
+            },
+            "day": {
+                "type": "String",
+                "example": "4 July"
+            }
+        }
+    },
+    "noChange": "No change",
+    "@noChange": {
+        "description": "A measurement that is the same as a month ago"
+    },
+    "pastMonth": "In a month",
+    "@pastMonth": {
+        "description": "Row with the change of a measurement over the last month"
+    },
+    "logMeasurements": "Log measurements",
+    "@logMeasurements": {
+        "description": "Button that opens the sheet to log body measurements"
+    },
+    "whatToTrack": "What to track",
+    "@whatToTrack": {
+        "description": "Title of the choice of body measurements"
+    },
+    "bodyIntro": "The scale misses a lot. A tape measure can show change while your weight stands still.",
+    "@bodyIntro": {
+        "description": "Why to measure the body"
+    },
+    "trackThese": "{number, select, n1{Track this one} n2{Track these two} n3{Track these three} n4{Track these four} n5{Track these five} other{Track these six}}",
+    "@trackThese": {
+        "description": "Button that takes the chosen measurements; n1 to n6 is how many",
+        "placeholders": {
+            "number": {
+                "type": "String",
+                "example": "n2"
+            }
+        }
+    },
+    "chooseOne": "Choose at least one",
+    "@chooseOne": {
+        "description": "Button while no measurement is chosen"
+    },
+    "howToMeasure": "{part, select, waist{How to measure your waist the same way each time} hips{How to measure your hips the same way each time} chest{How to measure your chest the same way each time} upperArm{How to measure your upper arm the same way each time} thigh{How to measure your thigh the same way each time} other{How to measure your body fat the same way each time}}",
+    "@howToMeasure": {
+        "description": "Opens the explanation of how to measure",
+        "placeholders": {
+            "part": {
+                "type": "String",
+                "example": "waist"
+            }
+        }
+    },
+    "measureHow": "{part, select, waist{Stand relaxed and breathe out. Put the tape halfway between your lowest rib and the top of your hip bone, level all the way round. It should touch the skin without pressing in.} hips{Stand with your feet together. Put the tape around the widest part of your bottom, level all the way round.} chest{Let your arms hang and breathe out. Put the tape around the fullest part of your chest, level all the way round.} upperArm{Let your arm hang loose. Put the tape halfway between shoulder and elbow. Use the same arm each time.} thigh{Stand with your weight on both legs. Put the tape halfway between hip and knee. Use the same leg each time.} other{Use the same scale or caliper each time, at the same time of day. Methods differ from each other, so the change says more than the number.}}",
+    "@measureHow": {
+        "description": "How to measure a part of the body",
+        "placeholders": {
+            "part": {
+                "type": "String",
+                "example": "waist"
+            }
+        }
+    },
+    "entriesTitle": "Entries",
+    "@entriesTitle": {
+        "description": "Title of the list with the entries of one measurement"
+    },
+    "showAllEntries": "Show all {count}",
+    "@showAllEntries": {
+        "description": "Button that shows the older entries of a measurement too",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "24"
+            }
+        }
+    },
+    "stopTracking": "Stop tracking",
+    "@stopTracking": {
+        "description": "Takes a measurement off the list of those to log"
+    },
+    "trackingStopped": "{name} is off the list. Its entries stay.",
+    "@trackingStopped": {
+        "description": "Message after a measurement is no longer tracked",
+        "placeholders": {
+            "name": {
+                "type": "String",
+                "example": "Waist"
+            }
+        }
+    },
+    "bodyChart": "{name} from {from} on {start} to {to} on {end}",
+    "@bodyChart": {
+        "description": "A chart of a measurement in words, for screen readers",
+        "placeholders": {
+            "name": {
+                "type": "String",
+                "example": "Waist"
+            },
+            "from": {
+                "type": "String",
+                "example": "97.0 cm"
+            },
+            "start": {
+                "type": "String",
+                "example": "4 July"
+            },
+            "to": {
+                "type": "String",
+                "example": "88.5 cm"
+            },
+            "end": {
+                "type": "String",
+                "example": "12 December"
+            }
+        }
+    },
+    "lastValue": "Last {value}",
+    "@lastValue": {
+        "description": "The measurement before, beside the field for a new one",
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "89.0"
+            }
+        }
+    },
+    "valueThatDay": "{value} that day already. Saving replaces it.",
+    "@valueThatDay": {
+        "description": "Beside the field of a measurement whose day has one",
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "89.0"
+            }
+        }
+    },
+    "measurementLimit": "Enter a number above 0 and below {limit}",
+    "@measurementLimit": {
+        "description": "Error below the field of a measurement",
+        "placeholders": {
+            "limit": {
+                "type": "String",
+                "example": "100%"
+            }
+        }
+    },
+    "saveMeasurements": "{count, plural, one{Save {count} measurement} other{Save {count} measurements}}",
+    "@saveMeasurements": {
+        "description": "Button that stores the measurements that were filled in",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "measurementCount": "{count, plural, one{{count} measurement} other{{count} measurements}}",
+    "@measurementCount": {
+        "description": "A number of body measurements",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "editMeasurements": "Edit measurements",
+    "@editMeasurements": {
+        "description": "Title of the sheet to change the measurements of a day"
+    },
+    "noMeasurements": "No measurements yet",
+    "@noMeasurements": {
+        "description": "The diary filtered by measurements while there are none"
+    },
+    "noMeasurementsWith": "No measurements with “{query}”",
+    "@noMeasurementsWith": {
+        "description": "The search found no measurements",
+        "placeholders": {
+            "query": {
+                "type": "String",
+                "example": "waist"
+            }
+        }
+    },
+    "measurementsStayHere": "Tape measurements and body fat stay in this app. They are not shared with Health Connect.",
+    "@measurementsStayHere": {
+        "description": "Note below the settings of Health Connect"
     }
 }

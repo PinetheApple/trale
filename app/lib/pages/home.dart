@@ -13,6 +13,7 @@ import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/pages/body_screen.dart';
 import 'package:trale/pages/changelog_page.dart';
 import 'package:trale/pages/diary_screen.dart';
 import 'package:trale/pages/milestone_page.dart';
@@ -34,6 +35,9 @@ enum HomePage {
 
   /// All statistics.
   trends,
+
+  /// Measurements of the body.
+  body,
 
   /// All entries.
   diary,
@@ -242,6 +246,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     HomePage.today => hasPane ? _todayWithDiary() : _column(_todayScreen()),
     HomePage.trends =>
       hasPane ? _trends(hasPane: true) : _column(_trends(hasPane: false)),
+    HomePage.body => _column(BodyScreen(profileButton: _profileButton())),
     // On Today, the pane has it.
     HomePage.diary =>
       hasPane && _page == HomePage.today
@@ -276,6 +281,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     today: _today,
     onOpenDay: openDay,
     onOpenTrends: () => open(HomePage.trends),
+    onOpenBody: () => open(HomePage.body),
     profileButton: hasProfile ? _profileButton() : null,
   );
 
@@ -310,6 +316,11 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
       icon: PhosphorIconsRegular.chartLine,
       selectedIcon: PhosphorIconsFill.chartLine,
       label: context.l10n.navTrends,
+    ),
+    AppDestination(
+      icon: PhosphorIconsRegular.ruler,
+      selectedIcon: PhosphorIconsFill.ruler,
+      label: context.l10n.navBody,
     ),
     AppDestination(
       icon: PhosphorIconsRegular.notebook,

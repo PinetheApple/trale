@@ -114,7 +114,7 @@ Future<void> updateMilestones({bool showsPage = false}) async {
   final GoalMilestones? milestones = GoalMilestones.of(TraleNotifier());
   final List<Milestone> reached =
       milestones?.newlyReached() ?? const <Milestone>[];
-  if (reached.isEmpty || !await database.putAll(reached)) {
+  if (reached.isEmpty || !await database.change(put: reached)) {
     return;
   }
   database.latest = reached;
@@ -139,7 +139,7 @@ Future<void> takeBackMilestones(List<Milestone> milestones) async {
     return;
   }
   final MilestoneDatabase database = MilestoneDatabase();
-  await database.deleteAll(milestones);
+  await database.change(delete: milestones);
   database.pending = null;
   await updateMilestones();
   MeasurementDatabase().fireStream();

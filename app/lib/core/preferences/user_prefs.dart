@@ -57,6 +57,14 @@ extension UserPrefsExtension on Preferences {
   set milestoneStep(MilestoneStep step) =>
       prefs.setString('milestoneStep', step.name);
 
+  /// The measurements the user wants to log, none before the first choice.
+  List<BodyPart> get trackedParts =>
+      decodeBodyParts(prefs.getString('trackedParts')!);
+
+  /// Sets the measurements the user wants to log.
+  set trackedParts(List<BodyPart> parts) =>
+      prefs.setString('trackedParts', encodeBodyParts(parts));
+
   /// set user target weight date (when to reach target)
   set userTargetWeightDate(DateTime? date) => prefs.setString(
     'userTargetWeightDate',
