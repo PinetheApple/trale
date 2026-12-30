@@ -1,0 +1,90 @@
+/// Messages after an entry was stored or deleted, each with its way back.
+library;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:trale/core/date_words.dart';
+import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/measurement.dart';
+import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/widget/app_message.dart';
+import 'package:trale/widget/log/log_sheet.dart';
+import 'package:trale/widget/weight_texts.dart';
+
+/// The context of the navigator, which outlives sheets and rows.
+BuildContext lastingContext(BuildContext context) =>
+    Navigator.of(context).context;
+
+/// Deletes [entry] and offers to bring it back.
+Future<void> deleteEntry(BuildContext context, SortedMeasurement entry) async {
+  final BuildContext lasting = lastingContext(context);
+  final bool isDeleted = await MeasurementDatabase().deleteMeasurement(entry);
+  if (!lasting.mounted) {
+    return;
+  }
+  if (!isDeleted) {
+    showFailure(lasting);
+    return;
+  }
+  showAppMessage(
+    lasting,
+    text: lasting.l10n.deletedWeight(
+      weight: _weightOf(lasting, entry),
+      day: DateWords.of(lasting, listen: false).day(entry.measurement.date),
+    ),
+    actionLabel: lasting.l10n.undo,
+    onAction: () =>
+        _undo(lasting, MeasurementDatabase().restoreMeasurement(entry)),
+  );
+}
+
+/// Says that [entry] is stored and offers to go back to [previous], or to no
+/// entry if it is new.
+void showSaved(
+  BuildContext context,
+  SortedMeasurement entry, {
+  SortedMeasurement? previous,
+}) => showAppMessage(
+  context,
+  text: context.l10n.savedWeight(weight: _weightOf(context, entry)),
+  actionLabel: context.l10n.undo,
+  onAction: () => _undo(
+    context,
+    previous == null
+        ? MeasurementDatabase().deleteMeasurement(entry)
+        : MeasurementDatabase().restoreMeasurement(previous),
+  ),
+);
+
+/// Says that [entry] was there before and offers to edit it, with the [note]
+/// that was typed if it has none.
+void showDuplicate(
+  BuildContext context,
+  SortedMeasurement entry, {
+  required String note,
+}) => showAppMessage(
+  context,
+  text: context.l10n.alreadyLogged(
+    weight: _weightOf(context, entry),
+    time: TimeOfDay.fromDateTime(entry.measurement.date).format(context),
+  ),
+  actionLabel: context.l10n.editIt,
+  onAction: () => showEditSheet(context, entry, draftNote: note),
+);
+
+/// Says that nothing was changed.
+void showFailure(BuildContext context) =>
+    showAppMessage(context, text: context.l10n.actionFailed);
+
+Future<void> _undo(BuildContext context, Future<bool> action) async {
+  if (!await action && context.mounted) {
+    showFailure(context);
+  }
+}
+
+String _weightOf(BuildContext context, SortedMeasurement entry) =>
+    Provider.of<TraleNotifier>(
+      context,
+      listen: false,
+    ).weightText(entry.measurement.weight);

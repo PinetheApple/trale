@@ -154,8 +154,9 @@ class _TraleAppState extends State<TraleApp> {
     // so pair the generated app delegate with material_ui's delegates.
     localizationsDelegates: <LocalizationsDelegate<dynamic>>[
       AppLocalizations.delegate,
-      ...GlobalMaterialLocalizations.delegates,
+      // Only the first delegate of a type loads, so it goes before the global.
       QPFirstDayLocalizationsDelegate(firstDay: notifier.firstDay),
+      ...GlobalMaterialLocalizations.delegates,
     ],
     supportedLocales: AppLocalizations.supportedLocales,
     routes: <String, WidgetBuilder>{'/': (_) => widget.home},

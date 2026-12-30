@@ -1,11 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/backup_interval.dart';
 import 'package:trale/core/first_day.dart';
-import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
@@ -14,6 +14,7 @@ import 'package:trale/core/palette.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/print_format.dart';
 import 'package:trale/core/stats_range.dart';
+import 'package:trale/core/today_row.dart';
 import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_goal.dart';

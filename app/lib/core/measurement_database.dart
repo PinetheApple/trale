@@ -27,6 +27,22 @@ extension DateTimeExtension on DateTime {
 bool dayInMeasurements(DateTime date, List<Measurement> measurements) =>
     measurements.any((Measurement m) => date.sameDay(m.date));
 
+/// How storing a measurement ended.
+enum SaveStatus {
+  /// It is stored.
+  saved,
+
+  /// An identical measurement was stored before.
+  duplicate,
+
+  /// The storage reported an error, nothing changed.
+  failed,
+}
+
+/// How storing a measurement ended, with the stored entry or the identical one
+/// that was in its way.
+typedef SaveResult = ({SaveStatus status, SortedMeasurement? entry});
+
 /// Base class for measurement database
 class MeasurementDatabaseBaseclass {
   /// Creates a [MeasurementDatabaseBaseclass].
@@ -157,9 +173,14 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
   /// get box
   Box<Measurement> get box => _testBox ?? Hive.box<Measurement>(_boxName);
 
-  /// check if measurement exists
-  bool containsMeasurement(Measurement m) =>
-      measurements.any((Measurement measurement) => measurement.isIdentical(m));
+  /// The entry identical to [m], other than the one at [exceptKey].
+  SortedMeasurement? _identicalTo(Measurement m, {Object? exceptKey}) =>
+      sortedMeasurements
+          .where(
+            (SortedMeasurement other) =>
+                other.key != exceptKey && other.measurement.isIdentical(m),
+          )
+          .firstOrNull;
 
   /// check if measurement exists on date
   bool existsMeasurementOnDate(DateTime date) =>
@@ -175,32 +196,38 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     return null;
   }
 
-  /// insert Measurements into box
-  Future<bool> insertMeasurement(Measurement m) async {
-    final bool isContained = containsMeasurement(m);
-    if (!isContained) {
-      try {
-        await box.add(m);
-      } catch (e) {
-        QPAppLogger.error(
-          'Failed to insert measurement',
-          tag: 'Database',
-          error: e,
-        );
-        return false;
-      }
-      await _onWeightStored(m);
+  /// Stores [m], unless another measurement is identical to it.
+  Future<SaveResult> insertMeasurement(Measurement m) async {
+    final SortedMeasurement? identical = _identicalTo(m);
+    if (identical != null) {
+      return (status: SaveStatus.duplicate, entry: identical);
     }
-    return !isContained;
+    final int key;
+    try {
+      key = await box.add(m);
+    } catch (e) {
+      QPAppLogger.error(
+        'Failed to insert measurement',
+        tag: 'Database',
+        error: e,
+      );
+      return (status: SaveStatus.failed, entry: null);
+    }
+    await _onWeightStored(m);
+    return (
+      status: SaveStatus.saved,
+      entry: SortedMeasurement(key: key, measurement: m),
+    );
   }
 
   /// Replaces [old] with [m], unless another measurement is identical to [m].
-  Future<bool> replaceMeasurement(SortedMeasurement old, Measurement m) async {
-    if (sortedMeasurements.any(
-      (SortedMeasurement other) =>
-          other.key != old.key && other.measurement.isIdentical(m),
-    )) {
-      return false;
+  Future<SaveResult> replaceMeasurement(
+    SortedMeasurement old,
+    Measurement m,
+  ) async {
+    final SortedMeasurement? identical = _identicalTo(m, exceptKey: old.key);
+    if (identical != null) {
+      return (status: SaveStatus.duplicate, entry: identical);
     }
     try {
       await box.put(old.key, m);
@@ -210,7 +237,7 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
         tag: 'Database',
         error: e,
       );
-      return false;
+      return (status: SaveStatus.failed, entry: null);
     }
     // Health Connect holds no notes, so a changed note alone exports nothing.
     if (m.isIdentical(old.measurement)) {
@@ -218,6 +245,37 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     } else {
       await _onWeightStored(m);
     }
+    return (
+      status: SaveStatus.saved,
+      entry: SortedMeasurement(key: old.key, measurement: m),
+    );
+  }
+
+  /// Puts [entry] back as it was before it was deleted or changed; false if
+  /// the storage reports an error.
+  ///
+  /// Exports nothing: Health Connect still has its record from when the entry
+  /// was stored, as deleting and changing entries removes none there.
+  Future<bool> restoreMeasurement(SortedMeasurement entry) async {
+    // A Health Connect import may have brought a deleted entry back already.
+    final SortedMeasurement? twin = _identicalTo(
+      entry.measurement,
+      exceptKey: entry.key,
+    );
+    try {
+      await box.put(entry.key, entry.measurement);
+      if (twin != null && twin.measurement.note == null) {
+        await box.delete(twin.key);
+      }
+    } catch (e) {
+      QPAppLogger.error(
+        'Failed to restore measurement',
+        tag: 'Database',
+        error: e,
+      );
+      return false;
+    }
+    await reinit();
     return true;
   }
 
@@ -264,8 +322,8 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     return count;
   }
 
-  /// delete Measurements from box
-  Future<void> deleteMeasurement(SortedMeasurement m) async {
+  /// Deletes [m]; false if the storage reports an error.
+  Future<bool> deleteMeasurement(SortedMeasurement m) async {
     try {
       await box.delete(m.key);
     } catch (e) {
@@ -274,9 +332,10 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
         tag: 'Database',
         error: e,
       );
-      return;
+      return false;
     }
     await reinit();
+    return true;
   }
 
   /// delete all Measurements from box

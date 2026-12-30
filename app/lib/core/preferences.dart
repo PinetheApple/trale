@@ -2,13 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup_interval.dart';
-import 'package:trale/core/constants.dart';
-import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/palette.dart';
 import 'package:trale/core/smoothing.dart';
 import 'package:trale/core/stats_range.dart';
+import 'package:trale/core/today_row.dart';
 import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_goal.dart';
@@ -126,7 +125,7 @@ class Preferences extends QPPreferences {
   final int defaultSmoothingFittedDays = 0;
 
   /// Default zoom level.
-  final ZoomLevel defaultZoomLevel = ZoomLevel.all;
+  final ZoomLevel defaultZoomLevel = ZoomLevel.two;
 
   /// Default for animatedMeasurements.
   final bool defaultAnimatedMeasurements = true;
@@ -140,9 +139,12 @@ class Preferences extends QPPreferences {
   /// Default for scientificChart: the shaded curve.
   final bool defaultScientificChart = false;
 
-  /// Default layout of the stats above the chart: the two cards shown before
-  /// the layout could be chosen.
-  final HomeLayout defaultHomeLayout = HomeLayout.thirdLeft;
+  /// Default rows below the chart of Today.
+  final List<TodayRow> defaultTodayRows = const <TodayRow>[
+    TodayRow.lastReading,
+    TodayRow.pace,
+    TodayRow.goal,
+  ];
 
   /// Default backup interval.
   final BackupInterval defaultBackupInterval = BackupInterval.monthly;
@@ -155,9 +157,6 @@ class Preferences extends QPPreferences {
   /// Latest backup reminder date.
   final DateTime defaultLatestBackupReminderDate =
       DateTime.fromMillisecondsSinceEpoch(0);
-
-  /// Default show measurement hint banner.
-  final bool defaultShowMeasurementHintBanner = true;
 
   /// Default show stats hint banner.
   final bool defaultShowStatsHintBanner = true;
@@ -267,14 +266,8 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('scientificChart')) {
       scientificChart = defaultScientificChart;
     }
-    if (override || !prefs.containsKey('homeLayout')) {
-      homeLayout = defaultHomeLayout;
-    }
-    if (override || !prefs.containsKey('homeShortStats')) {
-      homeShortStats = List<HomeStat?>.filled(homeShortSlots, null);
-    }
-    if (override || !prefs.containsKey('homeLongStats')) {
-      homeLongStats = List<HomeLongStat?>.filled(homeLongSlots, null);
+    if (override || !prefs.containsKey('todayRows')) {
+      todayRows = defaultTodayRows;
     }
     if (override || !prefs.containsKey('backupInterval')) {
       backupInterval = defaultBackupInterval;
@@ -284,9 +277,6 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('latestBackupReminderDate')) {
       latestBackupReminderDate = defaultLatestBackupReminderDate;
-    }
-    if (override || !prefs.containsKey('showMeasurementHintBanner')) {
-      showMeasurementHintBanner = defaultShowMeasurementHintBanner;
     }
     if (override || !prefs.containsKey('showStatsHintBanner')) {
       showStatsHintBanner = defaultShowStatsHintBanner;
@@ -368,19 +358,9 @@ class Preferences extends QPPreferences {
           defaultAnimatedMeasurements,
         ),
         'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
-        'homeLayout': QPBackupSetting<String>(
-          defaultHomeLayout.name,
-          isValid: (String value) => value.toHomeLayout() != null,
-        ),
-        'homeShortStats': QPBackupSetting<String>(
-          emptyHomeShortSlots,
-          isValid: (String value) =>
-              isHomeSlots(value, HomeStat.values, homeShortSlots),
-        ),
-        'homeLongStats': QPBackupSetting<String>(
-          emptyHomeLongSlots,
-          isValid: (String value) =>
-              isHomeSlots(value, HomeLongStat.values, homeLongSlots),
+        'todayRows': QPBackupSetting<String>(
+          encodeTodayRows(defaultTodayRows),
+          isValid: isTodayRows,
         ),
       };
 

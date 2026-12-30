@@ -10,63 +10,34 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/widget/empty_chart.dart';
+import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/empty_state.dart';
 import 'package:trale/widget/stats_range_dialog.dart';
 import 'package:trale/widget/stats_widgets_list.dart';
 
 /// Stats screen widget.
 class StatsScreen extends StatefulWidget {
   /// Constructor.
-  const StatsScreen({super.key, required this.tabController});
+  const StatsScreen({super.key, required this.onLog});
 
-  /// Tab controller for switching tabs.
-  final TabController tabController;
+  /// Opens the sheet to log a weight.
+  final VoidCallback onLog;
+
   @override
   State<StatsScreen> createState() => _StatsScreen();
 }
 
 class _StatsScreen extends State<StatsScreen>
-    with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
-  final ScrollController scrollController = ScrollController();
-  final GlobalKey<ScaffoldState> key = GlobalKey();
+    with SingleTickerProviderStateMixin {
   late final Stream<List<Measurement>> _measurementStream;
-  final QPAnimationReplayController _replayController =
-      QPAnimationReplayController();
 
   Timer? _bannerTimer;
   late final AnimationController _bannerController;
-
-  /// Whether this tab is currently the nearest visible tab.
-  bool _isActive = false;
-
-  /// The last animation value, used to determine swipe direction.
-  double _lastAnimValue = 1.0;
-
-  @override
-  bool get wantKeepAlive => true;
-
-  void _onTabAnimationTick() {
-    final double value = widget.tabController.animation!.value;
-    // Tab 1 "owns" the range [0.1, 1.9).
-    final bool nowActive = value >= 0.1 && value < 1.9;
-    if (nowActive && !_isActive) {
-      final SlideDirection dir = value > _lastAnimValue
-          ? SlideDirection
-                .fromRight // swiping rightward (from tab 0)
-          : SlideDirection.fromLeft; // swiping leftward (from tab 2)
-      _replayController.replay(dir: dir);
-    }
-    _lastAnimValue = value;
-    _isActive = nowActive;
-  }
 
   @override
   void initState() {
     super.initState();
     _measurementStream = MeasurementDatabase().streamController.stream;
-    _isActive = widget.tabController.index == 1;
-    _lastAnimValue = widget.tabController.animation?.value ?? 1.0;
-    widget.tabController.animation?.addListener(_onTabAnimationTick);
 
     _bannerController = AnimationController(
       vsync: this,
@@ -99,8 +70,6 @@ class _StatsScreen extends State<StatsScreen>
 
   @override
   void dispose() {
-    widget.tabController.animation?.removeListener(_onTabAnimationTick);
-    _replayController.dispose();
     _bannerTimer?.cancel();
     _bannerController.dispose();
     super.dispose();
@@ -108,8 +77,6 @@ class _StatsScreen extends State<StatsScreen>
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
-
     Widget statsScreen(BuildContext context) {
       final MeasurementStats stats = MeasurementStats();
       final TraleNotifier notifier = Provider.of<TraleNotifier>(
@@ -146,7 +113,6 @@ class _StatsScreen extends State<StatsScreen>
       final AppLocalizations l10n = context.l10n;
 
       return CustomScrollView(
-        physics: const NeverScrollableScrollPhysics(),
         scrollCacheExtent: ScrollCacheExtent.pixels(
           MediaQuery.of(context).size.height,
         ),
@@ -247,29 +213,43 @@ class _StatsScreen extends State<StatsScreen>
                   padding: const EdgeInsets.symmetric(
                     horizontal: 3 * QPLayout.padding,
                   ),
-                  child: Row(
-                    children: <Widget>[
-                      Text(
-                        fromStr,
-                        style: Theme.of(context).textTheme.emphasized.bodyLarge,
-                      ),
-                      Expanded(
-                        child: IgnorePointer(
-                          child: RangeSlider(
-                            values: RangeValues(fromVal, toVal),
-                            min: minVal,
-                            max: maxVal,
-                            divisions: maxVal.toInt(),
-                            onChanged: (_) {},
-                          ),
+                  child:
+                      MediaQuery.textScalerOf(context).scale(1) >=
+                          AppLayout.stackedTextScale
+                      ? Text(
+                          '$fromStr – $toStr',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.emphasized.bodyLarge,
+                        )
+                      : Row(
+                          children: <Widget>[
+                            Text(
+                              fromStr,
+                              style: Theme.of(
+                                context,
+                              ).textTheme.emphasized.bodyLarge,
+                            ),
+                            Expanded(
+                              child: IgnorePointer(
+                                child: RangeSlider(
+                                  values: RangeValues(fromVal, toVal),
+                                  min: minVal,
+                                  max: maxVal,
+                                  divisions: maxVal.toInt(),
+                                  onChanged: (_) {},
+                                ),
+                              ),
+                            ),
+                            Text(
+                              toStr,
+                              style: Theme.of(
+                                context,
+                              ).textTheme.emphasized.bodyLarge,
+                            ),
+                          ],
                         ),
-                      ),
-                      Text(
-                        toStr,
-                        style: Theme.of(context).textTheme.emphasized.bodyLarge,
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ),
@@ -303,16 +283,20 @@ class _StatsScreen extends State<StatsScreen>
 
     Widget statsScreenWrapper(BuildContext context) {
       return MeasurementDatabase().isEmpty
-          ? defaultEmptyChart(context: context)
+          ? SingleChildScrollView(
+              child: EmptyState(
+                title: context.l10n.emptyTrendsTitle,
+                text: context.l10n.emptyTrendsText,
+                buttonLabel: context.l10n.logFirstWeight,
+                onPressed: widget.onLog,
+              ),
+            )
           : statsScreen(context);
     }
 
-    return QPAnimationReplayScope(
-      controller: _replayController,
-      child: StreamBuilder<List<Measurement>>(
-        stream: _measurementStream,
-        builder: (BuildContext context, _) => statsScreenWrapper(context),
-      ),
+    return StreamBuilder<List<Measurement>>(
+      stream: _measurementStream,
+      builder: (BuildContext context, _) => statsScreenWrapper(context),
     );
   }
 }

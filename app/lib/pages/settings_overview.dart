@@ -7,7 +7,6 @@ import 'package:trale/pages/faq.dart';
 import 'package:trale/pages/settings_chart.dart';
 import 'package:trale/pages/settings_export.dart';
 import 'package:trale/pages/settings_health_connect.dart';
-import 'package:trale/pages/settings_home_screen.dart';
 import 'package:trale/pages/settings_language.dart';
 import 'package:trale/pages/settings_profile.dart';
 import 'package:trale/pages/settings_reminder.dart';
@@ -52,12 +51,6 @@ class SettingsOverviewPage extends StatelessWidget {
               title: l10n.trendAndChart,
               subtitle: l10n.trendAndChartSubtitle,
               pageBuilder: (_) => const ChartSettingsPage(),
-            ),
-            QPSettingsTile(
-              icon: PhosphorIconsDuotone.layout,
-              title: l10n.homeScreen,
-              subtitle: l10n.homeScreenSubtitle,
-              pageBuilder: (_) => const HomeScreenSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.ruler,

@@ -4,7 +4,7 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/weight_goal.dart';
-import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/widget/target_weight_dialog.dart';
 import 'package:trale/widget/user_dialog.dart';
 
 import '../helpers/widget_test_helper.dart';

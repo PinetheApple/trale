@@ -110,6 +110,45 @@ abstract final class AppLayout {
   /// Text scale from which a row puts its value below its title.
   static const double stackedTextScale = 1.5;
 
+  /// Widest a page of one column gets.
+  static const double maxContentWidth = 640;
+
+  /// Shares of the width that Today and the diary beside it get.
+  static const ({int main, int side}) paneFlex = (main: 9, side: 7);
+
+  /// Width of the day in front of a diary entry.
+  static const double diaryDayWidth = 52;
+
+  /// Smallest height of a diary entry.
+  static const double diaryRowHeight = 60;
+
+  /// Vertical padding of a diary entry.
+  static const double diaryRowPadding = 9;
+
+  /// Smallest height of the buttons below a diary entry.
+  static const double smallButtonHeight = 50;
+
+  /// Smallest height of a key of the keypad.
+  static const double keyHeight = 56;
+
+  /// Gap between the keys of the keypad.
+  static const double keyGap = 6;
+
+  /// Smallest height of a message at the bottom of the screen.
+  static const double messageHeight = 56;
+
+  /// Side of the dot at a day with an entry.
+  static const double calendarDot = 4;
+
+  /// Distance of that dot from the bottom of its day.
+  static const double calendarDotInset = 7;
+
+  /// Width of the caret in a number that is typed.
+  static const double caretWidth = 3;
+
+  /// Height of the caret, relative to the font size.
+  static const double caretHeight = 0.8;
+
   /// Largest text scale of the navigation, whose size is fixed.
   static const double navigationMaxTextScale = 1.3;
 }
@@ -186,6 +225,54 @@ abstract final class RulerLayout {
   static const double lightTickOpacity = 0.75;
 }
 
+/// Sizes of the chart of the trend.
+abstract final class ChartLayout {
+  /// Height of the chart.
+  static const double height = 296;
+
+  /// Space above the highest weight.
+  static const double topPadding = 12;
+
+  /// Smallest space below the lowest weight, which the dates are in.
+  static const double bottomPadding = 30;
+
+  /// Gap above and below the dates.
+  static const ({double above, double below}) dateGaps = (above: 10, below: 4);
+
+  /// Width of the line of the trend.
+  static const double trendWidth = 3.5;
+
+  /// Radius of the end of the trend, and the width of the ring around it.
+  static const ({double radius, double ring}) trendEnd = (
+    radius: 6.5,
+    ring: 2.5,
+  );
+
+  /// Radius of a reading.
+  static const double readingRadius = 2.7;
+
+  /// Radius of a reading while the days are closer than [denseDayWidth].
+  static const double denseReadingRadius = 2;
+
+  /// Width of a day below which the readings get smaller.
+  static const double denseDayWidth = 3;
+
+  /// Opacity of the readings.
+  static const double readingOpacity = 0.62;
+
+  /// Width of the line of the plan.
+  static const double planWidth = 1.5;
+
+  /// Dashes of the line of the plan.
+  static const ({double length, double gap}) planDash = (length: 6, gap: 5);
+
+  /// Least width a date gets on the time axis.
+  static const double minDateWidth = 48;
+
+  /// Least the weights of the chart cover, in kg.
+  static const double minSpanKg = 2;
+}
+
 /// Durations of animations.
 abstract final class AppMotion {
   /// A ruler gliding to a new value.
@@ -196,6 +283,9 @@ abstract final class AppMotion {
 
   /// A sheet closing.
   static const Duration sheetClose = Duration(milliseconds: 200);
+
+  /// How long a message with a way back stays.
+  static const Duration message = Duration(seconds: 8);
 }
 
 /// [duration], or none if the system asks for reduced motion.

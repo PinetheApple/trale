@@ -5,17 +5,6 @@ part of '../trale_notifier.dart';
 /// [language], [showOnBoarding], [showChangelog], [lastBuildNumber] are now
 /// inherited from [QPNotifier] / [QPUiStateExtension].
 extension UiStateExtension on TraleNotifier {
-  /// Whether to show the measurement hint banner.
-  bool get showMeasurementHintBanner => _prefs.showMeasurementHintBanner;
-
-  /// Sets the measurement hint banner flag.
-  set showMeasurementHintBanner(bool show) {
-    if (show != showMeasurementHintBanner) {
-      _prefs.showMeasurementHintBanner = show;
-      notify;
-    }
-  }
-
   /// Whether to show the stats hint banner.
   bool get showStatsHintBanner => _prefs.showStatsHintBanner;
 

@@ -16,13 +16,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added Features and Improvements 🙌:
 - The app is now pine-trale, a fork of trale that installs beside it; import a trale backup to bring your data over
-- Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the measurement list beside the chart and as many chart labels as fit
+- Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the diary beside today's weight and as many chart labels as fit
 - The Health Connect settings now look like the other settings
 - True black now also covers the settings and the navigation bar
 - New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap
 - Clearer labels for the trend, the time to the target weight and the changes over the last days
-- Choose the layout and the stats of the cards above the chart in the new home screen settings
-- The chart fills the free space of the home screen, which scrolls on short screens
+- A new Today screen: your trend weight first, a sentence on where it is going and a chart you can read at a glance
+- Log your weight in one place: turn the ruler, tap the number to type, add a note or choose another day in a calendar that marks the days you logged
+- Undo after you save, change or delete an entry
+- A question when a weight looks like a typo
+- A new Diary with every entry and its note, search and a jump to any day
+- Notes can now be up to 200 characters long
 - A calmer look with a new font, clearer buttons and a new ruler for setting your weight
 - A new default colour palette; all others stay available
 - Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
@@ -46,6 +50,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the backup interval and the default first day of the week showing in English in every language
 - Fixed dates below the chart that were cut off or ran into each other
 - Fixed the settings closing when an import is cancelled
+- Fixed the calendar ignoring the first day of the week you chose
 - Fixed the chart getting harder to read with a raised contrast
 - Fixed the wave on the about page moving with animations turned off
 - Fixed the Health Connect actions only reacting to a tap on their icon

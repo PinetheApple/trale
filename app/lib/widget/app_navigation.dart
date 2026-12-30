@@ -56,7 +56,7 @@ class AppNavigationBar extends StatelessWidget {
       selectedIndex,
       onSelected,
     );
-    final int middle = entries.length ~/ 2;
+    final int middle = (entries.length / 2).ceil();
     return _Surface(
       border: (BorderSide side) => Border(top: side),
       child: SafeArea(
@@ -72,15 +72,14 @@ class AppNavigationBar extends StatelessWidget {
             ),
             child: Row(
               children: <Widget>[
-                for (final Widget entry in entries.take(middle))
-                  Expanded(child: entry),
+                // Equal halves keep the button in the middle.
+                Expanded(child: _half(entries.take(middle))),
                 _LogButton(
                   size: AppLayout.logButtonSize,
                   label: logLabel,
                   onPressed: onLog,
                 ),
-                for (final Widget entry in entries.skip(middle))
-                  Expanded(child: entry),
+                Expanded(child: _half(entries.skip(middle))),
               ],
             ),
           ),
@@ -88,6 +87,12 @@ class AppNavigationBar extends StatelessWidget {
       ),
     );
   }
+
+  Widget _half(Iterable<Widget> entries) => Row(
+    children: <Widget>[
+      for (final Widget entry in entries) Expanded(child: entry),
+    ],
+  );
 }
 
 /// The same navigation at the side of wide windows, the Log button on top.
