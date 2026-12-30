@@ -115,7 +115,13 @@ const int minimumDaysForBand = 7;
 /// Two-sided z of the 95 % band.
 const double z95 = 1.959963984540054;
 
-/// App name a backup file is marked with.
+/// Android application ID, as Health Connect names the origin of a record.
+const String applicationId = 'io.github.pinetheapple.pinetrale';
+
+/// Source repository of this fork.
+const String repositoryUrl = 'https://github.com/PinetheApple/trale';
+
+/// App name a backup file is marked with; trale's, so its backups import.
 const String backupApp = 'trale';
 
 /// Version of the backup format; every change to the format raises it.

@@ -601,10 +601,6 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "aboutDescription3": "由開發者於業餘時間維護，歡迎貢獻或支持。",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
-    },
     "measurementDeleted": "測量紀錄已刪除。",
     "@measurementDeleted": {
         "description": "Message shown when a measurement is deleted"
@@ -621,7 +617,7 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },

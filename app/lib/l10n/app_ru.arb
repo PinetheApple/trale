@@ -295,7 +295,7 @@
     "@weekly": {
         "description": "Frequency of backup interval"
     },
-    "trale": "Трал",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -704,10 +704,6 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "aboutDescription3": "Создано двумя разработчиками с небольшим количеством свободного времени. Рассмотрите возможность внести вклад или сделать пожертвование.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
-    },
     "measurementDeleted": "Измерение удалено.",
     "@measurementDeleted": {
         "description": "Message shown when a measurement is deleted"
@@ -974,7 +970,7 @@
     "@healthConnectExport": {
         "description": "Label for exporting weight data to Health Connect"
     },
-    "healthConnectExportDesc": "Автоматически записывать данные веса из Trale в Health Connect",
+    "healthConnectExportDesc": "Автоматически записывать данные веса из pine-trale в Health Connect",
     "@healthConnectExportDesc": {
         "description": "Description for the export toggle"
     },

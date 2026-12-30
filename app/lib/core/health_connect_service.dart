@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
@@ -335,12 +336,11 @@ class HealthConnectService {
 
       final List<Measurement> newMeasurements = <Measurement>[];
       for (final HealthDataPoint point in dataPoints) {
-        // Discard entries where package origin is de.quantumphysique.trale
-        // to prevent duplicate import of exported measurements.
+        // Discard entries this app exported, to prevent duplicate import.
         if (!ignoreOwnOrigin &&
             point.sourcePlatform == HealthPlatformType.googleHealthConnect &&
-            (point.sourceId == 'de.quantumphysique.trale' ||
-                point.sourceName == 'de.quantumphysique.trale')) {
+            (point.sourceId == applicationId ||
+                point.sourceName == applicationId)) {
           continue;
         }
 

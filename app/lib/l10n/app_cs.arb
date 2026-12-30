@@ -72,7 +72,7 @@
     "@achievements": {
         "description": "achievements"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -700,10 +700,6 @@
     "aboutDescription2": "Vaše soukromí je respektováno. V aplikaci nejsou zaznamenávány žádné zdroje příjmů ani se neodesílají záznami chyb. V případě problémů prosím otevřete",
     "@aboutDescription2": {
         "description": "About page second paragraph"
-    },
-    "aboutDescription3": "Vytvořili dva vývojáři s minimem volného času. Zvažte přispění nebo darování.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
     },
     "measurementDeleted": "Měření bylo smazáno.",
     "@measurementDeleted": {

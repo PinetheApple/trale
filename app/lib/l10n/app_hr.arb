@@ -7,7 +7,7 @@
     "@stats": {
         "description": "Header for statistics section"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },

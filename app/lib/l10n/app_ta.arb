@@ -148,7 +148,7 @@
     "@stats": {
         "description": "Header for statistics section"
     },
-    "trale": "பாதை",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },

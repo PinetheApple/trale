@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
 
@@ -26,7 +27,7 @@ class GithubStarBanner extends StatelessWidget {
                 leadingIcon: PhosphorIconsBold.star,
                 title: l10n.starOnGithub,
                 subtitle: l10n.starOnGithubSubtitle,
-                url: 'https://github.com/quantumphysique/trale',
+                url: repositoryUrl,
                 onTap: () => notifier.showGithubStarBanner = false,
               ),
             )

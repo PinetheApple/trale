@@ -20,7 +20,7 @@
     "@date": {
         "description": "Date"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -703,10 +703,6 @@
     "aboutDescription2": "Twoja prywatność jest szanowana. Aplikacja nie ma źródeł przychodu ani nie wysyła dzienników błędów. Otwórz zgłoszenie, jeśli masz problemy.",
     "@aboutDescription2": {
         "description": "About page second paragraph"
-    },
-    "aboutDescription3": "Stworzone przez dwóch programistów z niewielką ilością wolnego czasu. Rozważ wkład lub darowiznę.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
     },
     "measurementDeleted": "Pomiar został usunięty.",
     "@measurementDeleted": {

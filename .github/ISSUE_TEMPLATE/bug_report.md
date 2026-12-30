@@ -12,7 +12,7 @@ A clear and concise description of what the bug is.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Download trale version X from F-Droid  / Github
+1. Install pine-trale version X
 2. Go to '...'
 3. Click on '....'
 4. Scroll down to '....'

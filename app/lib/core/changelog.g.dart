@@ -12,6 +12,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
     version: 'Unreleased',
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
+        'The app is now pine-trale, a fork of trale that installs beside it; import a trale backup to bring your data over',
         'Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the measurement list beside the chart and as many chart labels as fit',
         'The Health Connect settings now look like the other settings',
         'True black now also covers the settings and the navigation bar',

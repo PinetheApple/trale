@@ -1,6 +1,6 @@
 {
     "unit": "Unités",
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -563,10 +563,6 @@
     "@aboutTheApp": {
         "description": "About the app section title"
     },
-    "aboutDescription3": "Réalisé par deux développeurs avec peu de temps libre. Envisagez de contribuer ou de faire un don.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
-    },
     "aboutDescription2": "Votre vie privée est respectée. L'application ne génère aucun revenu et aucun journal d'erreur n'est envoyé. Merci d'ouvrir une issue si vous rencontrez un problème.",
     "@aboutDescription2": {
         "description": "About page second paragraph"
@@ -974,7 +970,7 @@
     "@healthConnectExport": {
         "description": "Label for exporting weight data to Health Connect"
     },
-    "healthConnectExportDesc": "Écrire automatiquement les poids enregistrés dans Trale vers Health Connect",
+    "healthConnectExportDesc": "Écrire automatiquement les poids enregistrés dans pine-trale vers Health Connect",
     "@healthConnectExportDesc": {
         "description": "Description for the export toggle"
     },
