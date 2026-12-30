@@ -307,6 +307,30 @@ abstract final class ChartLayout {
   static const double weekdayBarWidth = 0.5;
 }
 
+/// Sizes of the ruler from the start to the goal.
+abstract final class GoalLayout {
+  /// Height of the ruler.
+  static const double height = 320;
+
+  /// Length of a tick, and of one at a round number.
+  static const ({double minor, double major}) tickLengths = (
+    minor: 14,
+    major: 30,
+  );
+
+  /// Width of the bar along the way that is covered.
+  static const double barWidth = 4;
+
+  /// How far the line of the trend begins before the ruler.
+  static const double lineOverhang = 8;
+
+  /// Distance of the marks from the start of the ruler.
+  static const double markInset = 38;
+
+  /// Side of the icon of a mark.
+  static const double markSize = 20;
+}
+
 /// Durations of animations.
 abstract final class AppMotion {
   /// A ruler gliding to a new value.

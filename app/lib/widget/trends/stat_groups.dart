@@ -7,8 +7,10 @@ import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/stats_range.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/weight_goal.dart';
+import 'package:trale/pages/goal_page.dart';
+import 'package:trale/pages/settings_profile.dart';
+import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/list_rows.dart';
-import 'package:trale/widget/today/today_rows.dart' show openProfile;
 import 'package:trale/widget/trends/forecast_text.dart';
 import 'package:trale/widget/trends/weekday_bars.dart';
 import 'package:trale/widget/weight_texts.dart';
@@ -148,7 +150,7 @@ class _HeadingGroup extends StatelessWidget {
         AppListRow(
           title: notifier.goalTitle(l10n) ?? l10n.setGoal,
           value: _forecast(context, notifier.effectiveTargetRange),
-          onTap: () => openProfile(context),
+          onTap: () => openGoal(context),
           showChevron: true,
         ),
       ],
@@ -237,7 +239,7 @@ class _PeriodGroup extends StatelessWidget {
       return AppListRow(
         title: l10n.bmi,
         value: l10n.addYourHeight,
-        onTap: () => openProfile(context),
+        onTap: () => openPage(context, const ProfileSettingsPage()),
         showChevron: true,
       );
     }

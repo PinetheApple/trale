@@ -80,6 +80,9 @@ class Preferences extends QPPreferences {
   /// Default for weightGoalChangedDate (never changed).
   final DateTime? defaultWeightGoalChangedDate = null;
 
+  /// Default for keptPlanDate: every late plan offers to move its date.
+  final DateTime? defaultKeptPlanDate = null;
+
   /// Default weight goal.
   final WeightGoal defaultWeightGoal = WeightGoal.lose;
 
@@ -240,6 +243,9 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('userTargetWeightSetDate')) {
       userTargetWeightSetDate = defaultUserTargetWeightSetDate;
+    }
+    if (override || !prefs.containsKey('keptPlanDate')) {
+      keptPlanDate = defaultKeptPlanDate;
     }
     if (override || !prefs.containsKey('weightGoalChangedDate')) {
       weightGoalChangedDate = defaultWeightGoalChangedDate;

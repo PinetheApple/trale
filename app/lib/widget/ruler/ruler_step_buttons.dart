@@ -31,12 +31,12 @@ class RulerStepButtons extends StatelessWidget {
       children: <Widget>[
         _button(
           icon: PhosphorIconsBold.minus,
-          tooltip: context.l10n.decreaseWeight,
+          tooltip: context.l10n.decrease,
           onPressed: grid.indexOf(value) > 0 ? () => onStep(-1) : null,
         ),
         _button(
           icon: PhosphorIconsBold.plus,
-          tooltip: context.l10n.increaseWeight,
+          tooltip: context.l10n.increase,
           onPressed: () => onStep(1),
         ),
       ],

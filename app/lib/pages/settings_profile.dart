@@ -27,11 +27,6 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
             notifier: notifier,
             onRefresh: () => setState(() {}),
           ),
-          TargetWeightGroup(
-            title: context.l10n.targetWeight,
-            notifier: notifier,
-            onRefresh: () => setState(() {}),
-          ),
         ],
       ),
     );

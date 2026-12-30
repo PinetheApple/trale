@@ -17,6 +17,7 @@ import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_header.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_navigation.dart';
+import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/github_star_banner.dart';
 import 'package:trale/widget/io_widgets.dart';
 import 'package:trale/widget/log/log_sheet.dart';
@@ -185,7 +186,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
         }
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: _overlayStyle(context),
+        value: overlayStyleOf(context),
         child: Scaffold(
           bottomNavigationBar: hasRail ? null : _bar(context),
           body: hasRail
@@ -200,12 +201,6 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
       ),
     );
   }
-
-  /// Icons of the status bar that show on the page, as there is no app bar.
-  SystemUiOverlayStyle _overlayStyle(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.light
-      ? SystemUiOverlayStyle.dark
-      : SystemUiOverlayStyle.light;
 
   Widget _content(HomePage page, {required bool hasPane}) => switch (page) {
     HomePage.today => hasPane ? _todayWithDiary() : _column(_todayScreen()),

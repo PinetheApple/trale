@@ -29,6 +29,15 @@ const double weightRoundingFactor = 1e10;
 /// of body weight per day: 0.005 kg/day at 83 kg.
 const double minSlopeToTarget = 0.00006;
 
+/// Body mass index a target weight must not go below.
+const double minTargetBmi = 18.5;
+
+/// Lowest target weight in kg while the height is not known.
+const double minTargetWithoutHeight = 50;
+
+/// Pace in kg a week a new plan starts with.
+const double defaultPacePerWeek = 0.5;
+
 /// Weeks whose pace a forecast looks back on, at most and at least.
 const int maxForecastWeeks = 8;
 

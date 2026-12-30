@@ -34,6 +34,37 @@ extension WeightTexts on TraleNotifier {
   String distanceText(double difference) =>
       isolated(unit.distanceToString(difference, unitPrecision));
 
+  /// A pace in kg a week, such as '0.35 kg', finer than weights are.
+  String paceText(double pace) => isolated('${_paceNumber(pace)} ${unit.name}');
+
+  /// A pace in kg a week with its sign, such as '−0.35 kg'.
+  String signedPaceText(double pace) {
+    final String sign = double.parse(_paceNumber(pace)) == 0
+        ? ''
+        : pace < 0
+        ? '\u2212'
+        : '+';
+    return isolated('$sign${_paceNumber(pace)} ${unit.name}');
+  }
+
+  String _paceNumber(double pace) =>
+      (pace.abs() / unit.scaling).toStringAsFixed(_paceDecimals);
+
+  static const int _paceDecimals = 2;
+
+  /// How [weight] compares with [other], such as '0.3 kg above', null while
+  /// both are written the same.
+  String? comparedText(AppLocalizations l10n, double weight, double other) {
+    final double difference = weight - other;
+    if (isShownAsZero(difference)) {
+      return null;
+    }
+    final String size = distanceText(difference);
+    return difference > 0
+        ? l10n.weightAbove(weight: size)
+        : l10n.weightBelow(weight: size);
+  }
+
   /// How far readings are on either side, such as '±0.4 kg'.
   String swingText(double deviation) =>
       isolated('±${unit.distanceToString(deviation, unitPrecision)}');
@@ -72,6 +103,9 @@ extension WeightTexts on TraleNotifier {
 /// A share without its sign, such as '0.4%'.
 String percentText(double percent) =>
     isolated('${percent.abs().toStringAsFixed(1)}%');
+
+/// A share without decimals, such as '66%'.
+String wholePercentText(double percent) => isolated('${percent.round()}%');
 
 /// A whole number with its sign, such as '−170'.
 String signedText(int number) => isolated(

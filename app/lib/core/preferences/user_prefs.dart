@@ -81,6 +81,14 @@ extension UserPrefsExtension on Preferences {
     return parsed.millisecondsSinceEpoch == 0 ? null : parsed;
   }
 
+  /// The target date the user keeps although the pace does not reach it.
+  DateTime? get keptPlanDate =>
+      DateTime.tryParse(prefs.getString('keptPlanDate')!);
+
+  /// Sets the target date the user keeps.
+  set keptPlanDate(DateTime? date) =>
+      prefs.setString('keptPlanDate', date?.toIso8601String() ?? '');
+
   /// set when the target weight or the goal last changed
   set weightGoalChangedDate(DateTime? date) => prefs.setString(
     'weightGoalChangedDate',

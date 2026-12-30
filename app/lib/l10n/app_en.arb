@@ -2603,5 +2603,293 @@
                 "example": "7 Dec"
             }
         }
+    },
+    "decrease": "Decrease",
+    "@decrease": {
+        "description": "Button that makes a number smaller by one step"
+    },
+    "increase": "Increase",
+    "@increase": {
+        "description": "Button that makes a number larger by one step"
+    },
+    "goal": "Goal",
+    "@goal": {
+        "description": "Title of the page of the goal"
+    },
+    "whatToDo": "What do you want to do?",
+    "@whatToDo": {
+        "description": "Question above the choice between losing, holding and gaining weight"
+    },
+    "goalLose": "Lose",
+    "@goalLose": {
+        "description": "Choice of the goal to lose weight, as short as possible"
+    },
+    "goalHold": "Hold steady",
+    "@goalHold": {
+        "description": "Choice of the goal to hold the weight, as short as possible"
+    },
+    "goalGain": "Gain",
+    "@goalGain": {
+        "description": "Choice of the goal to gain weight, as short as possible"
+    },
+    "weightToHold": "Weight to hold",
+    "@weightToHold": {
+        "description": "Title above the weight of the goal to hold steady"
+    },
+    "holdRange": "Your range is {range}.",
+    "@holdRange": {
+        "description": "Range that counts as holding steady",
+        "placeholders": {
+            "range": {
+                "type": "String",
+                "example": "77.2 to 78.8 kg"
+            }
+        }
+    },
+    "targetNotBelow": "Choose a weight below your trend, {weight}.",
+    "@targetNotBelow": {
+        "description": "Shown while the target to lose weight is not below the trend",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.0 kg"
+            }
+        }
+    },
+    "targetNotAbove": "Choose a weight above your trend, {weight}.",
+    "@targetNotAbove": {
+        "description": "Shown while the target to gain weight is not above the trend",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.0 kg"
+            }
+        }
+    },
+    "targetLimit": "The lowest target at your height is {weight}, a BMI of 18.5. pine-trale has this limit to help prevent eating disorders.",
+    "@targetLimit": {
+        "description": "Why a target cannot be saved",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "58.7 kg"
+            }
+        }
+    },
+    "targetLimitNoHeight": "The lowest target is {weight} while your height is not set. pine-trale has this limit to help prevent eating disorders.",
+    "@targetLimitNoHeight": {
+        "description": "Why a target cannot be saved without a height",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "50.0 kg"
+            }
+        }
+    },
+    "holdLimit": "The lowest weight to hold is {weight}, so that your whole range stays above the limit. pine-trale has this limit to help prevent eating disorders.",
+    "@holdLimit": {
+        "description": "Why a weight to hold cannot be saved",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "59.3 kg"
+            }
+        }
+    },
+    "planWithDate": "Plan with a date",
+    "@planWithDate": {
+        "description": "Switch for a date to reach the goal by"
+    },
+    "goalStart": "Start",
+    "@goalStart": {
+        "description": "The day and the weight the goal starts at"
+    },
+    "goalStartValue": "{day}, {weight}",
+    "@goalStartValue": {
+        "description": "The day and the weight the goal starts at",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "24 August"
+            },
+            "weight": {
+                "type": "String",
+                "example": "85.7 kg"
+            }
+        }
+    },
+    "planExplanation": "Changing the date updates the pace, and the other way round.",
+    "@planExplanation": {
+        "description": "Below the date and the pace of a plan"
+    },
+    "startPastTarget": "Your weight was already past the target on that day. Choose another start.",
+    "@startPastTarget": {
+        "description": "Shown when the plan starts beyond its target"
+    },
+    "saveGoal": "Save goal",
+    "@saveGoal": {
+        "description": "Button that saves the goal"
+    },
+    "usePace": "Use {pace}",
+    "@usePace": {
+        "description": "Button that takes a pace",
+        "placeholders": {
+            "pace": {
+                "type": "String",
+                "example": "0.35 kg a week"
+            }
+        }
+    },
+    "unitPerWeek": "{unit} a week",
+    "@unitPerWeek": {
+        "description": "Unit of a pace, behind a large number",
+        "placeholders": {
+            "unit": {
+                "type": "String",
+                "example": "kg"
+            }
+        }
+    },
+    "noGoalForNow": "No goal for now",
+    "@noGoalForNow": {
+        "description": "Button that removes the goal"
+    },
+    "goalSummary": "{goal}, target {weight}",
+    "@goalSummary": {
+        "description": "The goal in one line",
+        "placeholders": {
+            "goal": {
+                "type": "String",
+                "example": "Lose weight"
+            },
+            "weight": {
+                "type": "String",
+                "example": "78 kg"
+            }
+        }
+    },
+    "holdSummary": "Hold steady around {weight}",
+    "@holdSummary": {
+        "description": "The goal to hold steady in one line, also a button",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "78 kg"
+            }
+        }
+    },
+    "unitToGo": "{unit} to go",
+    "@unitToGo": {
+        "description": "Behind a large number, how much is left to the goal",
+        "placeholders": {
+            "unit": {
+                "type": "String",
+                "example": "kg"
+            }
+        }
+    },
+    "yourGoal": "Your goal",
+    "@yourGoal": {
+        "description": "Beside the weight of the goal on the ruler"
+    },
+    "trendAt": "Trend {weight}",
+    "@trendAt": {
+        "description": "The trend on the ruler of the goal",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.0"
+            }
+        }
+    },
+    "atThisPace": "At this pace",
+    "@atThisPace": {
+        "description": "When the goal is reached if the pace stays the same"
+    },
+    "yourDate": "Your date",
+    "@yourDate": {
+        "description": "The date to reach the goal by"
+    },
+    "paceToHitDate": "Pace to hit your date",
+    "@paceToHitDate": {
+        "description": "Pace needed to reach the goal in time"
+    },
+    "paceNow": "Now {pace}",
+    "@paceNow": {
+        "description": "The pace of the trend now",
+        "placeholders": {
+            "pace": {
+                "type": "String",
+                "example": "−0.2 kg a week"
+            }
+        }
+    },
+    "coveredSoFar": "Covered so far",
+    "@coveredSoFar": {
+        "description": "Share of the way to the goal that is done"
+    },
+    "dateHasPassed": "This day has passed",
+    "@dateHasPassed": {
+        "description": "Below the date of a goal that is not reached yet"
+    },
+    "moveTheDate": "Move the date",
+    "@moveTheDate": {
+        "description": "Button to choose a later date for the goal"
+    },
+    "keepThePlan": "Keep the plan",
+    "@keepThePlan": {
+        "description": "Button to keep a date the pace does not reach"
+    },
+    "goalReachedTitle": "Goal reached",
+    "@goalReachedTitle": {
+        "description": "Above the large number of a goal that is reached"
+    },
+    "goalTookWeeks": "It took {count, plural, one{{count} week} other{{count} weeks}}.",
+    "@goalTookWeeks": {
+        "description": "How long the goal took",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "34"
+            }
+        }
+    },
+    "goalTookDays": "It took {count, plural, one{{count} day} other{{count} days}}.",
+    "@goalTookDays": {
+        "description": "How long the goal took",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "9"
+            }
+        }
+    },
+    "whatNext": "What would you like to do now?",
+    "@whatNext": {
+        "description": "After reaching a goal"
+    },
+    "setNewGoal": "Set a new goal",
+    "@setNewGoal": {
+        "description": "Button after reaching a goal"
+    },
+    "daysInRange": "Days in your range",
+    "@daysInRange": {
+        "description": "How long the trend has been in the range to hold"
+    },
+    "backInRange": "Back in your range",
+    "@backInRange": {
+        "description": "When the trend is back in the range to hold"
+    },
+    "goalNeedsEntryTitle": "A goal starts from your weight",
+    "@goalNeedsEntryTitle": {
+        "description": "Title of the page of the goal without entries"
+    },
+    "goalNeedsEntryText": "Log your weight once, then choose where to go from there.",
+    "@goalNeedsEntryText": {
+        "description": "Text of the page of the goal without entries"
+    },
+    "goalRemoved": "Goal removed",
+    "@goalRemoved": {
+        "description": "Message after removing the goal, beside a button to undo it"
     }
 }
