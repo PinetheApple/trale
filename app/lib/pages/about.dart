@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/changelog.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/widget/github_star_banner.dart';
 import 'package:trale/widget/icon_hero.dart';
@@ -182,16 +183,16 @@ class About extends StatelessWidget {
         text: Text(
           '${context.l10n.aboutDescription1}\n\n'
           '${context.l10n.aboutDescription2}\n\n'
-          '${context.l10n.aboutDescription3}',
+          '${context.l10n.aboutFork}',
         ),
       ),
       heroWidget: const IconHero(),
       changelog: changelog,
       changelogHeader: const GithubStarBanner(),
       decorationWidget: const SineWave(),
-      sourceCodeUrl: 'https://github.com/quantumphysique/trale',
+      sourceCodeUrl: repositoryUrl,
       licenceName: 'GNU AGPLv3+',
-      licenceUrl: 'https://github.com/QuantumPhysique/trale/blob/main/LICENSE',
+      licenceUrl: '$repositoryUrl/blob/main/LICENSE',
       tpls: tpls,
       tplAssets: tplsAssets,
     );

@@ -1,4 +1,4 @@
-package de.quantumphysique.trale
+package io.github.pinetheapple.pinetrale
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

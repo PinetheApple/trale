@@ -26,7 +26,7 @@ Future<bool> exportBackup(BuildContext context, {bool share = false}) async {
     listen: false,
   );
   final DateFormat formatter = DateFormat('yyyy-MM-dd');
-  final String filename = 'trale_${formatter.format(DateTime.now())}';
+  final String filename = 'pine-trale_${formatter.format(DateTime.now())}';
   const String fileext = 'json';
   final Directory localPath = await getTemporaryDirectory();
   final String path = '${localPath.path}/$filename.$fileext';
@@ -41,8 +41,8 @@ Future<bool> exportBackup(BuildContext context, {bool share = false}) async {
     final ShareResult sharingResult = await SharePlus.instance.share(
       ShareParams(
         files: <XFile>[XFile(path)],
-        text: 'trale backup',
-        title: 'trale backup',
+        text: 'pine-trale backup',
+        title: 'pine-trale backup',
       ),
     );
     success = sharingResult.status == ShareResultStatus.success;

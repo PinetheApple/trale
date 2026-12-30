@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "trale": "Trale",
+    "trale": "pine-trale",
     "about": "Über",
     "abort": "Abbrechen",
     "achievements": "Erfolge",
@@ -490,9 +490,9 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "aboutDescription3": "Erstellt von zwei Entwicklern mit wenig Freizeit. Erwäge, etwas beizutragen oder zu spenden.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
+    "aboutFork": "pine-trale ist ein Fork von trale, entwickelt von QuantumPhysique.",
+    "@aboutFork": {
+        "description": "About page line crediting the original app"
     },
     "measurementDeleted": "Messwert wurde gelöscht.",
     "@measurementDeleted": {
@@ -872,7 +872,7 @@
     "@healthConnectExport": {
         "description": "Label for exporting weight data to Health Connect"
     },
-    "healthConnectExportDesc": "In Trale protokollierte Gewichte automatisch in Health Connect schreiben",
+    "healthConnectExportDesc": "In pine-trale protokollierte Gewichte automatisch in Health Connect schreiben",
     "@healthConnectExportDesc": {
         "description": "Description for the export toggle"
     },

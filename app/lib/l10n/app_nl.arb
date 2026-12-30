@@ -71,7 +71,7 @@
     "@stats": {
         "description": "Header for statistics section"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -704,10 +704,6 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "aboutDescription3": "Gemaakt door twee ontwikkelaars met weinig vrije tijd. Overweeg om bij te dragen of te doneren.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
-    },
     "measurementDeleted": "Meting is verwijderd.",
     "@measurementDeleted": {
         "description": "Message shown when a measurement is deleted"
@@ -974,7 +970,7 @@
     "@healthConnectExport": {
         "description": "Label for exporting weight data to Health Connect"
     },
-    "healthConnectExportDesc": "Automatisch in Trale opgeslagen gewichten naar Health Connect schrijven",
+    "healthConnectExportDesc": "Automatisch in pine-trale opgeslagen gewichten naar Health Connect schrijven",
     "@healthConnectExportDesc": {
         "description": "Description for the export toggle"
     },

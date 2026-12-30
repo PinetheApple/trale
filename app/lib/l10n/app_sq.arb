@@ -100,7 +100,7 @@
     "@allTimeStats": {
         "description": "Header for all-time statistics section"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -700,10 +700,6 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "aboutDescription3": "Krijuar nga dy zhvillues me pak kohë të lirë. Konsideroni të kontribuoni ose të dhuroni.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
-    },
     "measurementDeleted": "Matja u fshi.",
     "@measurementDeleted": {
         "description": "Message shown when a measurement is deleted"
@@ -974,7 +970,7 @@
     "@healthConnectExport": {
         "description": "Label for exporting weight data to Health Connect"
     },
-    "healthConnectExportDesc": "Shkruani automatikisht peshat e regjistruara në Trale në Health Connect",
+    "healthConnectExportDesc": "Shkruani automatikisht peshat e regjistruara në pine-trale në Health Connect",
     "@healthConnectExportDesc": {
         "description": "Description for the export toggle"
     },

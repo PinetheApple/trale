@@ -4,8 +4,8 @@ import 'package:trale/core/l10n_extension.dart';
 
 /// Trale language settings page.
 ///
-/// Thin wrapper around [QPLanguageSettingsPage] that supplies trale-specific
-/// strings, app name, and translation URL.
+/// Thin wrapper around [QPLanguageSettingsPage] that supplies the strings and
+/// the app name.
 class LanguageSettingsPage extends StatelessWidget {
   /// Constructor.
   const LanguageSettingsPage({super.key});
@@ -14,8 +14,7 @@ class LanguageSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return QPLanguageSettingsPage(
       strings: qpStringsFromL10n(context.l10n),
-      appName: 'trale',
-      translationUrl: 'https://hosted.weblate.org/engage/trale/',
+      appName: context.l10n.trale,
     );
   }
 }

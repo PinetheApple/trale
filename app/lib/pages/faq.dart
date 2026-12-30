@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/l10n_extension.dart';
 
 /// FAQ page widget.
@@ -22,7 +23,7 @@ class FAQ extends StatelessWidget {
         leadingIcon: PhosphorIconsBold.githubLogo,
         title: l10n.openIssue,
         subtitle: l10n.openIssueSubtitle,
-        url: 'https://github.com/quantumphysique/trale/',
+        url: '$repositoryUrl/issues',
       ),
     );
   }

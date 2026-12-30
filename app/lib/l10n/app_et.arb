@@ -380,7 +380,7 @@
     "@biweekly": {
         "description": "Frequency of backup interval"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -542,10 +542,6 @@
     "aboutDescription2": "Sinu privaatsus on oluline. Rakenduses pole tulundamist ja vealogisid ei saadeta mitte kusagile. Kui sul tekib probleeme, siis palun koosta veakirjeldus.",
     "@aboutDescription2": {
         "description": "About page second paragraph"
-    },
-    "aboutDescription3": "Rakenduse on loonud kaks arendajat oma napi vaba aja arvelt. Kui saad, siis palun tee kaastööd või toeta rahaliselt.",
-    "@aboutDescription3": {
-        "description": "About page third paragraph"
     },
     "measurementDeleted": "Kaaluandmete kirje on kustutatud.",
     "@measurementDeleted": {

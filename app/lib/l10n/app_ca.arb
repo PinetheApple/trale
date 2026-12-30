@@ -75,7 +75,7 @@
     "@stats": {
         "description": "Header for statistics section"
     },
-    "trale": "trale",
+    "trale": "pine-trale",
     "@trale": {
         "description": "Name of app: trale"
     },
@@ -176,7 +176,7 @@
     "@healthConnectExport": {
         "description": "Label for exporting weight data to Health Connect"
     },
-    "healthConnectExportDesc": "Escriu automàticament els pesos registrats a Trale a Health Connect",
+    "healthConnectExportDesc": "Escriu automàticament els pesos registrats a pine-trale a Health Connect",
     "@healthConnectExportDesc": {
         "description": "Description for the export toggle"
     },
