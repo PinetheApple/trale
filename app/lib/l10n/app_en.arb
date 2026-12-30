@@ -3013,5 +3013,217 @@
     "datesTitle": "Dates",
     "@datesTitle": {
         "description": "Title of the settings of date formats and the start of the week"
+    },
+    "nextMilestoneRow": "Next milestone",
+    "@nextMilestoneRow": {
+        "description": "Name of the row of Today with the next milestone"
+    },
+    "nextMilestone": "Next milestone, {weight}",
+    "@nextMilestone": {
+        "description": "Row of Today: what is left to the next milestone",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "80 kg"
+            }
+        }
+    },
+    "milestones": "Milestones",
+    "@milestones": {
+        "description": "Weights on the way to the goal"
+    },
+    "milestoneEvery": "Every {size}",
+    "@milestoneEvery": {
+        "description": "Distance between two milestones",
+        "placeholders": {
+            "size": {
+                "type": "String",
+                "example": "2 kg"
+            }
+        }
+    },
+    "milestoneReached": "Milestone reached",
+    "@milestoneReached": {
+        "description": "Title of the page of a milestone, and the row of a day it was reached on"
+    },
+    "milestoneToday": "Your trend passed {weight} today.",
+    "@milestoneToday": {
+        "description": "Sentence of a milestone. Neutral: no praise.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "80 kg"
+            }
+        }
+    },
+    "milestoneOnDay": "Your trend passed {weight} on {day}.",
+    "@milestoneOnDay": {
+        "description": "Sentence of a milestone of an earlier day",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "80 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "26 November"
+            }
+        }
+    },
+    "startedInMonth": "You started at {weight} in {month}.",
+    "@startedInMonth": {
+        "description": "Added to the sentence of a milestone",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "85.7"
+            },
+            "month": {
+                "type": "String",
+                "example": "August"
+            }
+        }
+    },
+    "startedOnDay": "You started at {weight} on {day}.",
+    "@startedOnDay": {
+        "description": "Added to the sentence of a milestone in the month the goal began",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "85.7"
+            },
+            "day": {
+                "type": "String",
+                "example": "24 August"
+            }
+        }
+    },
+    "sinceYourStart": "Since your start",
+    "@sinceYourStart": {
+        "description": "Row: change since the goal began"
+    },
+    "sinceLastMilestone": "Since the last milestone",
+    "@sinceLastMilestone": {
+        "description": "Row: change since the milestone before"
+    },
+    "weightInWeeks": "{weight} in {count, plural, one{{count} week} other{{count} weeks}}",
+    "@weightInWeeks": {
+        "description": "How far the trend moved in how long",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "2.0 kg"
+            },
+            "count": {
+                "type": "int",
+                "example": "9"
+            }
+        }
+    },
+    "weightInDays": "{weight} in {count, plural, one{{count} day} other{{count} days}}",
+    "@weightInDays": {
+        "description": "How far the trend moved in how long",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "2.0 kg"
+            },
+            "count": {
+                "type": "int",
+                "example": "9"
+            }
+        }
+    },
+    "nextMark": "Next",
+    "@nextMark": {
+        "description": "Row: the milestone to come"
+    },
+    "weightIsGoal": "{weight}, your goal",
+    "@weightIsGoal": {
+        "description": "The next milestone is the goal",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "78 kg"
+            }
+        }
+    },
+    "milestoneStaysUp": "It stays in your diary, even if your weight goes back up.",
+    "@milestoneStaysUp": {
+        "description": "Below a milestone on the way down"
+    },
+    "milestoneStaysDown": "It stays in your diary, even if your weight goes back down.",
+    "@milestoneStaysDown": {
+        "description": "Below a milestone on the way up"
+    },
+    "done": "Done",
+    "@done": {
+        "description": "Button that closes the page of a milestone"
+    },
+    "trendPassed": "Trend passed {weight}",
+    "@trendPassed": {
+        "description": "A milestone in the diary",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "82 kg"
+            }
+        }
+    },
+    "trendPassedGoal": "Trend reached {weight}, your goal",
+    "@trendPassedGoal": {
+        "description": "The goal in the diary",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "78 kg"
+            }
+        }
+    },
+    "milestoneNumber": "{number, select, n1{First milestone} n2{Second milestone} n3{Third milestone} n4{Fourth milestone} n5{Fifth milestone} other{Milestone {count}}}",
+    "@milestoneNumber": {
+        "description": "Which milestone of a goal it is; {number} is n and the {count}, for the words of the first ones",
+        "placeholders": {
+            "number": {
+                "type": "String",
+                "example": "n2"
+            },
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "weightSinceStart": "{weight} since your start",
+    "@weightSinceStart": {
+        "description": "How far a milestone is from the start",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "3.7 kg"
+            }
+        }
+    },
+    "searchDiary": "Search the diary",
+    "@searchDiary": {
+        "description": "Hint in the search field of the diary"
+    },
+    "notes": "Notes",
+    "@notes": {
+        "description": "Filter of the search in the diary"
+    },
+    "noMilestones": "No milestones yet. They come with a goal.",
+    "@noMilestones": {
+        "description": "Shown when the diary has no milestones"
+    },
+    "noMilestonesWith": "No milestones with “{query}”",
+    "@noMilestonesWith": {
+        "description": "Shown when a search finds no milestones",
+        "placeholders": {
+            "query": {
+                "type": "String",
+                "example": "80"
+            }
+        }
     }
 }

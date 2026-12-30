@@ -7,6 +7,8 @@ import 'package:trale/app.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/measurement.dart';
+import 'package:trale/core/milestone.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/reminders.dart';
@@ -39,8 +41,11 @@ Future<void> main() async {
 
 Future<void> _initData() async {
   await Hive.initFlutter();
-  Hive.registerAdapter<Measurement>(MeasurementAdapter());
+  Hive
+    ..registerAdapter<Measurement>(MeasurementAdapter())
+    ..registerAdapter<Milestone>(MilestoneAdapter());
   await Hive.openBox<Measurement>(measurementBoxName);
+  await Hive.openBox<Milestone>(MilestoneDatabase.name);
   try {
     await HealthConnectService().init();
     if (Preferences().healthConnectEnabled &&

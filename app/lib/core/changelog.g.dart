@@ -25,6 +25,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'New statistics: the usual daily swing, weekdays that run high or low, the longest gap and the average, median, lowest and highest weight of a period',
         'The date you reach your goal is now a range, as wide as your pace has varied',
         'A new Goal page: lose, hold steady or gain, a plan where the date and the pace follow each other, and a choice once you are there',
+        'Milestones on the way to your goal, at steps you choose: the next one on Today, a page when your trend reaches one',
         'A calmer look with a new font, clearer buttons and a new ruler for setting your weight',
         'A new default colour palette; all others stay available',
         'Smoothing that sets its own strength: calm while your weight holds, quicker while it changes or after you set a goal',

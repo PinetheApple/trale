@@ -124,6 +124,8 @@ class GoalRuler extends StatelessWidget {
                 ? PhosphorIconsFill.checkCircle
                 : PhosphorIconsRegular.circle,
             size: GoalLayout.markSize,
+            // Phosphor would mirror the check for right-to-left text.
+            textDirection: TextDirection.ltr,
             color: mark.isReached
                 ? theme.colorScheme.primary
                 : theme.colorScheme.outline,

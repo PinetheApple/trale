@@ -82,6 +82,13 @@ class DateWords {
   /// Month and year, such as 'December 2026'.
   String month(DateTime date) => DateFormat.yMMMM(locale).format(date);
 
+  /// Name of the month, such as 'August', with the year if it is another one.
+  String fullMonth(DateTime date) =>
+      (date.year == today.year
+              ? DateFormat.MMMM(locale)
+              : DateFormat.yMMMM(locale))
+          .format(date);
+
   /// Day and month in short, such as '12 Dec'.
   String shortDay(DateTime date) =>
       (date.year == today.year

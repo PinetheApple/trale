@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_interpolation.dart';
@@ -252,7 +253,7 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
   }
 
   Future<void> _onWeightStored(Measurement m) async {
-    await reinit();
+    await reinit(hasNewWeight: true);
     // Today's weight is in, so today's reminder has nothing left to ask for.
     skipTodaysWeightReminder();
 
@@ -323,7 +324,7 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
       );
       return null;
     }
-    await reinit();
+    await reinit(hasNewWeight: true);
     return plan.added.length;
   }
 
@@ -360,7 +361,9 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
   }
 
   /// re initialize database
-  Future<void> reinit() async {
+  ///
+  /// Only with [hasNewWeight] can a milestone get its page.
+  Future<void> reinit({bool hasNewWeight = false}) async {
     _measurements = null;
     _sortedMeasurements = null;
 
@@ -370,6 +373,7 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     // update interpolation (computed in a background isolate)
     await MeasurementInterpolation().reinitAsync();
     MeasurementStats().reinit();
+    await updateMilestones(showsPage: hasNewWeight);
 
     // fire stream
     fireStream();

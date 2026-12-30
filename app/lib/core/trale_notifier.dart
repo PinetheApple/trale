@@ -10,6 +10,7 @@ import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/milestone_plan.dart';
 import 'package:trale/core/palette.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/print_format.dart';

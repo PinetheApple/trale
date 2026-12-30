@@ -1,6 +1,7 @@
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
 
 /// Lightweight service locator that centralises access to app singletons.
@@ -35,6 +36,7 @@ class ServiceLocator {
     MeasurementDatabase? db,
     MeasurementInterpolation? interpolation,
     MeasurementStats? stats,
+    MilestoneDatabase? milestones,
   }) {
     if (prefs != null) {
       Preferences.testInstance = prefs;
@@ -48,6 +50,9 @@ class ServiceLocator {
     if (stats != null) {
       MeasurementStats.testInstance = stats;
     }
+    if (milestones != null) {
+      MilestoneDatabase.testInstance = milestones;
+    }
   }
 
   /// Reset all singletons to their default production instances.
@@ -56,5 +61,6 @@ class ServiceLocator {
     MeasurementDatabase.resetInstance();
     MeasurementInterpolation.resetInstance();
     MeasurementStats.resetInstance();
+    MilestoneDatabase.resetInstance();
   }
 }

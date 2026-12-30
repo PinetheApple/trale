@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -5,11 +7,15 @@ import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/milestone.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/pages/changelog_page.dart';
 import 'package:trale/pages/diary_screen.dart';
+import 'package:trale/pages/milestone_page.dart';
 import 'package:trale/pages/settings_overview.dart';
 import 'package:trale/pages/today_screen.dart';
 import 'package:trale/pages/trends_screen.dart';
@@ -57,10 +63,14 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
   DateTime _today = DateTime.now();
   bool _isSheetOpen = false;
   bool _isSearching = false;
+  late final StreamSubscription<void> _changes;
 
   @override
   void initState() {
     super.initState();
+    _changes = MeasurementDatabase().streamController.stream.listen(
+      (_) => _showMilestone(),
+    );
     WidgetsBinding.instance.addObserver(this);
     // Handles taps on the shortcut while the app runs, and the one that may
     // have started it.
@@ -69,7 +79,17 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Asks for a call when a sheet or page above closes.
+    if (ModalRoute.isCurrentOf(context) ?? false) {
+      _showMilestone();
+    }
+  }
+
+  @override
   void dispose() {
+    _changes.cancel();
     WidgetsBinding.instance.removeObserver(this);
     QuickActionsService().unregisterHandler();
     super.dispose();
@@ -128,6 +148,20 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     }
   }
 
+  /// Shows the page of a milestone just reached, once nothing else is open and
+  /// nothing is typed.
+  void _showMilestone() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final Milestone? milestone = MilestoneDatabase().pending;
+    if (milestone == null ||
+        !mounted ||
+        _isSearching ||
+        !ModalRoute.of(context)!.isCurrent) {
+      return;
+    }
+    MilestoneDatabase().pending = null;
+    openReached(context, milestone);
+  });
+
   /// Opens [page].
   void open(HomePage page) => setState(() {
     _page = page;
@@ -141,6 +175,13 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _diaryKey.currentState?.showDay(day),
     );
+  }
+
+  void _setSearching(bool isSearching) {
+    setState(() => _isSearching = isSearching);
+    if (!isSearching) {
+      _showMilestone();
+    }
   }
 
   void _onBack() {
@@ -249,8 +290,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
   Widget _diary() => DiaryScreen(
     key: _diaryKey,
     profileButton: _profileButton(),
-    onSearching: (bool isSearching) =>
-        setState(() => _isSearching = isSearching),
+    onSearching: _setSearching,
   );
 
   Widget _profileButton() => ProfileButton(

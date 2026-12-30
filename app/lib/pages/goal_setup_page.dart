@@ -6,6 +6,7 @@ import 'package:trale/core/goal_draft.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
+import 'package:trale/core/milestone_plan.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/units.dart';
@@ -17,6 +18,7 @@ import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/choice_control.dart';
 import 'package:trale/widget/choice_rows.dart';
+import 'package:trale/widget/goal/milestone_texts.dart';
 import 'package:trale/widget/goal/pace_sheet.dart';
 import 'package:trale/widget/goal/target_limit.dart';
 import 'package:trale/widget/list_rows.dart';
@@ -66,6 +68,8 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
     _ => null,
   };
 
+  late MilestoneStep _milestoneStep = _notifier.milestoneStep;
+
   /// Whether the goal is still the stored one, which keeps its start.
   bool get _isUnchanged =>
       !widget.isNew &&
@@ -109,6 +113,7 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
       date: _hasPlan
           ? _schedule!.dateFor(_target, start: _start, today: _today)
           : null,
+      step: _goal == WeightGoal.maintain ? null : _milestoneStep,
     );
     if (widget.isNew) {
       Navigator.of(context).pushReplacement(
@@ -222,6 +227,12 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
             ),
           ),
           if (schedule != null) ..._planRows(context, schedule, start),
+          AppListRow(
+            title: l10n.milestones,
+            value: _stepText(_milestoneStep),
+            onTap: _chooseStep,
+            showChevron: true,
+          ),
         ],
       ),
       if (schedule != null)
@@ -268,6 +279,26 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
         showChevron: true,
       ),
     ];
+  }
+
+  String _stepText(MilestoneStep step) {
+    final TraleUnit unit = _notifier.unit;
+    return context.l10n.milestoneEvery(
+      size: _notifier.markText(step.sizeIn(unit) * unit.scaling),
+    );
+  }
+
+  Future<void> _chooseStep() async {
+    final MilestoneStep? chosen = await showChoiceSheet<MilestoneStep>(
+      context,
+      title: context.l10n.milestones,
+      options: MilestoneStep.values,
+      selected: _milestoneStep,
+      labelOf: _stepText,
+    );
+    if (chosen != null && mounted) {
+      setState(() => _milestoneStep = chosen);
+    }
   }
 
   Future<void> _chooseDate(DateTime date) async {

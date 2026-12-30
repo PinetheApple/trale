@@ -143,6 +143,20 @@ extension UserStateExtension on TraleNotifier {
     notify;
   }
 
+  /// Distance between two milestones.
+  MilestoneStep get milestoneStep => _prefs.milestoneStep;
+
+  /// setter
+  set milestoneStep(MilestoneStep step) {
+    if (milestoneStep != step) {
+      _prefs.milestoneStep = step;
+      notify;
+    }
+  }
+
+  /// The day the goal began, whether or not it still has an entry.
+  DateTime? get goalStartDay => _prefs.userTargetWeightSetDate;
+
   /// getter for date when target weight was set.
   /// Returns null if the stored date has no measurement (e.g. it was deleted).
   DateTime? get userTargetWeightSetDate {

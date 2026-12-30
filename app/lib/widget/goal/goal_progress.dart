@@ -4,10 +4,12 @@ import 'package:trale/core/constants.dart';
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/forecast.dart';
 import 'package:trale/core/goal_draft.dart';
+import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/goal_plan.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/milestone.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/units.dart';
@@ -16,6 +18,7 @@ import 'package:trale/pages/goal_setup_page.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/goal/goal_ruler.dart';
 import 'package:trale/widget/goal/labelled_number.dart';
+import 'package:trale/widget/goal/milestone_texts.dart';
 import 'package:trale/widget/list_rows.dart';
 import 'package:trale/widget/trends/forecast_text.dart';
 import 'package:trale/widget/weight_texts.dart';
@@ -68,21 +71,36 @@ class GoalProgress extends StatelessWidget {
   List<GoalMark> _marks(BuildContext context, double target) {
     final AppLocalizations l10n = context.l10n;
     final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
-    final DateTime? start = notifier.userTargetWeightSetDate;
+    final DateWords words = DateWords.of(context);
+    final GoalMilestones? milestones = GoalMilestones.of(notifier);
+    GoalMark ahead(double weight) => (
+      weight: weight,
+      label: notifier.markText(weight),
+      note: weight == target
+          ? l10n.yourGoal
+          : l10n.weightToGo(
+              weight: notifier.distanceText(summary.weight! - weight),
+            ),
+      isReached: false,
+    );
+    if (milestones == null) {
+      return <GoalMark>[ahead(target)];
+    }
     return <GoalMark>[
-      if (start != null)
+      (
+        weight: milestones.journey.startWeight,
+        label: l10n.goalStart,
+        note: words.day(milestones.journey.startDay),
+        isReached: true,
+      ),
+      for (final Milestone milestone in milestones.reached)
         (
-          weight: notifier.userTargetWeightSetWeight!,
-          label: l10n.goalStart,
-          note: DateWords.of(context).day(start),
+          weight: milestone.weight,
+          label: notifier.markText(milestone.weight),
+          note: words.day(milestone.day),
           isReached: true,
         ),
-      (
-        weight: target,
-        label: notifier.weightText(target, trailingZeros: false),
-        note: l10n.yourGoal,
-        isReached: false,
-      ),
+      for (final double weight in milestones.ahead) ahead(weight),
     ];
   }
 

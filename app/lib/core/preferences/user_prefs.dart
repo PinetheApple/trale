@@ -49,6 +49,14 @@ extension UserPrefsExtension on Preferences {
   /// Set the weight goal
   set weightGoal(WeightGoal goal) => prefs.setString('weightGoal', goal.name);
 
+  /// Distance between two milestones.
+  MilestoneStep get milestoneStep =>
+      MilestoneStep.values.byName(prefs.getString('milestoneStep')!);
+
+  /// Sets the distance between two milestones.
+  set milestoneStep(MilestoneStep step) =>
+      prefs.setString('milestoneStep', step.name);
+
   /// set user target weight date (when to reach target)
   set userTargetWeightDate(DateTime? date) => prefs.setString(
     'userTargetWeightDate',

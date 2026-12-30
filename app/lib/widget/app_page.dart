@@ -21,6 +21,7 @@ class AppPage extends StatelessWidget {
     required this.children,
     this.actions = const <Widget>[],
     this.pinned,
+    this.isClosed = false,
     super.key,
   });
 
@@ -32,6 +33,9 @@ class AppPage extends StatelessWidget {
 
   /// What stays in view while [children] scroll.
   final Widget? pinned;
+
+  /// Whether the page is closed instead of left with a back button.
+  final bool isClosed;
 
   /// The content from top to bottom.
   final List<Widget> children;
@@ -55,6 +59,7 @@ class AppPage extends StatelessWidget {
                   onBack: Navigator.of(context).canPop()
                       ? () => Navigator.of(context).maybePop()
                       : null,
+                  isClosed: isClosed,
                   actions: actions,
                 ),
                 ?pinned,

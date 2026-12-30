@@ -7,6 +7,7 @@ extension TodayRowName on TodayRow {
   String title(AppLocalizations l10n) => switch (this) {
     TodayRow.lastReading => l10n.lastReading,
     TodayRow.pace => l10n.pace,
+    TodayRow.milestone => l10n.nextMilestoneRow,
     TodayRow.goal => l10n.goal,
     TodayRow.plan => l10n.comparedWithPlan,
     TodayRow.goalDate => l10n.goalDate,

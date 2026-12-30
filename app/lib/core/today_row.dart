@@ -8,6 +8,9 @@ enum TodayRow {
   /// Change of the trend per week.
   pace,
 
+  /// What is left to the next milestone.
+  milestone,
+
   /// What is left to the goal.
   goal,
 

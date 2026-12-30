@@ -156,6 +156,13 @@ const String backupApp = 'trale';
 /// Version of the backup format; every change to the format raises it.
 const int backupVersion = 1;
 
+/// Difference in kg up to which the trend counts as at a milestone: the noise
+/// of converting units.
+const double milestoneTolerance = 1e-6;
+
+/// Days after reaching a milestone in which its page still shows.
+const int milestonePageDays = 7;
+
 /// Longest note that can be typed, in characters: a few sentences.
 ///
 /// Only the field enforces it, so longer notes from a backup stay whole.

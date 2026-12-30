@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup_interval.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
+import 'package:trale/core/milestone_plan.dart';
 import 'package:trale/core/palette.dart';
 import 'package:trale/core/smoothing.dart';
 import 'package:trale/core/stats_range.dart';
@@ -85,6 +86,9 @@ class Preferences extends QPPreferences {
   /// Default weight goal.
   final WeightGoal defaultWeightGoal = WeightGoal.lose;
 
+  /// Default distance between two milestones.
+  final MilestoneStep defaultMilestoneStep = MilestoneStep.medium;
+
   /// Default for statsRangeFrom.
   final DateTime? defaultStatsRangeFrom = null;
 
@@ -148,7 +152,7 @@ class Preferences extends QPPreferences {
   final List<TodayRow> defaultTodayRows = const <TodayRow>[
     TodayRow.lastReading,
     TodayRow.pace,
-    TodayRow.goal,
+    TodayRow.milestone,
   ];
 
   /// Default backup interval.
@@ -264,6 +268,9 @@ class Preferences extends QPPreferences {
           ? (prefs.getBool('looseWeight')! ? WeightGoal.lose : WeightGoal.gain)
           : defaultWeightGoal;
       prefs.remove('looseWeight');
+    }
+    if (override || !prefs.containsKey('milestoneStep')) {
+      milestoneStep = defaultMilestoneStep;
     }
     if (override || !prefs.containsKey('userHeight')) {
       userHeight = defaultUserHeight;

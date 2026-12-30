@@ -7,6 +7,8 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/milestone.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/l10n-gen/app_localizations.dart';
@@ -32,6 +34,9 @@ Future<TraleNotifier> setUpWidgetTestDependencies({
   MeasurementDatabase.testInstance = MeasurementDatabase.forTestingWithData(
     measurements,
   );
+  MilestoneDatabase.testInstance = MilestoneDatabase.forTesting(
+    testRecords: <Milestone>[],
+  );
   // Reset derived singletons so they pick up the new DB instance.
   MeasurementInterpolation.resetInstance();
   MeasurementStats.resetInstance();
@@ -49,6 +54,7 @@ void resetWidgetTestDependencies() {
   MeasurementInterpolation.resetInstance();
   MeasurementStats.resetInstance();
   Preferences.resetInstance();
+  MilestoneDatabase.resetInstance();
   MeasurementDatabase.resetInstance();
 }
 
