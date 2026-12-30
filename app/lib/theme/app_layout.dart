@@ -77,6 +77,12 @@ abstract final class AppLayout {
   /// Size of the Log button in the navigation rail.
   static const Size railLogButtonSize = Size(80, 56);
 
+  /// Width of a menu.
+  static const double menuWidth = 220;
+
+  /// Height of a menu above the page.
+  static const double menuElevation = 8;
+
   /// Side of an icon.
   static const double iconSize = 22;
 

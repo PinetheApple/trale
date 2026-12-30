@@ -37,6 +37,7 @@ ThemeData appTheme(QPTheme settings, {required bool ownAccent}) {
     bottomSheetTheme: bottomSheetTheme(colors),
     dialogTheme: dialogTheme(colors, text),
     popupMenuTheme: popupMenuTheme(colors, text),
+    menuTheme: menuTheme(colors),
     dividerTheme: dividerTheme(colors),
     cardTheme: cardTheme(colors),
     listTileTheme: listTileTheme(colors, text),
