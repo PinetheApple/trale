@@ -1,25 +1,27 @@
+import 'package:quantumphysique/quantumphysique.dart'
+    show QPNotificationChannel;
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/reminders.dart';
 
-/// Arms the reminders as the settings say, in the language of [l10n].
+/// Arms the reminders to measure as the settings say, in the language of
+/// [l10n]; those to weigh in follow the settings on their own.
 Future<void> applyReminders(AppLocalizations l10n) async {
-  await rescheduleWeightReminders(
-    title: l10n.reminderNotificationTitle,
-    body: l10n.reminderNotificationBody,
+  await cancelFormerWeightReminders();
+  await rescheduleMeasureReminders(
+    title: l10n.measureNotificationTitle,
+    body: l10n.measureNotificationBody,
+    channel: QPNotificationChannel(
+      id: measureReminderChannelId,
+      name: l10n.measureReminderChannel,
+      description: l10n.measureReminderChannelHint,
+    ),
   );
-  await _armMeasureReminders(l10n);
 }
 
 /// Counts the reminders to measure from the last measurement again.
 Future<void> updateMeasureReminders(AppLocalizations l10n) async {
   if (Preferences().measureReminderWeeks > 0) {
-    await _armMeasureReminders(l10n);
+    await applyReminders(l10n);
   }
 }
-
-Future<void> _armMeasureReminders(AppLocalizations l10n) =>
-    rescheduleMeasureReminders(
-      title: l10n.measureNotificationTitle,
-      body: l10n.measureNotificationBody,
-    );

@@ -106,10 +106,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "Sisesta oma kaal",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "interpolatsioon",
     "@interpolation": {
         "description": "interpolation"

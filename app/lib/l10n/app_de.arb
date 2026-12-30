@@ -3,7 +3,6 @@
     "trale": "pine-trale",
     "about": "Über",
     "abort": "Abbrechen",
-    "addWeight": "Gewicht eintragen",
     "note": "Notiz",
     "animatedMeasurements": "Animierte Messungen",
     "expressiveShapes": "Expressive Formen",
@@ -239,7 +238,7 @@
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
     },
-    "reminderNotificationTitle": "Zeit zum Wiegen!",
+    "reminderNotificationTitle": "Zeit zum Wiegen",
     "@reminderNotificationTitle": {
         "description": "Title of the reminder notification"
     },
@@ -833,5 +832,19 @@
     "everyWeeks": "{count, plural, one{Jede Woche} other{Alle {count} Wochen}}",
     "measureReminderHint": "Gezählt ab deinem letzten Messwert",
     "measureNotificationTitle": "Zeit zum Messen",
-    "measureNotificationBody": "Deine letzten Messwerte sind eine Weile her."
+    "measureNotificationBody": "Deine letzten Messwerte sind eine Weile her.",
+    "lastTime": "Letztes Mal: {weight}",
+    "hiddenReminder": "Du hast eine Erinnerung",
+    "inAnHour": "In einer Stunde",
+    "weightInUnit": "Gewicht in {unit}",
+    "trendIsNow": "Dein Trend ist {weight}.",
+    "notSavedYet": "Noch nicht gespeichert",
+    "replyNotRead": "„{text}“ lässt sich nicht als Gewicht speichern. Schreib es so: {example}.",
+    "weightReminderChannel": "Erinnerungen zum Wiegen",
+    "weightReminderChannelHint": "An den gewählten Tagen, solange kein Gewicht eingetragen ist",
+    "measureReminderChannel": "Erinnerungen zum Messen",
+    "measureReminderChannelHint": "Alle paar Wochen, gezählt ab deinem letzten Messwert",
+    "inTheNotification": "In der Benachrichtigung",
+    "logFromReminder": "Eintragen, ohne die App zu öffnen",
+    "hideNumbersWhenLocked": "Zahlen auf dem Sperrbildschirm ausblenden"
 }

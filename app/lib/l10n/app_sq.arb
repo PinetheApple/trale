@@ -189,10 +189,6 @@
     "@changelog": {
         "description": "changelog"
     },
-    "addWeight": "Fut peshën tënde",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "height": "gjatësi",
     "@height": {
         "description": "height"

@@ -7,6 +7,7 @@ import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/milestone.dart';
 import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/milestone_plan.dart';
+import 'package:trale/core/preferences.dart';
 import 'package:trale/core/today_summary.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/units.dart';
@@ -130,6 +131,25 @@ Future<void> updateMilestones({bool showsPage = false}) async {
       )) {
     database.pending = furthest;
   }
+}
+
+/// Finds the milestone again whose page an earlier run left to be shown.
+void restorePendingMilestone() {
+  final MilestoneDatabase database = MilestoneDatabase();
+  final String key = Preferences().pendingMilestone;
+  database.pending ??= database.records
+      .where((Milestone milestone) => database.keyOf(milestone) == key)
+      .firstOrNull;
+  Preferences().pendingMilestone = '';
+}
+
+/// Leaves the page of a milestone just reached for the next run.
+void keepPendingMilestone() {
+  final MilestoneDatabase database = MilestoneDatabase();
+  Preferences().pendingMilestone = switch (database.pending) {
+    final Milestone milestone => database.keyOf(milestone),
+    null => '',
+  };
 }
 
 /// Takes back [milestones], which a change of the entries added that was

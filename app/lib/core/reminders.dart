@@ -3,26 +3,9 @@ import 'package:quantumphysique/quantumphysique.dart';
 
 import 'package:trale/core/body_database.dart';
 import 'package:trale/core/date_words.dart';
-import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/widget/log/log_overlay.dart';
 import 'package:trale/widget/log/log_sheet.dart';
-
-/// Named route that opens the log sheet over the running app.
-const String addWeightRoute = '/addWeight';
-
-/// Tag every weight-logging reminder is registered under.
-///
-/// The reminder of a single weekday is tagged `weight:<ISO weekday>`, so the
-/// tag below addresses all seven of them at once.
-const String weightReminderTag = 'weight';
-
-/// Channel the weight reminders are posted on.
-const QPNotificationChannel weightReminderChannel = QPNotificationChannel(
-  id: 'trale_weight_reminder',
-  name: 'Weight reminder',
-  description: 'Reminders to log your weight',
-);
 
 /// Named route that opens the log sheet with the measurements.
 const String logMeasurementsRoute = '/logMeasurements';
@@ -30,12 +13,8 @@ const String logMeasurementsRoute = '/logMeasurements';
 /// Tag every reminder to measure is registered under.
 const String measureReminderTag = 'measure';
 
-/// Channel the reminders to measure are posted on.
-const QPNotificationChannel measureReminderChannel = QPNotificationChannel(
-  id: 'trale_measure_reminder',
-  name: 'Measurement reminder',
-  description: 'Reminders to measure your body',
-);
+/// Id of the channel the reminders to measure are posted on.
+const String measureReminderChannelId = 'trale_measure_reminder';
 
 /// Arms the next reminders to measure from the stored settings, counted from
 /// the last measurement.
@@ -45,6 +24,7 @@ const QPNotificationChannel measureReminderChannel = QPNotificationChannel(
 Future<void> rescheduleMeasureReminders({
   required String title,
   required String body,
+  required QPNotificationChannel channel,
 }) async {
   final Preferences prefs = Preferences();
   await prefs.loaded;
@@ -66,7 +46,7 @@ Future<void> rescheduleMeasureReminders({
           title: title,
           body: body,
           scheduledFor: at,
-          channel: measureReminderChannel,
+          channel: channel,
           repeat: QPReminderRepeat.once,
           route: logMeasurementsRoute,
         ),
@@ -105,79 +85,15 @@ List<DateTime> measureReminderTimes({
   ];
 }
 
-/// Re-arms the weekly weight reminders from the stored settings.
+/// Cancels the weekly reminders to weigh in that earlier versions armed, which
+/// would keep firing next to those of the native side.
 ///
-/// Called on every app start — see [QPReminderRegistry.rearm] for why.
-Future<void> rescheduleWeightReminders({
-  required String title,
-  required String body,
-}) async {
+/// Before the reminder registry existed, they had ids it knows nothing about:
+/// 1000 plus the ISO weekday. Those are cancelled by number, once.
+Future<void> cancelFormerWeightReminders() async {
   final Preferences prefs = Preferences();
   await prefs.loaded;
-
-  await _cancelPreRegistryReminders(prefs);
-  final DateTime now = DateTime.now();
-  final DateTime? pausedUntil = prefs.remindersPausedUntil;
-  final bool isPaused = pausedUntil != null && pausedUntil.isAfter(now);
-  await QPReminderRegistry().rearm(weightReminderTag, <QPReminderRequest>[
-    if (prefs.reminderEnabled)
-      for (final int day in prefs.reminderDays)
-        for (int week = 0; week < (isPaused ? _weeksAfterPause : 1); week++)
-          QPReminderRequest(
-            tag: '$weightReminderTag:$day',
-            title: title,
-            body: body,
-            scheduledFor: _occurrence(
-              prefs,
-              day,
-              from: isPaused ? pausedUntil : now,
-              week: week,
-            ),
-            channel: weightReminderChannel,
-            repeat: isPaused ? QPReminderRepeat.once : QPReminderRepeat.weekly,
-            route: addWeightRoute,
-          ),
-  ]);
-
-  await skipTodaysWeightReminder();
-}
-
-/// Weeks of reminders armed for after a pause.
-///
-/// Android starts a weekly alarm at once, so until the app opens again and
-/// arms the series, single reminders stand in for it.
-const int _weeksAfterPause = 4;
-
-/// The reminder of [weekday] in the given [week] after [from].
-DateTime _occurrence(
-  Preferences prefs,
-  int weekday, {
-  required DateTime from,
-  required int week,
-}) {
-  final DateTime first = QPNotificationService.nextWeekdayInstance(
-    weekday,
-    prefs.reminderHour,
-    prefs.reminderMinute,
-    from: from,
-  );
-  return DateTime(
-    first.year,
-    first.month,
-    first.day + week * DateTime.daysPerWeek,
-    first.hour,
-    first.minute,
-  );
-}
-
-/// Cancels the ids the weekly reminders were armed under before the reminder
-/// registry existed: 1000 plus the ISO weekday.
-///
-/// Android re-arms a weekly notification on its own, so an alarm left behind
-/// by an older build keeps firing next to its replacement forever. The
-/// registry knows nothing about those ids, so they are cancelled by number,
-/// once, on the first start after the update.
-Future<void> _cancelPreRegistryReminders(Preferences prefs) async {
+  await QPReminderRegistry().cancelTag('weight');
   if (prefs.legacyReminderIdsCleared) {
     return;
   }
@@ -187,27 +103,12 @@ Future<void> _cancelPreRegistryReminders(Preferences prefs) async {
   prefs.legacyReminderIdsCleared = true;
 }
 
-/// Drops today's weight reminder once a measurement for today exists.
+/// Serves the route a tapped reminder to measure opens.
 ///
-/// The weekly series keeps running; only this week's occurrence is skipped.
-Future<void> skipTodaysWeightReminder() async {
-  final DateTime today = DateTime.now();
-  if (dayInMeasurements(today, MeasurementDatabase().measurements)) {
-    await QPReminderRegistry().skipOn(weightReminderTag, today);
-  }
-}
-
-/// Serves the routes a tapped reminder opens.
-///
-/// They are transparent so the sheet appears over the screen the user was last
-/// on instead of over a blank page.
+/// It is transparent so the sheet appears over the screen the user was last on
+/// instead of over a blank page.
 Route<void>? buildReminderRoute(RouteSettings settings) {
-  final LogSide? side = switch (settings.name) {
-    addWeightRoute => LogSide.weight,
-    logMeasurementsRoute => LogSide.measurements,
-    _ => null,
-  };
-  if (side == null) {
+  if (settings.name != logMeasurementsRoute) {
     return null;
   }
   return PageRouteBuilder<void>(
@@ -220,6 +121,6 @@ Route<void>? buildReminderRoute(RouteSettings settings) {
           BuildContext context,
           Animation<double> animation,
           Animation<double> secondaryAnimation,
-        ) => LogOverlay(side: side),
+        ) => const LogOverlay(side: LogSide.measurements),
   );
 }

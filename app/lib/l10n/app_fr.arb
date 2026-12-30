@@ -136,10 +136,6 @@
     "@backup": {
         "description": "backup"
     },
-    "addWeight": "Entrez votre poids",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "interpolation",
     "@interpolation": {
         "description": "interpolation"

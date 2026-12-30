@@ -180,10 +180,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "உங்கள் எடையை உள்ளிடவும்",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "இடைக்கணிப்பு",
     "@interpolation": {
         "description": "interpolation"

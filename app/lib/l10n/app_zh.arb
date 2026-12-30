@@ -48,10 +48,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "输入您的体重",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "插值(体重预测算法)",
     "@interpolation": {
         "description": "interpolation"

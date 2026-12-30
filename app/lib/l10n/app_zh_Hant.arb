@@ -160,10 +160,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "輸入體重值",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "height": "身高",
     "@height": {
         "description": "height"

@@ -120,10 +120,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "Insira seu peso",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "soft": "Suave",
     "@soft": {
         "description": "soft interpolation"

@@ -57,6 +57,13 @@ extension UserPrefsExtension on Preferences {
   set milestoneStep(MilestoneStep step) =>
       prefs.setString('milestoneStep', step.name);
 
+  /// The key of a milestone whose page is still to be shown, reached while the
+  /// app was closed; empty without one.
+  String get pendingMilestone => prefs.getString('pendingMilestone')!;
+
+  /// Sets the milestone whose page is still to be shown.
+  set pendingMilestone(String key) => prefs.setString('pendingMilestone', key);
+
   /// The measurements the user wants to log, none before the first choice.
   List<BodyPart> get trackedParts =>
       decodeBodyParts(prefs.getString('trackedParts')!);

@@ -1,10 +1,16 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 
+import 'package:trale/core/goal_milestones.dart';
+import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/log_requests.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/reminder_texts.dart';
-import 'package:trale/l10n-gen/app_localizations.dart';
+import 'package:trale/core/system_link.dart';
+import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/pages/home.dart';
 
 /// Splash screen for trale.
@@ -18,18 +24,23 @@ class Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPSplash(
-      onInit: () async {
-        await MeasurementDatabase().reinit();
-        if (!context.mounted) {
-          return;
-        }
-        final AppLocalizations? l10n = AppLocalizations.of(context);
-        if (l10n != null) {
-          applyReminders(l10n);
-          LogRequests().setShortcuts(l10n);
-        }
-      },
+      onInit: () => _init(context),
       homeBuilder: (_) => const Home(),
     );
+  }
+
+  Future<void> _init(BuildContext context) async {
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(
+      context,
+      listen: false,
+    );
+    await MeasurementDatabase().reinit();
+    restorePendingMilestone();
+    unawaited(SystemLink(notifier).start());
+    if (context.mounted) {
+      final AppLocalizations l10n = context.l10n;
+      unawaited(applyReminders(l10n));
+      unawaited(LogRequests().setShortcuts(l10n));
+    }
   }
 }

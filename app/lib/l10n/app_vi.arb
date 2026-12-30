@@ -104,10 +104,6 @@
     "@change": {
         "description": "A short word describing a difference in numbers, i.e. the change of the weight"
     },
-    "addWeight": "Nhập cân nặng của bạn",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "targetWeight": "Cân nặng mục tiêu",
     "@targetWeight": {
         "description": "Your target weight."

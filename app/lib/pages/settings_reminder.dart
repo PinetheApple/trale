@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart'
-    show QPNotificationService, QPReminderStateExtension;
+    show QPReminderStateExtension;
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/theme/app_layout.dart';
-import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/app_sheet.dart';
 import 'package:trale/widget/choice_rows.dart';
 import 'package:trale/widget/list_rows.dart';
+import 'package:trale/widget/settings/allow_notifications.dart';
 import 'package:trale/widget/settings/day_boxes.dart';
 
 /// Settings of the reminders to weigh in and to measure.
@@ -64,6 +64,23 @@ class ReminderSettingsPage extends StatelessWidget {
             if (hasReminder) _pauseRow(context, notifier),
           ],
         ),
+        if (notifier.reminderEnabled)
+          RowGroup(
+            title: l10n.inTheNotification,
+            children: <Widget>[
+              SwitchRow(
+                title: l10n.logFromReminder,
+                value: notifier.logsFromReminder,
+                onChanged: (bool value) => notifier.logsFromReminder = value,
+              ),
+              SwitchRow(
+                title: l10n.hideNumbersWhenLocked,
+                value: notifier.hidesNumbersWhenLocked,
+                onChanged: (bool value) =>
+                    notifier.hidesNumbersWhenLocked = value,
+              ),
+            ],
+          ),
         GroupNote(l10n.reminderOnlyWithoutEntry),
       ],
     );
@@ -76,7 +93,7 @@ class ReminderSettingsPage extends StatelessWidget {
       listen: false,
     );
     if (value) {
-      if (!await _allow(context)) {
+      if (!await allowNotifications(context)) {
         return;
       }
       if (notifier.reminderDays.isEmpty) {
@@ -86,20 +103,7 @@ class ReminderSettingsPage extends StatelessWidget {
       }
     }
     notifier.reminderEnabled = value;
-    await applyReminders(l10n);
-  }
-
-  /// Asks to be allowed to notify, and says so if that is refused.
-  Future<bool> _allow(BuildContext context) async {
-    final QPNotificationService service = QPNotificationService();
-    if (!await service.requestPermission()) {
-      if (context.mounted) {
-        showAppMessage(context, text: context.l10n.reminderNotAllowed);
-      }
-      return false;
-    }
-    await service.requestExactAlarmPermission();
-    return true;
+    await (value ? armReminders(l10n) : applyReminders(l10n));
   }
 
   /// Weeks between two reminders to measure to choose from: none is closer
@@ -124,11 +128,11 @@ class ReminderSettingsPage extends StatelessWidget {
     );
     if (weeks == null ||
         !context.mounted ||
-        (weeks > 0 && !await _allow(context))) {
+        (weeks > 0 && !await allowNotifications(context))) {
       return;
     }
     notifier.measureReminderWeeks = weeks;
-    await applyReminders(l10n);
+    await (weeks > 0 ? armReminders(l10n) : applyReminders(l10n));
   }
 
   Future<void> _chooseTime(BuildContext context) async {

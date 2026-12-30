@@ -116,10 +116,6 @@
     "@licence": {
         "description": "licence"
     },
-    "addWeight": "Zadejte svou hmotnost",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "interpolace",
     "@interpolation": {
         "description": "interpolation"

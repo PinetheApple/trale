@@ -128,10 +128,6 @@
     "@version": {
         "description": "version"
     },
-    "addWeight": "Introduce tu peso",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "interpolation": "Interpolación",
     "@interpolation": {
         "description": "interpolation"

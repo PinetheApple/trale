@@ -4,6 +4,10 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/app.dart';
+// Holds an entry point the native side starts.
+// ignore: unused_import
+import 'package:trale/background.dart';
+import 'package:trale/core/app_system.dart';
 import 'package:trale/core/body_database.dart';
 import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/health_connect_service.dart';
@@ -23,6 +27,9 @@ const String measurementBoxName = 'measurements';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Before the settings load, as a reply to the reminder can change them too.
+  await AppSystem().waitForDiary();
+
   // Populate QPLanguage.supportedLanguages from AppLocalizations.
   initLanguages();
 
@@ -40,7 +47,8 @@ Future<void> main() async {
   );
 }
 
-Future<void> _initData() async {
+/// Opens the boxes with all entries, which only one engine may do at a time.
+Future<void> openDiary() async {
   await Hive.initFlutter();
   Hive
     ..registerAdapter<Measurement>(MeasurementAdapter())
@@ -50,6 +58,10 @@ Future<void> _initData() async {
   await Hive.openBox<Measurement>(measurementBoxName);
   await Hive.openBox<BodyMeasurement>(BodyDatabase.name);
   await Hive.openBox<Milestone>(MilestoneDatabase.name);
+}
+
+Future<void> _initData() async {
+  await openDiary();
   try {
     await HealthConnectService().init();
     if (Preferences().healthConnectEnabled &&

@@ -15,6 +15,28 @@ extension ReminderPauseExtension on TraleNotifier {
     notify;
   }
 
+  /// Whether a weight can be typed in the reminder itself.
+  bool get logsFromReminder => _prefs.logsFromReminder;
+
+  /// Sets whether a weight can be typed in the reminder itself.
+  set logsFromReminder(bool value) {
+    if (value != logsFromReminder) {
+      _prefs.logsFromReminder = value;
+      notify;
+    }
+  }
+
+  /// Whether the reminder shows no numbers on the lock screen.
+  bool get hidesNumbersWhenLocked => _prefs.hidesNumbersWhenLocked;
+
+  /// Sets whether the reminder shows no numbers on the lock screen.
+  set hidesNumbersWhenLocked(bool value) {
+    if (value != hidesNumbersWhenLocked) {
+      _prefs.hidesNumbersWhenLocked = value;
+      notify;
+    }
+  }
+
   /// Weeks from one reminder to measure to the next, 0 without any.
   int get measureReminderWeeks => _prefs.measureReminderWeeks;
 

@@ -180,6 +180,15 @@ class Preferences extends QPPreferences {
   /// Default for remindersPausedUntil.
   final DateTime? defaultRemindersPausedUntil = null;
 
+  /// Default for logsFromReminder.
+  final bool defaultLogsFromReminder = true;
+
+  /// Default for hidesNumbersWhenLocked.
+  final bool defaultHidesNumbersWhenLocked = true;
+
+  /// Default for pendingMilestone: none.
+  final String defaultPendingMilestone = '';
+
   /// Default for measureReminderWeeks: no reminder to measure.
   final int defaultMeasureReminderWeeks = 0;
 
@@ -347,6 +356,15 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('remindersPausedUntil')) {
       remindersPausedUntil = defaultRemindersPausedUntil;
+    }
+    if (override || !prefs.containsKey('logsFromReminder')) {
+      logsFromReminder = defaultLogsFromReminder;
+    }
+    if (override || !prefs.containsKey('hidesNumbersWhenLocked')) {
+      hidesNumbersWhenLocked = defaultHidesNumbersWhenLocked;
+    }
+    if (override || !prefs.containsKey('pendingMilestone')) {
+      pendingMilestone = defaultPendingMilestone;
     }
     if (override || !prefs.containsKey('measureReminderWeeks')) {
       measureReminderWeeks = defaultMeasureReminderWeeks;

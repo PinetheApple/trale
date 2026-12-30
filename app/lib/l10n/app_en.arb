@@ -194,10 +194,6 @@
     "@changelog": {
         "description": "changelog"
     },
-    "addWeight": "Enter your weight",
-    "@addWeight": {
-        "description": "Enter your weight"
-    },
     "note": "Note",
     "@note": {
         "description": "Label of the optional note field of a measurement."
@@ -371,9 +367,9 @@
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
     },
-    "reminderNotificationTitle": "Time to weigh in!",
+    "reminderNotificationTitle": "Time to weigh in",
     "@reminderNotificationTitle": {
-        "description": "Title of the reminder notification"
+        "description": "Title of the notification that reminds to log a weight"
     },
     "reminderNotificationBody": "You haven't logged your weight today yet.",
     "@reminderNotificationBody": {
@@ -3531,5 +3527,89 @@
     "measureNotificationBody": "Your last body measurements are a while ago.",
     "@measureNotificationBody": {
         "description": "Text of the notification that reminds to measure; without numbers"
+    },
+    "lastTime": "Last time: {weight}",
+    "@lastTime": {
+        "description": "Text of the reminder to weigh in: the last weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            }
+        }
+    },
+    "hiddenReminder": "You have a reminder",
+    "@hiddenReminder": {
+        "description": "What the reminder says on the lock screen, where it shows no numbers"
+    },
+    "inAnHour": "In an hour",
+    "@inAnHour": {
+        "description": "Button of the reminder: remind again in an hour"
+    },
+    "weightInUnit": "Weight in {unit}",
+    "@weightInUnit": {
+        "description": "Hint in the field of the notification to type a weight in",
+        "placeholders": {
+            "unit": {
+                "type": "String",
+                "example": "kg"
+            }
+        }
+    },
+    "trendIsNow": "Your trend is {weight}.",
+    "@trendIsNow": {
+        "description": "Notification after a weight was stored",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.0 kg"
+            }
+        }
+    },
+    "notSavedYet": "Not saved yet",
+    "@notSavedYet": {
+        "description": "Title of the notification while a typed weight needs a decision"
+    },
+    "replyNotRead": "“{text}” cannot be saved as a weight. Type it like {example}.",
+    "@replyNotRead": {
+        "description": "Notification after a text that is no weight was typed in it",
+        "placeholders": {
+            "text": {
+                "type": "String",
+                "example": "eighty"
+            },
+            "example": {
+                "type": "String",
+                "example": "75.0"
+            }
+        }
+    },
+    "weightReminderChannel": "Reminders to weigh in",
+    "@weightReminderChannel": {
+        "description": "Name of the notifications in the settings of the phone"
+    },
+    "weightReminderChannelHint": "On the days you choose, unless you have logged a weight",
+    "@weightReminderChannelHint": {
+        "description": "Explains the notifications in the settings of the phone"
+    },
+    "measureReminderChannel": "Reminders to measure",
+    "@measureReminderChannel": {
+        "description": "Name of the notifications in the settings of the phone"
+    },
+    "measureReminderChannelHint": "Every few weeks, counted from your last measurement",
+    "@measureReminderChannelHint": {
+        "description": "Explains the notifications in the settings of the phone"
+    },
+    "inTheNotification": "In the notification",
+    "@inTheNotification": {
+        "description": "Title of the settings of the reminder notification"
+    },
+    "logFromReminder": "Log without opening the app",
+    "@logFromReminder": {
+        "description": "Setting: type the weight in the notification"
+    },
+    "hideNumbersWhenLocked": "Hide numbers on the lock screen",
+    "@hideNumbersWhenLocked": {
+        "description": "Setting of the reminder notification"
     }
 }
