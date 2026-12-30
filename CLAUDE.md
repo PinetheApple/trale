@@ -35,7 +35,7 @@ Never force-add that file: no other checkout has the path, so CI and F-Droid wou
 | One test file | `flutter test test/core/units_test.dart` |
 | Changelog check (as CI) | `dart run quantumphysique:generate_changelog --check` |
 | Newer quantumphysique | `flutter pub upgrade quantumphysique` (`--major-versions` across a breaking release) |
-| Hive adapters | `make hive` (after editing a class with `@HiveType`) |
+| Hive adapters | `make hive` (after editing a class with `@HiveType`; then `make generate`, as it deletes `changelog.g.dart`; delete `hive_registrar.g.dart`; new adapters need `git add -f`) |
 | Release APK | `make build` |
 | Accrescent APK set | `make build-apks` (needs bundletool + `android/key.properties`) |
 

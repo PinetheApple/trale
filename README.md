@@ -11,7 +11,8 @@ Export a backup in trale and import the file in pine-trale. Your measurements an
 - Truly **gratis**: no advertising, no tracker
 - **Customizable**: many custom themes, **dark mode** and several **units**
 - Track your **progress** with state-of-the-art data modeling
-- Import and export of your measurements
+- **Body measurements** beside your weight, and milestones on the way to your goal
+- Import and export of everything you logged
 - **Privacy**: Permissions are optional. Only reminders and Health Connect sync ask for one, and we do not collect any data
 
 ## Building
