@@ -330,22 +330,6 @@
     "@dates": {
         "description": "Section title for the date range in the stats range selector"
     },
-    "qp_language": "語言",
-    "@qp_language": {
-        "description": "Language settings title"
-    },
-    "qp_theme": "主題",
-    "@qp_theme": {
-        "description": "Theme settings title"
-    },
-    "qp_reminderEnabled": "啟用提醒",
-    "@qp_reminderEnabled": {
-        "description": "Label for the reminder on/off toggle"
-    },
-    "qp_reminderDays": "提醒日",
-    "@qp_reminderDays": {
-        "description": "Section title for selecting reminder days"
-    },
     "trendAndChart": "趨勢與圖表",
     "@trendAndChart": {
         "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"

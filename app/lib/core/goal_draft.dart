@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/constants.dart';
 import 'package:trale/core/date_words.dart';
+import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/milestone_plan.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/weight_goal.dart';
 
@@ -95,12 +97,14 @@ double pacePerWeek(double change, {required int days}) =>
 extension GoalSaving on TraleNotifier {
   /// Replaces the goal by [goal] at [target] kg, begun on the day [start].
   ///
-  /// To hold a weight there is no [date]; the stored one stays for later.
+  /// To hold a weight there is no [date] and no [step] between milestones; the
+  /// stored ones stay for later.
   void saveGoal(
     WeightGoal goal, {
     required double target,
     required DateTime start,
     DateTime? date,
+    MilestoneStep? step,
   }) {
     weightGoal = goal;
     userTargetWeight = target;
@@ -108,8 +112,13 @@ extension GoalSaving on TraleNotifier {
     if (goal != WeightGoal.maintain) {
       userTargetWeightDate = date;
     }
+    if (step != null) {
+      milestoneStep = step;
+    }
     targetWeightEnabled = true;
     MeasurementDatabase().fireStream();
+    // A start in the past can have milestones behind it.
+    updateMilestones().then((_) => MeasurementDatabase().fireStream());
   }
 
   /// Goes on without a goal, whose numbers stay stored.

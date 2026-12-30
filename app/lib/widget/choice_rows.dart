@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_sheet.dart';
 import 'package:trale/widget/list_rows.dart';
 
@@ -87,6 +88,37 @@ class SwitchRow extends StatelessWidget {
     enabled: onChanged != null,
     onTap: onChanged == null ? null : () => onChanged!(!value),
     trailing: Switch(value: value, onChanged: onChanged),
+  );
+}
+
+/// A row to choose any of several options.
+class CheckRow extends StatelessWidget {
+  /// Creates the row.
+  const CheckRow({
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    super.key,
+  });
+
+  /// Name of the option.
+  final String title;
+
+  /// Whether the option is chosen.
+  final bool value;
+
+  /// Called when the row is tapped.
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) => AppListRow(
+    title: title,
+    onTap: onChanged,
+    // As large as it is drawn, so that it ends at the margin.
+    trailing: SizedBox.square(
+      dimension: AppLayout.iconSize,
+      child: Checkbox(value: value, onChanged: (_) => onChanged()),
+    ),
   );
 }
 

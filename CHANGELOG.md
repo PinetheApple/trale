@@ -28,6 +28,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - New statistics: the usual daily swing, weekdays that run high or low, the longest gap and the average, median, lowest and highest weight of a period
 - The date you reach your goal is now a range, as wide as your pace has varied
 - A new Goal page: lose, hold steady or gain, a plan where the date and the pace follow each other, and a choice once you are there
+- Milestones on the way to your goal, at steps you choose: the next one on Today, a page when your trend reaches one
+- Body measurements: log waist, hips, chest, upper arm, thigh and body fat in cm or inches, each with its own chart, and show your waist on Today
+- The Diary also shows measurements and milestones, and its search can look for either
 - A calmer look with a new font, clearer buttons and a new ruler for setting your weight
 - A new default colour palette; all others stay available
 - Smoothing that sets its own strength: calm while your weight holds, quicker while it changes or after you set a goal
@@ -36,7 +39,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Choose the rows below the chart on Today and their order
 - Trend only hides the scale readings across the app
 - Pause reminders for a holiday or a break
-- An import shows what it would add before anything changes, and deleting everything offers a backup first
+- A reminder to measure, every two weeks or less often
+- An import shows what it would add before anything changes, leaves everything as it was if it fails, and deleting everything offers a backup first
 - Animated readings are now off by default, and their shapes have their own setting
 - A scientific chart style: the trend with the range your readings are expected in
 
@@ -58,6 +62,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the chart getting harder to read with a raised contrast
 - Fixed the Health Connect actions only reacting to a tap on their icon
 - Fixed weights with their unit and sign out of order in right-to-left languages
+
+### API Changes Warning ⚠️:
+- Backups now hold your measurements and milestones too, in a new format that trale cannot read; backups of trale still import
 
 ### Other Changes:
 - Upgraded deps

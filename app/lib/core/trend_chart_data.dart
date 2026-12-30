@@ -78,6 +78,30 @@ class TrendChartData {
     );
   }
 
+  /// The [readings] alone from [start] to [end], in their unit.
+  ///
+  /// [minSpan] is the least they cover.
+  factory TrendChartData.ofReadings(
+    List<ChartPoint> readings, {
+    required DateTime start,
+    required DateTime end,
+    required double minSpan,
+  }) {
+    final ({double min, double max}) limits = _limits(<double>[
+      for (final ChartPoint point in readings) point.weight,
+    ], minSpan);
+    return TrendChartData._(
+      start: start,
+      end: end,
+      trend: const <double>[],
+      readings: readings,
+      band: const <ChartBand>[],
+      plan: const <ChartPoint>[],
+      min: limits.min,
+      max: limits.max,
+    );
+  }
+
   /// Room above and below the weights, as a fraction of what they cover.
   static const double _headroom = 0.1;
 
@@ -157,7 +181,7 @@ class TrendChartData {
   /// Last day.
   final DateTime end;
 
-  /// The trend on every day from [start] on.
+  /// The trend on every day from [start] on, empty for readings alone.
   final List<double> trend;
 
   /// The readings, those of a day averaged.

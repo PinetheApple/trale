@@ -4,9 +4,12 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:trale/core/date_words.dart';
+import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/milestone.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/log/log_sheet.dart';
@@ -27,12 +30,10 @@ Future<void> deleteEntry(BuildContext context, SortedMeasurement entry) async {
     showFailure(lasting);
     return;
   }
-  showAppMessage(
+  _showUndoable(
     lasting,
     text: _deletedText(lasting, entry),
-    actionLabel: lasting.l10n.undo,
-    onAction: () =>
-        _undo(lasting, MeasurementDatabase().restoreMeasurement(entry)),
+    undo: () => MeasurementDatabase().restoreMeasurement(entry),
   );
 }
 
@@ -42,19 +43,15 @@ void showSaved(
   BuildContext context,
   SortedMeasurement entry, {
   SortedMeasurement? previous,
-}) => showAppMessage(
+}) => _showUndoable(
   context,
   text: switch (_weightOf(context, entry)) {
     final String weight => context.l10n.savedWeight(weight: weight),
     null => context.l10n.savedEntry,
   },
-  actionLabel: context.l10n.undo,
-  onAction: () => _undo(
-    context,
-    previous == null
-        ? MeasurementDatabase().deleteMeasurement(entry)
-        : MeasurementDatabase().restoreMeasurement(previous),
-  ),
+  undo: () => previous == null
+      ? MeasurementDatabase().deleteMeasurement(entry)
+      : MeasurementDatabase().restoreMeasurement(previous),
 );
 
 /// Says that [entry] was there before and offers to edit it, with the [note]
@@ -74,10 +71,26 @@ void showDuplicate(
 void showFailure(BuildContext context) =>
     showAppMessage(context, text: context.l10n.actionFailed);
 
-Future<void> _undo(BuildContext context, Future<bool> action) async {
-  if (!await action && context.mounted) {
-    showFailure(context);
-  }
+/// Says what just happened to an entry and offers to [undo] it, along with the
+/// milestones it reached.
+void _showUndoable(
+  BuildContext context, {
+  required String text,
+  required Future<bool> Function() undo,
+}) {
+  final List<Milestone> reached = MilestoneDatabase().latest;
+  showAppMessage(
+    context,
+    text: text,
+    actionLabel: context.l10n.undo,
+    onAction: () async {
+      if (await undo()) {
+        await takeBackMilestones(reached);
+      } else if (context.mounted) {
+        showFailure(context);
+      }
+    },
+  );
 }
 
 String _deletedText(BuildContext context, SortedMeasurement entry) {

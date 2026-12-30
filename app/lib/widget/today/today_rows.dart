@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/date_words.dart';
+import 'package:trale/core/goal_milestones.dart';
 import 'package:trale/core/goal_plan.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/milestone_plan.dart';
 import 'package:trale/core/stats_range.dart';
 import 'package:trale/core/today_row.dart';
 import 'package:trale/core/today_summary.dart';
@@ -13,7 +17,10 @@ import 'package:trale/core/weight_goal.dart';
 import 'package:trale/pages/goal_page.dart';
 import 'package:trale/pages/settings_profile.dart';
 import 'package:trale/widget/app_page.dart';
+import 'package:trale/widget/body/body_texts.dart';
+import 'package:trale/widget/goal/milestone_texts.dart';
 import 'package:trale/widget/list_rows.dart';
+import 'package:trale/widget/today/today_row_name.dart';
 import 'package:trale/widget/trends/forecast_text.dart';
 import 'package:trale/widget/weight_texts.dart';
 
@@ -27,6 +34,7 @@ class TodayRows extends StatelessWidget {
     required this.summary,
     required this.onOpenDay,
     required this.onOpenTrends,
+    required this.onOpenBody,
     super.key,
   });
 
@@ -39,9 +47,13 @@ class TodayRows extends StatelessWidget {
   /// Opens the statistics.
   final VoidCallback onOpenTrends;
 
+  /// Opens the measurements of the body.
+  final VoidCallback onOpenBody;
+
   /// Rows that say something without a trend that reaches today.
   static const Set<TodayRow> _withoutTrend = <TodayRow>{
     TodayRow.lastReading,
+    TodayRow.waist,
     TodayRow.extremes,
   };
 
@@ -58,6 +70,7 @@ class TodayRows extends StatelessWidget {
       bmi: MeasurementStats().bmiAt(notifier.userHeight),
       openDay: onOpenDay,
       openTrends: onOpenTrends,
+      openBody: onOpenBody,
       openGoal: () => openGoal(context),
       openProfile: () => openPage(context, const ProfileSettingsPage()),
     );
@@ -66,7 +79,10 @@ class TodayRows extends StatelessWidget {
         for (final TodayRow row in notifier.todayRows)
           if ((summary.state == TodayState.current ||
                   _withoutTrend.contains(row)) &&
-              !(notifier.trendOnly && row == TodayRow.lastReading))
+              !(notifier.trendOnly && row == TodayRow.lastReading) &&
+              !(row == TodayRow.goal &&
+                  notifier.todayRows.contains(TodayRow.milestone) &&
+                  contents.showsGoalTwice))
             _row(contents.of(row)),
       ],
     );
@@ -92,6 +108,7 @@ class _Contents {
     required this.bmi,
     required this.openDay,
     required this.openTrends,
+    required this.openBody,
     required this.openGoal,
     required this.openProfile,
   });
@@ -105,6 +122,7 @@ class _Contents {
   final double? bmi;
   final ValueChanged<DateTime> openDay;
   final VoidCallback openTrends;
+  final VoidCallback openBody;
   final VoidCallback openGoal;
   final VoidCallback openProfile;
 
@@ -114,6 +132,7 @@ class _Contents {
       l10n.pace,
       l10n.pacePerWeek(change: notifier.changeText(stats.weeklyTrend)),
     ),
+    TodayRow.milestone => _milestone(),
     TodayRow.goal => _goal(),
     TodayRow.plan => _plan(),
     TodayRow.goalDate => _goalDate(),
@@ -127,6 +146,7 @@ class _Contents {
       value: bmi?.toStringAsFixed(1) ?? l10n.addYourHeight,
       onTap: bmi == null ? openProfile : openTrends,
     ),
+    TodayRow.waist => _waist(),
     TodayRow.extremes => _extremes(),
   };
 
@@ -149,6 +169,29 @@ class _Contents {
       onTap: () => openDay(last.date),
     );
   }
+
+  /// The next milestone, or the goal once there is none before it.
+  _RowContent _milestone() {
+    final GoalMilestones? milestones = GoalMilestones.of(notifier);
+    final double? next = milestones?.ahead.firstOrNull;
+    if (next == null || next == notifier.effectiveTargetWeight) {
+      return _goal();
+    }
+    final double trend = summary.weight!;
+    // Between two entries the estimate can already be past it.
+    final double left =
+        isPast(trend, next, isLosing: milestones!.journey.isLosing)
+        ? 0
+        : trend - next;
+    return (
+      title: l10n.nextMilestone(weight: notifier.markText(next)),
+      value: l10n.weightToGo(weight: notifier.distanceText(left)),
+      onTap: openGoal,
+    );
+  }
+
+  /// Whether the row of the next milestone says the same as that of the goal.
+  bool get showsGoalTwice => _milestone().title == _goal().title;
 
   _RowContent _goal() {
     final double? target = notifier.effectiveTargetWeight;
@@ -201,6 +244,17 @@ class _Contents {
   String _monthChange() {
     final double? change = stats.changeOverDays(StatsRange.lastMonth.days!);
     return change == null ? l10n.notEnoughEntries : notifier.changeText(change);
+  }
+
+  _RowContent _waist() {
+    final BodyMeasurement? last = BodyDatabase().of(BodyPart.waist).firstOrNull;
+    return (
+      title: TodayRow.waist.title(l10n),
+      value: last == null
+          ? l10n.notMeasuredYet
+          : notifier.bodyValue(BodyPart.waist, last.value),
+      onTap: openBody,
+    );
   }
 
   _RowContent _extremes() {

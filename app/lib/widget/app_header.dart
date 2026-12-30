@@ -9,6 +9,7 @@ class AppHeader extends StatelessWidget {
   const AppHeader({
     required this.title,
     this.onBack,
+    this.isClosed = false,
     this.actions = const <Widget>[],
     super.key,
   });
@@ -18,6 +19,9 @@ class AppHeader extends StatelessWidget {
 
   /// Called by the back button, which pages opened from another one have.
   final VoidCallback? onBack;
+
+  /// Whether that button closes the page instead of going back.
+  final bool isClosed;
 
   /// Buttons at the end, such as a [ProfileButton].
   final List<Widget> actions;
@@ -38,10 +42,14 @@ class AppHeader extends StatelessWidget {
           if (onBack != null)
             IconButton(
               onPressed: onBack,
-              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              tooltip: isClosed
+                  ? MaterialLocalizations.of(context).closeButtonTooltip
+                  : MaterialLocalizations.of(context).backButtonTooltip,
               color: Theme.of(context).colorScheme.onSurface,
               // Phosphor mirrors it for right-to-left text.
-              icon: const Icon(PhosphorIconsBold.caretLeft),
+              icon: Icon(
+                isClosed ? PhosphorIconsRegular.x : PhosphorIconsBold.caretLeft,
+              ),
             ),
           Expanded(
             child: Semantics(

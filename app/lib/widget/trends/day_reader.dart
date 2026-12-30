@@ -6,8 +6,11 @@ import 'package:trale/core/goal_plan.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
+import 'package:trale/core/milestone.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/goal/milestone_texts.dart';
 import 'package:trale/widget/list_rows.dart';
 import 'package:trale/widget/weight_texts.dart';
 
@@ -56,6 +59,14 @@ class DayReader extends StatelessWidget {
               title: l10n.sinceThen,
               value: notifier.changeText(change),
             ),
+            for (final Milestone milestone in MilestoneDatabase().records)
+              if (daysBetween(milestone.day, day) == 0)
+                AppListRow(
+                  title: milestone.isGoal
+                      ? l10n.goalReachedTitle
+                      : l10n.milestoneReached,
+                  value: notifier.markText(milestone.weight),
+                ),
             AppListRow(
               title: l10n.openInDiary,
               onTap: () => onOpenDay(day),

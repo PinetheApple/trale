@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:trale/theme/app_component_themes.dart';
 import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/app_menu.dart';
 import 'package:trale/widget/list_rows.dart';
 
 /// A row whose value is chosen from a menu.
@@ -31,12 +33,10 @@ class MenuRow<T> extends StatelessWidget {
   final ValueChanged<T> onSelected;
 
   @override
-  Widget build(BuildContext context) => MenuAnchor(
-    alignmentOffset: const Offset(AppLayout.spaceLg, 0),
-    menuChildren: <Widget>[
-      for (final T option in options) _item(context, option),
-    ],
-    builder: (BuildContext context, MenuController menu, _) => Semantics(
+  Widget build(BuildContext context) => AppMenu(
+    endInset: AppLayout.spaceLg,
+    children: <Widget>[for (final T option in options) _item(context, option)],
+    builder: (BuildContext context, MenuController menu) => Semantics(
       expanded: menu.isOpen,
       child: AppListRow(
         title: title,
@@ -52,28 +52,17 @@ class MenuRow<T> extends StatelessWidget {
   );
 
   Widget _item(BuildContext context, T option) {
-    final ThemeData theme = Theme.of(context);
     final bool isSelected = option == selected;
     return Semantics(
       checked: isSelected,
       child: MenuItemButton(
-        style: MenuItemButton.styleFrom(
-          minimumSize: const Size(0, AppLayout.touchTarget),
-          backgroundColor: isSelected
-              ? theme.colorScheme.primaryContainer
-              : null,
-          foregroundColor: isSelected
-              ? theme.colorScheme.onPrimaryContainer
-              : theme.colorScheme.onSurface,
-          textStyle: isSelected
-              ? theme.textTheme.titleMedium
-              : theme.textTheme.bodyLarge,
-        ),
+        style: menuItemStyle(context, isSelected: isSelected),
         trailingIcon: isSelected
-            ? Icon(
+            ? const Icon(
                 PhosphorIconsBold.check,
                 size: AppLayout.iconSize,
-                color: theme.colorScheme.onPrimaryContainer,
+                // Phosphor would mirror it for right-to-left text.
+                textDirection: TextDirection.ltr,
               )
             : null,
         onPressed: () => onSelected(option),

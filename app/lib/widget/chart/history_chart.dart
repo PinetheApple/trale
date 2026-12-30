@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/trend_chart_data.dart';
 import 'package:trale/theme/app_layout.dart';
@@ -37,7 +35,7 @@ class HistoryChart extends StatelessWidget {
       context,
       label: Theme.of(context).textTheme.bodySmall!,
     );
-    final double axisWidth = _axisWidth(style);
+    final double axisWidth = chartAxisWidth(style, data);
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final ChartGeometry geometry = ChartGeometry(
@@ -72,21 +70,5 @@ class HistoryChart extends StatelessWidget {
         );
       },
     );
-  }
-
-  double _axisWidth(RulerStyle style) {
-    double widest = 0;
-    for (final double weight in <double>[data.min, data.max]) {
-      final TextPainter label = style.layOut(
-        weight.toStringAsFixed(1),
-        style.note,
-      );
-      widest = max(widest, label.width);
-      label.dispose();
-    }
-    return ChartLayout.axisInset +
-        ChartLayout.axisGap +
-        widest +
-        AppLayout.spaceMd;
   }
 }

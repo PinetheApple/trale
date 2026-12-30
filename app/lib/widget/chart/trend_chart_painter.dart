@@ -310,9 +310,13 @@ class ChartTrendPainter extends CustomPainter {
           ..color = look.colors.selection
           ..strokeWidth = ChartLayout.selectionWidth,
       );
-      _paintDot(canvas, Offset(x, geometry.y(look.data.trend[day])));
+      paintChartEnd(
+        canvas,
+        look.colors,
+        Offset(x, geometry.y(look.data.trend[day])),
+      );
     } else {
-      _paintDot(canvas, _end(geometry));
+      paintChartEnd(canvas, look.colors, _end(geometry));
     }
   }
 
@@ -349,22 +353,23 @@ class ChartTrendPainter extends CustomPainter {
     );
   }
 
-  void _paintDot(Canvas canvas, Offset center) {
-    const ({double radius, double ring}) end = ChartLayout.trendEnd;
-    canvas
-      ..drawCircle(
-        center,
-        end.radius + end.ring / 2,
-        Paint()..color = look.colors.background,
-      )
-      ..drawCircle(
-        center,
-        end.radius - end.ring / 2,
-        Paint()..color = look.colors.trend,
-      );
-  }
-
   @override
   bool shouldRepaint(ChartTrendPainter oldDelegate) =>
       oldDelegate.look != look || oldDelegate.selectedDay != selectedDay;
+}
+
+/// Draws the end of a line at [center].
+void paintChartEnd(Canvas canvas, TrendChartColors colors, Offset center) {
+  const ({double radius, double ring}) end = ChartLayout.trendEnd;
+  canvas
+    ..drawCircle(
+      center,
+      end.radius + end.ring / 2,
+      Paint()..color = colors.background,
+    )
+    ..drawCircle(
+      center,
+      end.radius - end.ring / 2,
+      Paint()..color = colors.trend,
+    );
 }

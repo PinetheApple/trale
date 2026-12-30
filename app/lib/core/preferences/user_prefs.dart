@@ -49,6 +49,22 @@ extension UserPrefsExtension on Preferences {
   /// Set the weight goal
   set weightGoal(WeightGoal goal) => prefs.setString('weightGoal', goal.name);
 
+  /// Distance between two milestones.
+  MilestoneStep get milestoneStep =>
+      MilestoneStep.values.byName(prefs.getString('milestoneStep')!);
+
+  /// Sets the distance between two milestones.
+  set milestoneStep(MilestoneStep step) =>
+      prefs.setString('milestoneStep', step.name);
+
+  /// The measurements the user wants to log, none before the first choice.
+  List<BodyPart> get trackedParts =>
+      decodeBodyParts(prefs.getString('trackedParts')!);
+
+  /// Sets the measurements the user wants to log.
+  set trackedParts(List<BodyPart> parts) =>
+      prefs.setString('trackedParts', encodeBodyParts(parts));
+
   /// set user target weight date (when to reach target)
   set userTargetWeightDate(DateTime? date) => prefs.setString(
     'userTargetWeightDate',

@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup_interval.dart';
+import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
+import 'package:trale/core/milestone_plan.dart';
 import 'package:trale/core/palette.dart';
 import 'package:trale/core/smoothing.dart';
 import 'package:trale/core/stats_range.dart';
@@ -85,6 +87,12 @@ class Preferences extends QPPreferences {
   /// Default weight goal.
   final WeightGoal defaultWeightGoal = WeightGoal.lose;
 
+  /// Default distance between two milestones.
+  final MilestoneStep defaultMilestoneStep = MilestoneStep.medium;
+
+  /// Default for trackedParts: not chosen yet.
+  final List<BodyPart> defaultTrackedParts = const <BodyPart>[];
+
   /// Default for statsRangeFrom.
   final DateTime? defaultStatsRangeFrom = null;
 
@@ -148,7 +156,7 @@ class Preferences extends QPPreferences {
   final List<TodayRow> defaultTodayRows = const <TodayRow>[
     TodayRow.lastReading,
     TodayRow.pace,
-    TodayRow.goal,
+    TodayRow.milestone,
   ];
 
   /// Default backup interval.
@@ -171,6 +179,12 @@ class Preferences extends QPPreferences {
 
   /// Default for remindersPausedUntil.
   final DateTime? defaultRemindersPausedUntil = null;
+
+  /// Default for measureReminderWeeks: no reminder to measure.
+  final int defaultMeasureReminderWeeks = 0;
+
+  /// Default for measureReminderSince.
+  final DateTime? defaultMeasureReminderSince = null;
 
   /// Default for healthConnectSyncedAt.
   final DateTime? defaultHealthConnectSyncedAt = null;
@@ -265,6 +279,12 @@ class Preferences extends QPPreferences {
           : defaultWeightGoal;
       prefs.remove('looseWeight');
     }
+    if (override || !prefs.containsKey('milestoneStep')) {
+      milestoneStep = defaultMilestoneStep;
+    }
+    if (override || !prefs.containsKey('trackedParts')) {
+      trackedParts = defaultTrackedParts;
+    }
     if (override || !prefs.containsKey('userHeight')) {
       userHeight = defaultUserHeight;
     }
@@ -327,6 +347,12 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('remindersPausedUntil')) {
       remindersPausedUntil = defaultRemindersPausedUntil;
+    }
+    if (override || !prefs.containsKey('measureReminderWeeks')) {
+      measureReminderWeeks = defaultMeasureReminderWeeks;
+    }
+    if (override || !prefs.containsKey('measureReminderSince')) {
+      measureReminderSince = defaultMeasureReminderSince;
     }
     if (override || !prefs.containsKey('healthConnectSyncedAt')) {
       healthConnectSyncedAt = defaultHealthConnectSyncedAt;
@@ -409,6 +435,14 @@ class Preferences extends QPPreferences {
     'weightGoal': QPBackupSetting<String>(
       defaultWeightGoal.name,
       isValid: (String value) => value.toWeightGoal() != null,
+    ),
+    'milestoneStep': QPBackupSetting<String>(
+      defaultMilestoneStep.name,
+      isValid: MilestoneStep.values.asNameMap().containsKey,
+    ),
+    'trackedParts': QPBackupSetting<String>(
+      encodeBodyParts(defaultTrackedParts),
+      isValid: isBodyParts,
     ),
   };
 

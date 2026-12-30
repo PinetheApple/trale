@@ -254,6 +254,42 @@ PopupMenuThemeData popupMenuTheme(ColorScheme colors, TextTheme text) =>
       labelTextStyle: WidgetStatePropertyAll<TextStyle>(text.bodyLarge!),
     );
 
+/// Menus that open from a row or a button.
+MenuThemeData menuTheme(ColorScheme colors) => MenuThemeData(
+  style: MenuStyle(
+    backgroundColor: WidgetStatePropertyAll<Color>(colors.surfaceContainerLow),
+    surfaceTintColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
+    elevation: const WidgetStatePropertyAll<double>(AppLayout.menuElevation),
+    padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+      EdgeInsets.all(AppLayout.spaceXs),
+    ),
+    shape: WidgetStatePropertyAll<OutlinedBorder>(_controlShape),
+    side: WidgetStatePropertyAll<BorderSide>(
+      BorderSide(color: colors.outlineVariant),
+    ),
+  ),
+);
+
+/// Entries of those menus, the one in use filled if it [isSelected].
+ButtonStyle menuItemStyle(BuildContext context, {bool isSelected = false}) {
+  final ThemeData theme = Theme.of(context);
+  final ColorScheme colors = theme.colorScheme;
+  final Color text = isSelected ? colors.onPrimaryContainer : colors.onSurface;
+  return MenuItemButton.styleFrom(
+    minimumSize: const Size(0, AppLayout.touchTarget),
+    padding: const EdgeInsets.symmetric(horizontal: AppLayout.fieldPadding),
+    backgroundColor: isSelected ? colors.primaryContainer : null,
+    foregroundColor: text,
+    iconColor: text,
+    textStyle: isSelected
+        ? theme.textTheme.titleMedium
+        : theme.textTheme.bodyLarge,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppLayout.innerRadius),
+    ),
+  );
+}
+
 /// Hairlines.
 DividerThemeData dividerTheme(ColorScheme colors) => DividerThemeData(
   color: colors.outlineVariant,

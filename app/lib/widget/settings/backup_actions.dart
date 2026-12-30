@@ -11,9 +11,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:trale/core/backup.dart';
 import 'package:trale/core/import_file.dart';
 import 'package:trale/core/l10n_extension.dart';
-import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/pages/settings_reminder.dart';
+import 'package:trale/core/user_data.dart';
 import 'package:trale/widget/app_message.dart';
 
 const String _fileExtension = 'json';
@@ -71,11 +71,27 @@ Future<bool> _share(File file) async {
   return result.status == ShareResultStatus.success;
 }
 
+/// Why there is nothing to import in a file.
+enum ImportProblem {
+  /// It holds neither entries nor settings.
+  empty,
+
+  /// It cannot be opened.
+  closed,
+
+  /// It is a backup of a version this one does not know.
+  unknown,
+}
+
 /// A file the user picked.
 @immutable
 class PickedImport {
   /// Creates the result for the file called [name].
-  const PickedImport(this.name, this.file, {this.isOpened = true});
+  const PickedImport(
+    this.name,
+    this.file, {
+    this.problem = ImportProblem.empty,
+  });
 
   /// Name of the file.
   final String name;
@@ -83,8 +99,8 @@ class PickedImport {
   /// What it holds, null if that is nothing to import.
   final ImportFile? file;
 
-  /// Whether the file could be opened at all.
-  final bool isOpened;
+  /// What is wrong without a [file].
+  final ImportProblem problem;
 }
 
 /// Lets the user pick a file and reads it, null if they pick none.
@@ -104,19 +120,19 @@ Future<PickedImport?> pickImport() async {
         extension: picked.extension ?? '',
       ),
     );
+  } on UnknownBackupFormat {
+    return PickedImport(picked.name, null, problem: ImportProblem.unknown);
   } on Exception catch (e) {
     QPAppLogger.warning('Failed to read the file', tag: 'Import', error: e);
-    return PickedImport(picked.name, null, isOpened: false);
+    return PickedImport(picked.name, null, problem: ImportProblem.closed);
   }
 }
 
-/// Adds what is new in [file], and takes over its settings if asked to.
-///
-/// Returns how many entries were added, or null with nothing changed if the
-/// storage reports an error.
-Future<int?> applyImport(
+/// Does [import], with the settings of its file if asked to; false with nothing
+/// changed if the storage reports an error.
+Future<bool> applyImport(
   BuildContext context,
-  ImportFile file, {
+  FileImport import, {
   required bool restoresSettings,
 }) async {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
@@ -124,14 +140,23 @@ Future<int?> applyImport(
     listen: false,
   );
   final AppLocalizations l10n = context.l10n;
-  final MeasurementDatabase db = MeasurementDatabase();
-  final int? count = await db.insertMeasurementList(file.measurements);
-  if (count == null || !restoresSettings) {
-    return count;
-  }
-  await file.backup!.restoreSettings();
-  await db.reinit();
+  final bool isDone = await import.apply(restoresSettings: restoresSettings);
   notifier.notify;
-  await applyReminders(l10n);
-  return count;
+  if (isDone && restoresSettings) {
+    await applyReminders(l10n);
+  }
+  return isDone;
 }
+
+/// How many entries of each kind, such as '168 weigh-ins, 45 measurements';
+/// empty without any.
+String entryCounts(
+  AppLocalizations l10n, {
+  required int weights,
+  required int body,
+  required int milestones,
+}) => <String>[
+  if (weights > 0) l10n.weighInCount(count: weights),
+  if (body > 0) l10n.measurementCount(count: body),
+  if (milestones > 0) l10n.milestoneCount(count: milestones),
+].join(', ');

@@ -147,17 +147,28 @@ const String repositoryUrl = 'https://github.com/PinetheApple/trale';
 const String privacyPolicyUrl =
     '$repositoryUrl/blob/main/docs/privacy_policy.html';
 
-/// Where trale, and with it this app, is translated.
-const String translationUrl = 'https://hosted.weblate.org/engage/trale/';
-
 /// Donations to the developers of trale.
 const String donationUrl = 'https://ko-fi.com/quantumphysique';
 
-/// App name a backup file is marked with; trale's, so its backups import.
-const String backupApp = 'trale';
+/// The app and the version a backup file is marked with; every change to the
+/// format raises the version.
+const ({String app, int version}) backupFormat = (
+  app: 'pine-trale',
+  version: 2,
+);
 
-/// Version of the backup format; every change to the format raises it.
-const int backupVersion = 1;
+/// The format trale writes, and this app did before it had one of its own.
+const ({String app, int version}) traleBackupFormat = (
+  app: 'trale',
+  version: 1,
+);
+
+/// Difference in kg up to which the trend counts as at a milestone: the noise
+/// of converting units.
+const double milestoneTolerance = 1e-6;
+
+/// Days after reaching a milestone in which its page still shows.
+const int milestonePageDays = 7;
 
 /// Longest note that can be typed, in characters: a few sentences.
 ///

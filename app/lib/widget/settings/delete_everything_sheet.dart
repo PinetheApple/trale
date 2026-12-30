@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:trale/core/body_database.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/theme/app_component_themes.dart';
 import 'package:trale/theme/app_layout.dart';
@@ -56,6 +58,18 @@ class _DeleteEverythingSheetState extends State<_DeleteEverythingSheet> {
     }
   }
 
+  String _text(AppLocalizations l10n) {
+    final String entries = entryCounts(
+      l10n,
+      weights: MeasurementDatabase().nMeasurements,
+      body: BodyDatabase().records.length,
+      milestones: MilestoneDatabase().records.length,
+    );
+    return entries.isEmpty
+        ? l10n.deleteSettingsText
+        : l10n.deleteEverythingText(entries: entries);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
@@ -69,9 +83,7 @@ class _DeleteEverythingSheetState extends State<_DeleteEverythingSheet> {
           children: <Widget>[
             Text(
               <String>[
-                l10n.deleteEverythingText(
-                  count: MeasurementDatabase().nMeasurements,
-                ),
+                _text(l10n),
                 if (Provider.of<TraleNotifier>(
                   context,
                 ).healthConnectExportEnabled)

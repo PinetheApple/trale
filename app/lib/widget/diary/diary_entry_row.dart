@@ -10,6 +10,8 @@ import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/theme/app_component_themes.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/theme/app_text_theme.dart';
+import 'package:trale/widget/body/body_texts.dart';
+import 'package:trale/widget/diary/diary_day_label.dart';
 import 'package:trale/widget/log/entry_actions.dart';
 import 'package:trale/widget/log/log_sheet.dart';
 import 'package:trale/widget/weight_texts.dart';
@@ -79,11 +81,10 @@ class DiaryEntryRow extends StatelessWidget {
         child: Row(
           spacing: AppLayout.spaceSm,
           children: <Widget>[
-            SizedBox(
-              width: MediaQuery.textScalerOf(
-                context,
-              ).scale(AppLayout.diaryDayWidth),
-              child: item.isFirstOfDay || query != null ? _day(context) : null,
+            DiaryDayLabel(
+              date: item.isFirstOfDay ? item.date : null,
+              words: words,
+              showsMonth: query != null,
             ),
             Expanded(child: _text(context)),
             if (!Provider.of<TraleNotifier>(context).trendOnly)
@@ -93,34 +94,6 @@ class DiaryEntryRow extends StatelessWidget {
       ),
     ),
   );
-
-  Widget _day(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    return Semantics(
-      label: words.weekday(item.date),
-      excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            '${item.date.day}',
-            style: theme.textTheme.titleLarge!.copyWith(height: _dayHeight),
-          ),
-          Text(
-            query == null
-                ? words.shortWeekday(item.date)
-                : words.shortMonth(item.date),
-            style: theme.textTheme.bodySmall!.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Line height of the number of the day, close to the word below.
-  static const double _dayHeight = 1.25;
 
   Widget _text(BuildContext context) {
     final ThemeData theme = Theme.of(context);
@@ -134,16 +107,24 @@ class DiaryEntryRow extends StatelessWidget {
             style: theme.textTheme.bodyLarge,
           ),
         if (_offersNote) _noteButton(context),
-        if (item.sharesDay || isOpen || (note == null && !_offersNote))
-          Text(
-            TimeOfDay.fromDateTime(item.date).format(context),
-            style: theme.textTheme.bodyMedium!.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+        if (item.body.isNotEmpty) _faint(context, _bodyText(context)),
+        if (item.sharesDay ||
+            isOpen ||
+            (note == null && !_offersNote && item.body.isEmpty))
+          _faint(context, TimeOfDay.fromDateTime(item.date).format(context)),
       ],
     );
   }
+
+  String _bodyText(BuildContext context) =>
+      Provider.of<TraleNotifier>(context).bodyList(context.l10n, item.body);
+
+  Widget _faint(BuildContext context, String text) => Text(
+    text,
+    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    ),
+  );
 
   /// [note] with every match of [query] marked.
   TextSpan _highlighted(String note, ColorScheme colors) {
@@ -157,7 +138,7 @@ class DiaryEntryRow extends StatelessWidget {
     );
     final List<TextSpan> spans = <TextSpan>[];
     int from = 0;
-    for (final Match match in noteMatches(note, query)) {
+    for (final Match match in matchesOf(note, query)) {
       spans
         ..add(TextSpan(text: note.substring(from, match.start)))
         ..add(TextSpan(text: match[0], style: mark));
@@ -211,25 +192,38 @@ class DiaryEntryRow extends StatelessWidget {
         horizontal: AppLayout.spaceLg,
         vertical: AppLayout.spaceSm,
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppLayout.spaceSm,
         children: <Widget>[
-          Expanded(
-            child: ElevatedButton.icon(
-              onPressed: () => showEditSheet(context, item.entry),
+          Row(
+            spacing: AppLayout.spaceSm,
+            children: <Widget>[
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: () => showEditSheet(context, item.entry),
+                  style: size,
+                  icon: const Icon(PhosphorIconsBold.pencilSimple),
+                  label: Text(context.l10n.edit),
+                ),
+              ),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => deleteEntry(context, item.entry),
+                  style: size.merge(dangerButtonStyle(context)),
+                  icon: const Icon(PhosphorIconsBold.trash),
+                  label: Text(context.l10n.delete),
+                ),
+              ),
+            ],
+          ),
+          if (item.body.isNotEmpty)
+            ElevatedButton.icon(
+              onPressed: () => showEditMeasurements(context, item.body),
               style: size,
-              icon: const Icon(PhosphorIconsBold.pencilSimple),
-              label: Text(context.l10n.edit),
+              icon: const Icon(PhosphorIconsBold.ruler),
+              label: Text(context.l10n.editMeasurements),
             ),
-          ),
-          Expanded(
-            child: FilledButton.icon(
-              onPressed: () => deleteEntry(context, item.entry),
-              style: size.merge(dangerButtonStyle(context)),
-              icon: const Icon(PhosphorIconsBold.trash),
-              label: Text(context.l10n.delete),
-            ),
-          ),
         ],
       ),
     );

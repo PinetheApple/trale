@@ -19,8 +19,10 @@ class AppPage extends StatelessWidget {
   const AppPage({
     required this.title,
     required this.children,
+    this.slivers = const <Widget>[],
     this.actions = const <Widget>[],
     this.pinned,
+    this.isClosed = false,
     super.key,
   });
 
@@ -33,8 +35,14 @@ class AppPage extends StatelessWidget {
   /// What stays in view while [children] scroll.
   final Widget? pinned;
 
+  /// Whether the page is closed instead of left with a back button.
+  final bool isClosed;
+
   /// The content from top to bottom.
   final List<Widget> children;
+
+  /// What follows, built only where it is in view.
+  final List<Widget> slivers;
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
@@ -55,16 +63,24 @@ class AppPage extends StatelessWidget {
                   onBack: Navigator.of(context).canPop()
                       ? () => Navigator.of(context).maybePop()
                       : null,
+                  isClosed: isClosed,
                   actions: actions,
                 ),
                 ?pinned,
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.only(bottom: AppLayout.spaceXl),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: children,
-                    ),
+                  child: CustomScrollView(
+                    slivers: <Widget>[
+                      SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: children,
+                        ),
+                      ),
+                      ...slivers,
+                      const SliverPadding(
+                        padding: EdgeInsets.only(bottom: AppLayout.spaceXl),
+                      ),
+                    ],
                   ),
                 ),
               ],

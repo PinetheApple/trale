@@ -15,8 +15,8 @@ import 'package:trale/widget/log/change_row.dart';
 /// Lets the user choose a day from [firstDay] to [lastDay], or to today, and
 /// its time with [showTime].
 ///
-/// [confirmLabel] writes the button that takes a day, and [needsEntry] leaves
-/// only days with an entry.
+/// [confirmLabel] writes the button that takes a day. Dots mark [entryDays],
+/// by default those with a weight, and [needsEntry] leaves only these.
 Future<DateTime?> showDaySheet(
   BuildContext context, {
   required String title,
@@ -24,6 +24,7 @@ Future<DateTime?> showDaySheet(
   required DateTime selected,
   DateTime? firstDay,
   DateTime? lastDay,
+  Iterable<DateTime>? entryDays,
   bool needsEntry = false,
   bool showTime = false,
 }) => showAppSheet<DateTime>(
@@ -34,6 +35,9 @@ Future<DateTime?> showDaySheet(
     selected: selected,
     firstDay: firstDay,
     lastDay: lastDay,
+    entryDays:
+        entryDays ??
+        MeasurementDatabase().measurements.map((Measurement m) => m.date),
     needsEntry: needsEntry,
     showTime: showTime,
   ),
@@ -46,6 +50,7 @@ class _DaySheet extends StatefulWidget {
     required this.selected,
     required this.firstDay,
     required this.lastDay,
+    required this.entryDays,
     required this.needsEntry,
     required this.showTime,
   });
@@ -55,6 +60,7 @@ class _DaySheet extends StatefulWidget {
   final DateTime selected;
   final DateTime? firstDay;
   final DateTime? lastDay;
+  final Iterable<DateTime> entryDays;
   final bool needsEntry;
   final bool showTime;
 
@@ -81,10 +87,10 @@ class _DaySheetState extends State<_DaySheet> {
   @override
   void initState() {
     super.initState();
-    for (final Measurement m in MeasurementDatabase().measurements) {
+    for (final DateTime day in widget.entryDays) {
       _entryDays
-          .putIfAbsent(DateTime(m.date.year, m.date.month), () => <int>{})
-          .add(m.date.day);
+          .putIfAbsent(DateTime(day.year, day.month), () => <int>{})
+          .add(day.day);
     }
   }
 

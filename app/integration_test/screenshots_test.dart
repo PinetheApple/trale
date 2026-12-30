@@ -44,6 +44,7 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/palette.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/core/user_data.dart';
 import 'package:trale/main.dart' as app;
 import 'package:trale/pages/home.dart';
 import 'package:trale/pages/settings_appearance.dart';
@@ -174,7 +175,7 @@ void main() {
     /// target ramp when it resolves.
     Future<void> applyPersona(DemoPersona persona) async {
       final List<Measurement> demo = persona.measurements();
-      await MeasurementDatabase().deleteAllMeasurements();
+      await deleteAllEntries();
       await MeasurementDatabase().insertMeasurementList(demo);
       await tester.pump(const Duration(seconds: 5));
 
@@ -210,7 +211,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
     }
 
-    // Warm-up sweep over all three tabs.
+    // Warm-up sweep over all tabs.
     //
     // A tab's entrance animations (QPAnimateInEffect, bento cards) start on
     // a ticker that is still muted when the page is first mounted, and only
