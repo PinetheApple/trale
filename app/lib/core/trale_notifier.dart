@@ -68,7 +68,10 @@ class TraleNotifier extends QPNotifier {
     if (!await deleteAllEntries()) {
       return false;
     }
+    final int buildNumber = lastBuildNumber;
     await factoryReset();
+    // Still no new install, which has none and starts with the first run.
+    lastBuildNumber = buildNumber;
     await QPReminderRegistry().cancelAll();
     return true;
   }

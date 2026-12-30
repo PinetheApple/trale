@@ -2,6 +2,12 @@ part of '../preferences.dart';
 
 /// Extension grouping user_prefs settings on [Preferences].
 extension UserPrefsExtension on Preferences {
+  /// Whether the questions of the first run are still to be answered.
+  bool get isFirstRun => prefs.getBool('isFirstRun')!;
+
+  /// Sets whether the questions of the first run are still to be answered.
+  set isFirstRun(bool value) => prefs.setBool('isFirstRun', value);
+
   /// set user name
   set userName(String name) => prefs.setString('userName', name);
 

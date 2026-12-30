@@ -21,8 +21,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:trale/main.dart' as app;
+import 'package:trale/pages/first_run_page.dart';
 import 'package:trale/widget/app_navigation.dart';
 import 'package:trale/widget/diary/diary_entry_row.dart';
 
@@ -34,20 +34,22 @@ void main() {
   // Helpers
   // -------------------------------------------------------------------------
 
-  /// Waits for the app to fully reach the Today screen (navigation visible).
+  /// Waits for the app to fully reach its first screen: the first run on a
+  /// clean device, else Today (navigation visible).
   ///
   /// `pumpAndSettle()` alone is insufficient here because the Splash screen
   /// awaits Hive I/O on a platform channel.  While that I/O is in flight the
   /// Flutter frame pipeline is idle, so `pumpAndSettle` returns "settled"
   /// before the navigation to Home has occurred.  Instead we poll by pumping
-  /// small increments and checking for the navigation bar on each iteration.
+  /// small increments and checking for both screens on each iteration.
   Future<void> waitForApp(WidgetTester tester) async {
     const Duration pollInterval = Duration(milliseconds: 200);
     const Duration timeout = Duration(seconds: 30);
     final DateTime deadline = DateTime.now().add(timeout);
     while (DateTime.now().isBefore(deadline)) {
       await tester.pump(pollInterval);
-      if (find.byType(AppNavigationBar).evaluate().isNotEmpty) {
+      if (find.byType(AppNavigationBar).evaluate().isNotEmpty ||
+          find.byType(FirstRunPage).evaluate().isNotEmpty) {
         return;
       }
     }
@@ -77,24 +79,25 @@ void main() {
     // is opened once by app.main() in the first test; subsequent tests reuse
     // the already-open box.  Therefore we run all steps in a single test to
     // keep the flow sequential and the state predictable.
-    testWidgets('launch → add measurement → verify in list → navigate tabs', (
+    testWidgets('launch → first run → add → verify in list → navigate tabs', (
       WidgetTester tester,
     ) async {
       app.main();
       await waitForApp(tester);
-      // Allow addPostFrameCallback in Home.initState to fire.  That callback
-      // shows the first-launch changelog ModalBottomSheet when the app was
-      // freshly installed (lastBuildNumber == 0 on a clean CI emulator).
       // Use a bounded pump instead of pumpAndSettle: the first screen has
       // ongoing animations (chart, etc.) that never fully settle.
       await tester.pump(const Duration(seconds: 5));
 
-      // Dismiss the changelog bottom sheet if it was shown on first launch.
-      // The sheet snaps to 50 % of screen height, so tapping at y=50 hits
-      // the modal barrier above it and closes the sheet.
-      if (find.byType(BottomSheet).evaluate().isNotEmpty) {
-        await tester.tapAt(const Offset(200, 50));
-        await tester.pump(const Duration(seconds: 5));
+      // ── 0. First run: a weight, no goal and no reminder ─────────────────
+      if (find.byType(FirstRunPage).evaluate().isNotEmpty) {
+        for (final String button in <String>[
+          'Save my first weight',
+          'Skip',
+          'Skip',
+        ]) {
+          await tester.tap(find.text(button));
+          await tester.pump(const Duration(seconds: 2));
+        }
       }
 
       // ── 1. Today screen ─────────────────────────────────────────────────
@@ -116,11 +119,15 @@ void main() {
       await tester.tap(find.text('Log'));
       await tester.pump(const Duration(seconds: 5));
 
+      // The weight of the first run again would be a duplicate.
+      await tester.tap(find.text('0.1').last);
+      await tester.pump(const Duration(seconds: 1));
+
       // The button names the weight it saves.
       final Finder save = find.textContaining(RegExp('^Save '));
       expect(save, findsOneWidget);
 
-      // ── 4. Save the default weight ──────────────────────────────────────
+      // ── 4. Save the weight ──────────────────────────────────────────────
       await tester.tap(save);
       await tester.pump(const Duration(seconds: 5));
 

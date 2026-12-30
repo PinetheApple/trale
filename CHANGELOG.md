@@ -45,6 +45,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Put the reminder off for an hour
 - The reminder keeps your numbers off the lock screen unless you turn that off
 - Widgets for the home screen in three sizes: your trend, its pace and the chart, with the numbers hidden until you tap if you like
+- Three short questions on a new install: your weight, what you have in mind and when to remind you, or a backup to restore instead
 - An import shows what it would add before anything changes, leaves everything as it was if it fails, and deleting everything offers a backup first
 - Animated readings are now off by default, and their shapes have their own setting
 - A scientific chart style: the trend with the range your readings are expected in
@@ -68,6 +69,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the Health Connect actions only reacting to a tap on their icon
 - Fixed weights with their unit and sign out of order in right-to-left languages
 - Fixed settings missing after importing a backup in which a height or weight is a whole number
+- Fixed What's new opening on a new install
 
 ### API Changes Warning ⚠️:
 - Backups now hold your measurements and milestones too, in a new format that trale cannot read; backups of trale still import

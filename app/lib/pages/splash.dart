@@ -11,6 +11,7 @@ import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/core/system_link.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/pages/first_run_page.dart';
 import 'package:trale/pages/home.dart';
 
 /// Splash screen for trale.
@@ -23,10 +24,20 @@ class Splash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return QPSplash(
-      onInit: () => _init(context),
-      homeBuilder: (_) => const Home(),
+    return QPSplash(onInit: () => _init(context), homeBuilder: _firstPage);
+  }
+
+  Widget _firstPage(BuildContext context) {
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(
+      context,
+      listen: false,
     );
+    if (notifier.isFirstRun && MeasurementDatabase().isEmpty) {
+      return const FirstRunPage();
+    }
+    // Entries that came back with a backup of the phone answer the questions.
+    notifier.isFirstRun = false;
+    return const Home();
   }
 
   Future<void> _init(BuildContext context) async {

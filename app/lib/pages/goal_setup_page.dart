@@ -31,10 +31,14 @@ import 'package:trale/widget/weight_texts.dart';
 class GoalSetupPage extends StatefulWidget {
   /// Changes the goal in use, or sets a new one if [isNew]. The diary needs an
   /// entry.
-  const GoalSetupPage({required this.isNew, super.key});
+  const GoalSetupPage({required this.isNew, this.firstGoal, super.key});
 
   /// Whether the goal in use, if there is one, does not count any more.
   final bool isNew;
+
+  /// What the user wants to do, if they said so in the first run, which goes on
+  /// once the goal is saved.
+  final WeightGoal? firstGoal;
 
   @override
   State<GoalSetupPage> createState() => _GoalSetupPageState();
@@ -51,7 +55,9 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
   /// The trend in kg, which every goal is judged by.
   late final double _trend = TodaySummary.of(_notifier, today: _today).weight!;
 
-  late WeightGoal _goal = widget.isNew ? WeightGoal.lose : _notifier.weightGoal;
+  late WeightGoal _goal =
+      widget.firstGoal ??
+      (widget.isNew ? WeightGoal.lose : _notifier.weightGoal);
 
   /// The target in kg, exactly the stored one until it is changed.
   late double _target = widget.isNew
@@ -115,7 +121,9 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
           : null,
       step: _goal == WeightGoal.maintain ? null : _milestoneStep,
     );
-    if (widget.isNew) {
+    if (widget.firstGoal != null) {
+      Navigator.of(context).pop(true);
+    } else if (widget.isNew) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(builder: (_) => const GoalPage()),
       );

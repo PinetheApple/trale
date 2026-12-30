@@ -63,6 +63,9 @@ class Preferences extends QPPreferences {
   // Trale-specific default values
   // ---------------------------------------------------------------------------
 
+  /// Default for isFirstRun: only a new install asks its questions.
+  final bool defaultIsFirstRun = false;
+
   /// Default for userName.
   final String defaultUserName = '';
 
@@ -103,7 +106,7 @@ class Preferences extends QPPreferences {
   final bool defaultStatsUseInterpolation = true;
 
   /// Default user weight in kg.
-  final double defaultUserWeight = 70;
+  final double defaultUserWeight = 75;
 
   /// Default user height in m.
   final double? defaultUserHeight = null;
@@ -226,12 +229,21 @@ class Preferences extends QPPreferences {
   @override
   void loadDefaultSettings({bool override = false}) {
     final bool paletteMissing = !prefs.containsKey('qp_theme');
+    final bool showChangelogMissing = !prefs.containsKey('qp_showChangelog');
     // Apply all QP-owned defaults first.
     super.loadDefaultSettings(override: override);
 
     // Trale-specific defaults.
     if (override || paletteMissing) {
       palette = defaultPalette;
+    }
+    if (override || showChangelogMissing) {
+      // Quantumphysique shows it from the start; there is no news before an
+      // update.
+      showChangelog = false;
+    }
+    if (override || !prefs.containsKey('isFirstRun')) {
+      isFirstRun = defaultIsFirstRun;
     }
     if (override || !prefs.containsKey('unit')) {
       unit = defaultUnit;

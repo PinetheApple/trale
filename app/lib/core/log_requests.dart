@@ -75,4 +75,7 @@ class LogRequests {
 
   /// Keeps requests again, as the home page is gone.
   void unregisterHandler() => _handler = null;
+
+  /// Drops a request the first run has answered.
+  void clear() => _pending = null;
 }

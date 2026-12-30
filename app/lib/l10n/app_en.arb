@@ -3627,5 +3627,83 @@
     "tapToShow": "Tap to show",
     "@tapToShow": {
         "description": "On a widget whose numbers are hidden"
+    },
+    "firstRunStep": "{step} of {count}",
+    "@firstRunStep": {
+        "description": "Position in the questions of the first run",
+        "placeholders": {
+            "step": {
+                "type": "int",
+                "example": "1"
+            },
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "firstRunWeight": "What do you weigh today?",
+    "@firstRunWeight": {
+        "description": "First question of the first run"
+    },
+    "firstRunWeightHint": "A rough number is fine.",
+    "@firstRunWeightHint": {
+        "description": "Below the question for the first weight"
+    },
+    "firstRunPrivacy": "Your data stays on this phone. No account, no ads, no tracking.",
+    "@firstRunPrivacy": {
+        "description": "Below the first weight"
+    },
+    "saveFirstWeight": "Save my first weight",
+    "@saveFirstWeight": {
+        "description": "Button of the first run"
+    },
+    "restoreBackup": "Restore a backup",
+    "@restoreBackup": {
+        "description": "Button of the first run that imports a file"
+    },
+    "firstRunGoal": "Do you have something in mind?",
+    "@firstRunGoal": {
+        "description": "Second question of the first run, about a goal"
+    },
+    "firstRunGoalHint": "You can change this whenever you like.",
+    "@firstRunGoalHint": {
+        "description": "Below the question for a goal"
+    },
+    "loseWeightChoice": "Lose weight",
+    "@loseWeightChoice": {
+        "description": "Answer to the question for a goal"
+    },
+    "holdWeightChoice": "Hold steady",
+    "@holdWeightChoice": {
+        "description": "Answer to the question for a goal"
+    },
+    "gainWeightChoice": "Gain weight",
+    "@gainWeightChoice": {
+        "description": "Answer to the question for a goal"
+    },
+    "justKeepTrack": "Just keep track",
+    "@justKeepTrack": {
+        "description": "Answer to the question for a goal: none"
+    },
+    "firstRunReminder": "When should pine-trale remind you?",
+    "@firstRunReminder": {
+        "description": "Third question of the first run"
+    },
+    "firstRunReminderHint": "Weighing in at the same time makes the trend steadier. A few days a week is enough.",
+    "@firstRunReminderHint": {
+        "description": "Below the question for a reminder"
+    },
+    "remindMe": "Remind me",
+    "@remindMe": {
+        "description": "Button of the first run that turns the reminder on"
+    },
+    "noReminders": "No reminders",
+    "@noReminders": {
+        "description": "Button of the first run that goes on without a reminder"
+    },
+    "goBack": "Back",
+    "@goBack": {
+        "description": "Button of the first run to the question before"
     }
 }

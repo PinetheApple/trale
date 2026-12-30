@@ -850,5 +850,22 @@
     "widgets": "Widgets",
     "hideWidgetNumbers": "Zahlen ausblenden",
     "hideWidgetNumbersHint": "Tippe auf ein Widget, um sie kurz zu sehen",
-    "tapToShow": "Tippen zum Zeigen"
+    "tapToShow": "Tippen zum Zeigen",
+    "firstRunStep": "{step} von {count}",
+    "firstRunWeight": "Was wiegst du heute?",
+    "firstRunWeightHint": "Ungefähr reicht.",
+    "firstRunPrivacy": "Deine Daten bleiben auf diesem Telefon. Kein Konto, keine Werbung, kein Tracking.",
+    "saveFirstWeight": "Mein erstes Gewicht speichern",
+    "restoreBackup": "Backup wiederherstellen",
+    "firstRunGoal": "Hast du etwas vor?",
+    "firstRunGoalHint": "Du kannst das jederzeit ändern.",
+    "loseWeightChoice": "Abnehmen",
+    "holdWeightChoice": "Gewicht halten",
+    "gainWeightChoice": "Zunehmen",
+    "justKeepTrack": "Nur im Blick behalten",
+    "firstRunReminder": "Wann soll pine-trale dich erinnern?",
+    "firstRunReminderHint": "Immer zur gleichen Zeit gewogen, wird der Trend ruhiger. Ein paar Tage pro Woche reichen.",
+    "remindMe": "Erinnere mich",
+    "noReminders": "Keine Erinnerungen",
+    "goBack": "Zurück"
 }
