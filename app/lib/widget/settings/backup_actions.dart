@@ -11,9 +11,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:trale/core/backup.dart';
 import 'package:trale/core/import_file.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/user_data.dart';
-import 'package:trale/pages/settings_reminder.dart';
 import 'package:trale/widget/app_message.dart';
 
 const String _fileExtension = 'json';

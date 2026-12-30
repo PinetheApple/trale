@@ -4,7 +4,7 @@ import 'package:quantumphysique/quantumphysique.dart'
     show QPNotificationService, QPReminderStateExtension;
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/l10n_extension.dart';
-import 'package:trale/core/reminders.dart';
+import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_message.dart';
@@ -14,13 +14,7 @@ import 'package:trale/widget/choice_rows.dart';
 import 'package:trale/widget/list_rows.dart';
 import 'package:trale/widget/settings/day_boxes.dart';
 
-/// Arms the reminders as the settings say, in the language of [l10n].
-Future<void> applyReminders(AppLocalizations l10n) => rescheduleWeightReminders(
-  title: l10n.reminderNotificationTitle,
-  body: l10n.reminderNotificationBody,
-);
-
-/// Settings of the reminders to log a weight.
+/// Settings of the reminders to weigh in and to measure.
 class ReminderSettingsPage extends StatelessWidget {
   /// Creates the page.
   const ReminderSettingsPage({super.key});
@@ -29,6 +23,8 @@ class ReminderSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final int weeks = notifier.measureReminderWeeks;
+    final bool hasReminder = notifier.reminderEnabled || weeks > 0;
     return AppPage(
       title: l10n.reminders,
       children: <Widget>[
@@ -48,18 +44,26 @@ class ReminderSettingsPage extends StatelessWidget {
           ),
           if (notifier.reminderDays.isEmpty) GroupNote(l10n.reminderNoDays),
           const SizedBox(height: AppLayout.spaceSm),
-          RowGroup(
-            children: <Widget>[
+        ],
+        RowGroup(
+          children: <Widget>[
+            if (hasReminder)
               AppListRow(
                 title: l10n.time,
                 value: notifier.reminderTime.format(context),
                 onTap: () => _chooseTime(context),
                 showChevron: true,
               ),
-              _pauseRow(context, notifier),
-            ],
-          ),
-        ],
+            AppListRow(
+              title: l10n.remindMeToMeasure,
+              subtitle: weeks == 0 ? null : l10n.measureReminderHint,
+              value: _intervalName(l10n, weeks),
+              onTap: () => _chooseInterval(context),
+              showChevron: true,
+            ),
+            if (hasReminder) _pauseRow(context, notifier),
+          ],
+        ),
         GroupNote(l10n.reminderOnlyWithoutEntry),
       ],
     );
@@ -72,14 +76,9 @@ class ReminderSettingsPage extends StatelessWidget {
       listen: false,
     );
     if (value) {
-      final QPNotificationService service = QPNotificationService();
-      if (!await service.requestPermission()) {
-        if (context.mounted) {
-          showAppMessage(context, text: l10n.reminderNotAllowed);
-        }
+      if (!await _allow(context)) {
         return;
       }
-      await service.requestExactAlarmPermission();
       if (notifier.reminderDays.isEmpty) {
         notifier.reminderDays = <int>[
           for (int day = DateTime.monday; day <= DateTime.sunday; day++) day,
@@ -87,6 +86,48 @@ class ReminderSettingsPage extends StatelessWidget {
       }
     }
     notifier.reminderEnabled = value;
+    await applyReminders(l10n);
+  }
+
+  /// Asks to be allowed to notify, and says so if that is refused.
+  Future<bool> _allow(BuildContext context) async {
+    final QPNotificationService service = QPNotificationService();
+    if (!await service.requestPermission()) {
+      if (context.mounted) {
+        showAppMessage(context, text: context.l10n.reminderNotAllowed);
+      }
+      return false;
+    }
+    await service.requestExactAlarmPermission();
+    return true;
+  }
+
+  /// Weeks between two reminders to measure to choose from: none is closer
+  /// than two, as a body changes slowly.
+  static const List<int> _intervals = <int>[0, 2, 4, 8, 12];
+
+  String _intervalName(AppLocalizations l10n, int weeks) =>
+      weeks == 0 ? l10n.valueOff : l10n.everyWeeks(count: weeks);
+
+  Future<void> _chooseInterval(BuildContext context) async {
+    final AppLocalizations l10n = context.l10n;
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(
+      context,
+      listen: false,
+    );
+    final int? weeks = await showChoiceSheet<int>(
+      context,
+      title: l10n.remindMeToMeasure,
+      options: _intervals,
+      selected: notifier.measureReminderWeeks,
+      labelOf: (int weeks) => _intervalName(l10n, weeks),
+    );
+    if (weeks == null ||
+        !context.mounted ||
+        (weeks > 0 && !await _allow(context))) {
+      return;
+    }
+    notifier.measureReminderWeeks = weeks;
     await applyReminders(l10n);
   }
 

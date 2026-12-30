@@ -828,5 +828,10 @@
     "milestoneCount": "{count, plural, one{{count} Meilenstein} other{{count} Meilensteine}}",
     "deleteSettingsText": "Das löscht alle Einstellungen von diesem Telefon. Das lässt sich nicht rückgängig machen.",
     "importUnknown": "{file} stammt aus einer Version, die diese App nicht kennt",
-    "importUnknownHint": "Aktualisiere die App und importiere die Datei noch einmal. Es wurde nichts geändert."
+    "importUnknownHint": "Aktualisiere die App und importiere die Datei noch einmal. Es wurde nichts geändert.",
+    "remindMeToMeasure": "Ans Messen erinnern",
+    "everyWeeks": "{count, plural, one{Jede Woche} other{Alle {count} Wochen}}",
+    "measureReminderHint": "Gezählt ab deinem letzten Messwert",
+    "measureNotificationTitle": "Zeit zum Messen",
+    "measureNotificationBody": "Deine letzten Messwerte sind eine Weile her."
 }

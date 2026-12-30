@@ -19,6 +19,21 @@ extension ReminderPrefsExtension on Preferences {
   set remindersPausedUntil(DateTime? day) =>
       prefs.setString('remindersPausedUntil', day?.toIso8601String() ?? '');
 
+  /// Weeks from one reminder to measure to the next, 0 without any.
+  int get measureReminderWeeks => prefs.getInt('measureReminderWeeks')!;
+
+  /// Sets the weeks from one reminder to measure to the next.
+  set measureReminderWeeks(int weeks) =>
+      prefs.setInt('measureReminderWeeks', weeks);
+
+  /// The day the reminder to measure was turned on, null while it is off.
+  DateTime? get measureReminderSince =>
+      DateTime.tryParse(prefs.getString('measureReminderSince')!);
+
+  /// Sets the day the reminder to measure was turned on.
+  set measureReminderSince(DateTime? day) =>
+      prefs.setString('measureReminderSince', day?.toIso8601String() ?? '');
+
   /// Whether the reminder ids of pre-registry builds have been cancelled.
   bool get legacyReminderIdsCleared =>
       prefs.getBool('legacyReminderIdsCleared') ?? false;

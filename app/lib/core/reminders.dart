@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 
+import 'package:trale/core/body_database.dart';
+import 'package:trale/core/date_words.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/widget/log/log_overlay.dart';
+import 'package:trale/widget/log/log_sheet.dart';
 
 /// Named route that opens the log sheet over the running app.
 const String addWeightRoute = '/addWeight';
@@ -20,6 +23,87 @@ const QPNotificationChannel weightReminderChannel = QPNotificationChannel(
   name: 'Weight reminder',
   description: 'Reminders to log your weight',
 );
+
+/// Named route that opens the log sheet with the measurements.
+const String logMeasurementsRoute = '/logMeasurements';
+
+/// Tag every reminder to measure is registered under.
+const String measureReminderTag = 'measure';
+
+/// Channel the reminders to measure are posted on.
+const QPNotificationChannel measureReminderChannel = QPNotificationChannel(
+  id: 'trale_measure_reminder',
+  name: 'Measurement reminder',
+  description: 'Reminders to measure your body',
+);
+
+/// Arms the next reminders to measure from the stored settings, counted from
+/// the last measurement.
+///
+/// A reminder repeats weekly at most, so single ones stand in for the series
+/// until the app opens again.
+Future<void> rescheduleMeasureReminders({
+  required String title,
+  required String body,
+}) async {
+  final Preferences prefs = Preferences();
+  await prefs.loaded;
+  final DateTime? since = prefs.measureReminderSince;
+  final DateTime? last = BodyDatabase().records.firstOrNull?.day;
+  final DateTime now = DateTime.now();
+  final DateTime? pausedUntil = prefs.remindersPausedUntil;
+  await QPReminderRegistry().rearm(measureReminderTag, <QPReminderRequest>[
+    if (prefs.measureReminderWeeks > 0 && since != null)
+      for (final (int index, DateTime at) in measureReminderTimes(
+        last: last == null || daysBetween(since, last) < 0 ? since : last,
+        weeks: prefs.measureReminderWeeks,
+        time: TimeOfDay(hour: prefs.reminderHour, minute: prefs.reminderMinute),
+        now: now,
+        pausedUntil: pausedUntil,
+      ).indexed)
+        QPReminderRequest(
+          tag: '$measureReminderTag:$index',
+          title: title,
+          body: body,
+          scheduledFor: at,
+          channel: measureReminderChannel,
+          repeat: QPReminderRepeat.once,
+          route: logMeasurementsRoute,
+        ),
+  ]);
+}
+
+/// Reminders to measure armed ahead.
+const int _measureRemindersAhead = 4;
+
+/// When to remind next: every so many [weeks] after the day of [last], and
+/// once a pause ends if one of these falls into it.
+List<DateTime> measureReminderTimes({
+  required DateTime last,
+  required int weeks,
+  required TimeOfDay time,
+  required DateTime now,
+  DateTime? pausedUntil,
+}) {
+  DateTime at(DateTime day, int weeksLater) => DateTime(
+    day.year,
+    day.month,
+    day.day + weeksLater * DateTime.daysPerWeek,
+    time.hour,
+    time.minute,
+  );
+  int next = weeks;
+  while (!at(last, next).isAfter(now)) {
+    next += weeks;
+  }
+  final DateTime first = at(last, next);
+  final DateTime start = pausedUntil != null && pausedUntil.isAfter(first)
+      ? at(pausedUntil, 0)
+      : first;
+  return <DateTime>[
+    for (int i = 0; i < _measureRemindersAhead; i++) at(start, i * weeks),
+  ];
+}
 
 /// Re-arms the weekly weight reminders from the stored settings.
 ///
@@ -115,10 +199,15 @@ Future<void> skipTodaysWeightReminder() async {
 
 /// Serves the routes a tapped reminder opens.
 ///
-/// [addWeightRoute] is transparent so the sheet appears over the screen the
-/// user was last on instead of over a blank page.
+/// They are transparent so the sheet appears over the screen the user was last
+/// on instead of over a blank page.
 Route<void>? buildReminderRoute(RouteSettings settings) {
-  if (settings.name != addWeightRoute) {
+  final LogSide? side = switch (settings.name) {
+    addWeightRoute => LogSide.weight,
+    logMeasurementsRoute => LogSide.measurements,
+    _ => null,
+  };
+  if (side == null) {
     return null;
   }
   return PageRouteBuilder<void>(
@@ -131,6 +220,6 @@ Route<void>? buildReminderRoute(RouteSettings settings) {
           BuildContext context,
           Animation<double> animation,
           Animation<double> secondaryAnimation,
-        ) => const LogOverlay(),
+        ) => LogOverlay(side: side),
   );
 }

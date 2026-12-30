@@ -3505,5 +3505,31 @@
     "importUnknownHint": "Update the app and import the file again. Nothing was changed.",
     "@importUnknownHint": {
         "description": "What to do about a backup with an unknown format"
+    },
+    "remindMeToMeasure": "Remind me to measure",
+    "@remindMeToMeasure": {
+        "description": "Row of the reminder to log body measurements"
+    },
+    "everyWeeks": "{count, plural, one{Every week} other{Every {count} weeks}}",
+    "@everyWeeks": {
+        "description": "How often a reminder comes",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "measureReminderHint": "Counted from your last measurement",
+    "@measureReminderHint": {
+        "description": "Below the interval of the reminder to measure"
+    },
+    "measureNotificationTitle": "Time to measure",
+    "@measureNotificationTitle": {
+        "description": "Title of the notification that reminds to measure"
+    },
+    "measureNotificationBody": "Your last body measurements are a while ago.",
+    "@measureNotificationBody": {
+        "description": "Text of the notification that reminds to measure; without numbers"
     }
 }

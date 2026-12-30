@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -115,5 +116,33 @@ void main() {
     await reschedule();
 
     expect(service.cancelled, isEmpty);
+  });
+
+  test('reminds to measure in steps from the last measurement', () {
+    List<DateTime> times({required DateTime now, DateTime? pausedUntil}) =>
+        measureReminderTimes(
+          last: DateTime.utc(2026, 12, 12),
+          weeks: 2,
+          time: const TimeOfDay(hour: 7, minute: 0),
+          now: now,
+          pausedUntil: pausedUntil,
+        );
+
+    expect(times(now: DateTime(2026, 12, 14)).take(2), <DateTime>[
+      DateTime(2026, 12, 26, 7),
+      DateTime(2027, 1, 9, 7),
+    ]);
+    // Without a measurement since, the next step counts.
+    expect(
+      times(now: DateTime(2026, 12, 26, 8)).first,
+      DateTime(2027, 1, 9, 7),
+    );
+    expect(
+      times(
+        now: DateTime(2026, 12, 14),
+        pausedUntil: DateTime(2026, 12, 28),
+      ).take(2),
+      <DateTime>[DateTime(2026, 12, 28, 7), DateTime(2027, 1, 11, 7)],
+    );
   });
 }

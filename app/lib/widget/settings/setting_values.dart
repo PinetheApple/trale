@@ -83,11 +83,15 @@ class SettingValues {
   }
 
   String _reminders() {
-    if (!notifier.reminderEnabled) {
+    final int weeks = notifier.measureReminderWeeks;
+    if (!notifier.reminderEnabled && weeks == 0) {
       return l10n.valueOff;
     }
     if (notifier.remindersPausedUntil case final DateTime day) {
       return l10n.pausedUntil(day: DateWords.of(context).day(day));
+    }
+    if (!notifier.reminderEnabled) {
+      return l10n.everyWeeks(count: weeks);
     }
     return l10n.reminderSummary(
       count: notifier.reminderDays.length,

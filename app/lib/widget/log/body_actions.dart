@@ -7,6 +7,7 @@ import 'package:trale/core/body_database.dart';
 import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/date_words.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/body/body_texts.dart';
@@ -74,13 +75,16 @@ Future<bool> _replace(
     showFailure(context);
     return false;
   }
+  final AppLocalizations l10n = context.l10n;
+  updateMeasureReminders(l10n);
   showAppMessage(
     context,
     text: text,
-    actionLabel: context.l10n.undo,
+    actionLabel: l10n.undo,
     onAction: () async {
-      if (!await BodyDatabase().replace(before: after, after: before) &&
-          context.mounted) {
+      if (await BodyDatabase().replace(before: after, after: before)) {
+        await updateMeasureReminders(l10n);
+      } else if (context.mounted) {
         showFailure(context);
       }
     },

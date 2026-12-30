@@ -180,6 +180,12 @@ class Preferences extends QPPreferences {
   /// Default for remindersPausedUntil.
   final DateTime? defaultRemindersPausedUntil = null;
 
+  /// Default for measureReminderWeeks: no reminder to measure.
+  final int defaultMeasureReminderWeeks = 0;
+
+  /// Default for measureReminderSince.
+  final DateTime? defaultMeasureReminderSince = null;
+
   /// Default for healthConnectSyncedAt.
   final DateTime? defaultHealthConnectSyncedAt = null;
 
@@ -341,6 +347,12 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('remindersPausedUntil')) {
       remindersPausedUntil = defaultRemindersPausedUntil;
+    }
+    if (override || !prefs.containsKey('measureReminderWeeks')) {
+      measureReminderWeeks = defaultMeasureReminderWeeks;
+    }
+    if (override || !prefs.containsKey('measureReminderSince')) {
+      measureReminderSince = defaultMeasureReminderSince;
     }
     if (override || !prefs.containsKey('healthConnectSyncedAt')) {
       healthConnectSyncedAt = defaultHealthConnectSyncedAt;
