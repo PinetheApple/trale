@@ -91,9 +91,6 @@ class Measurement {
     12, // use 1h offset to ignore jumps
   ).millisecondsSinceEpoch;
 
-  /// return date in milliseconds
-  int get dateInMs => date.millisecondsSinceEpoch;
-
   /// Entry of the backup file.
   ///
   /// The date is truncated to millisecond precision so that backups always

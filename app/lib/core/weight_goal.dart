@@ -1,9 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:trale/core/constants.dart';
-import 'package:trale/l10n-gen/app_localizations.dart';
 
 /// What the user wants their weight to do relative to the target weight.
 enum WeightGoal {
@@ -19,33 +17,6 @@ enum WeightGoal {
 
 /// Extend [WeightGoal].
 extension WeightGoalExtension on WeightGoal {
-  /// get international name
-  String nameLong(BuildContext context) => <WeightGoal, String>{
-    WeightGoal.lose: AppLocalizations.of(context)!.looseWeight,
-    WeightGoal.maintain: AppLocalizations.of(context)!.maintainWeight,
-    WeightGoal.gain: AppLocalizations.of(context)!.gainWeight,
-  }[this]!;
-
-  /// Duotone icon of the goal.
-  IconData get icon => <WeightGoal, IconData>{
-    WeightGoal.lose: PhosphorIconsDuotone.trendDown,
-    WeightGoal.maintain: PhosphorIconsDuotone.arrowsInLineVertical,
-    WeightGoal.gain: PhosphorIconsDuotone.trendUp,
-  }[this]!;
-
-  /// Icon of the goal in the goal selector, filled when [active].
-  IconData selectorIcon({required bool active}) => <WeightGoal, IconData>{
-    WeightGoal.lose: active
-        ? PhosphorIconsFill.trendDown
-        : PhosphorIconsRegular.trendDown,
-    WeightGoal.maintain: active
-        ? PhosphorIconsFill.arrowsInLineVertical
-        : PhosphorIconsRegular.arrowsInLineVertical,
-    WeightGoal.gain: active
-        ? PhosphorIconsFill.trendUp
-        : PhosphorIconsRegular.trendUp,
-  }[this]!;
-
   /// Weights [kg] that count as on target for [target].
   TargetRange range(double target) => <WeightGoal, TargetRange>{
     WeightGoal.lose: TargetRange(double.negativeInfinity, target),

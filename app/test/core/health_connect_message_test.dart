@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trale/core/health_connect_messages.dart';
+import 'package:trale/core/health_connect_result.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/l10n-gen/app_localizations.dart';
 

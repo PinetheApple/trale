@@ -1,12 +1,4 @@
 {
-    "achievements": "Assoliments",
-    "@achievements": {
-        "description": "achievements"
-    },
-    "experimentalFeatures": "Funcions experimentals",
-    "@experimentalFeatures": {
-        "description": "Label for experimental features section"
-    },
     "looseWeight": "Perdre pes",
     "@looseWeight": {
         "description": "Lose weight switch label (label name loose is a typo!)."
@@ -15,15 +7,7 @@
     "@gainWeight": {
         "description": "Gain weight switch label."
     },
-    "looseWeightSubtitle": "Canviar mode: perdre / guanyar pes.",
-    "@looseWeightSubtitle": {
-        "description": "Switching between losing or gaining weight."
-    },
     "days": "dies",
-    "dayUnit": "{count, plural, one{dia} other{dies}}",
-    "weekUnit": "{count, plural, one{setmana} other{setmanes}}",
-    "monthUnit": "{count, plural, one{mes} other{mesos}}",
-    "yearUnit": "{count, plural, one{any} other{anys}}",
     "week": "setmana",
     "month": "mes",
     "year": "any",
@@ -55,17 +39,9 @@
     "@backupReminderButton": {
         "description": "Back up now"
     },
-    "backupSuccess": "la còpia de seguretat s'ha exportat satisfactòriament",
-    "@backupSuccess": {
-        "description": "Back successfully exported"
-    },
     "backupInterval": "interval de còpia de seguretat",
     "@backupInterval": {
         "description": "Frequency of backup interval"
-    },
-    "lastBackup": "última còpia de seguretat",
-    "@lastBackup": {
-        "description": "Time of last backup"
     },
     "nextBackup": "pròxima còpia de seguretat",
     "@nextBackup": {
@@ -100,10 +76,6 @@
     "@userSettings": {
         "description": "Settings to customize user experience"
     },
-    "dangerzone": "Opcions irreversibles",
-    "@dangerzone": {
-        "description": "Settings which cannot be undone."
-    },
     "settings": "Preferències",
     "@settings": {
         "description": "Name of settings menu"
@@ -115,10 +87,6 @@
     "about": "Quant a",
     "@about": {
         "description": "Name of about menu section"
-    },
-    "defaultLang": "Predeterminat del sistema",
-    "@defaultLang": {
-        "description": "System default language."
     },
     "language": "Llengua",
     "@language": {
@@ -132,65 +100,13 @@
     "@translate": {
         "description": "translate {trale}"
     },
-    "translateSubtitle": "Ajuda a traduir l'aplicació",
-    "@translateSubtitle": {
-        "description": "translate subtitle"
-    },
     "export": "Exporta totes les mesures",
     "@export": {
         "description": "Export all measurements"
     },
-    "exportSubtitle": "Això fa accessibles totes les mesures a qualsevol aplicació.",
-    "@exportSubtitle": {
-        "description": "This exposes all measurements to all apps."
-    },
     "healthConnect": "Health Connect",
     "@healthConnect": {
         "description": "Title of the Health Connect page and tile"
-    },
-    "healthConnectSubtitle": "Sincronitza les mesures amb Health Connect",
-    "@healthConnectSubtitle": {
-        "description": "Subtitle of the Health Connect settings option"
-    },
-    "healthConnectWarningTitle": "Avís de privadesa",
-    "@healthConnectWarningTitle": {
-        "description": "Title of the privacy advisory card"
-    },
-    "healthConnectWarningText": "Si actives Health Connect, permets que altres aplicacions autoritzades del teu dispositiu accedeixin a les teves dades de pes. Comprova aquestes aplicacions abans d'activar el paràmetre.",
-    "@healthConnectWarningText": {
-        "description": "Text warning the user about privacy implications of sharing data with Health Connect"
-    },
-    "healthConnectEnable": "Activa Health Connect",
-    "@healthConnectEnable": {
-        "description": "Label for the master toggle to enable/disable Health Connect integration"
-    },
-    "healthConnectImport": "Importa dades de pes",
-    "@healthConnectImport": {
-        "description": "Label for importing weight data from Health Connect"
-    },
-    "healthConnectImportDesc": "Importa automàticament els registres de pes de Health Connect",
-    "@healthConnectImportDesc": {
-        "description": "Description for the import toggle"
-    },
-    "healthConnectExport": "Exporta dades de pes",
-    "@healthConnectExport": {
-        "description": "Label for exporting weight data to Health Connect"
-    },
-    "healthConnectExportDesc": "Escriu automàticament els pesos registrats a pine-trale a Health Connect",
-    "@healthConnectExportDesc": {
-        "description": "Description for the export toggle"
-    },
-    "healthConnectSyncNow": "Sincronitza ara",
-    "@healthConnectSyncNow": {
-        "description": "Label for manual sync trigger button"
-    },
-    "healthConnectImportHistory": "Importa tot l'historial",
-    "@healthConnectImportHistory": {
-        "description": "Label for button to import all historical measurements"
-    },
-    "healthConnectExportHistory": "Exporta tot l'historial",
-    "@healthConnectExportHistory": {
-        "description": "Label for button to export all historical measurements"
     },
     "healthConnectNotAvailable": "Health Connect no és compatible o no és instal·lat en aquest dispositiu.",
     "@healthConnectNotAvailable": {
@@ -226,16 +142,7 @@
             }
         }
     },
-    "healthConnectSyncError": "No s'ha pogut sincronitzar amb Health Connect.",
-    "@healthConnectSyncError": {
-        "description": "Error message shown when synchronization fails"
-    },
-    "healthConnectPermissionsRequired": "Es requereixen permisos per a la sincronització. Si us plau, activa'ls.",
     "today": "Avui",
-    "weightForecast": "Previsió",
-    "@weightForecast": {
-        "description": "Header for the weight forecast card (today, +1 week, +1 month)"
-    },
     "all": "tot",
     "@all": {
         "description": "Stats range: use all data"
@@ -252,14 +159,6 @@
     "@custom": {
         "description": "Stats range: user-selected date range"
     },
-    "allTimeStats": "Estadístiques de tot el temps",
-    "@allTimeStats": {
-        "description": "Header for all-time statistics section"
-    },
-    "exportDialog": "Exportaràs tots els mesuratges a un emmagatzematge exterior. Caldran permisos d'escriptura.",
-    "@exportDialog": {
-        "description": "This will export all measurements to the external storage. Writing permissions are needed."
-    },
     "open": "Obrir",
     "@open": {
         "description": "Open (file)."
@@ -272,18 +171,6 @@
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "Importa les mesures des d'una còpia de seguretat en un arxiu .txt o .csv.",
-    "@importSubtitle": {
-        "description": "Import measurements from txt backup or .csv file."
-    },
-    "amoled": "Tornar",
-    "@amoled": {
-        "description": "AMOLED"
-    },
-    "amoledSubtitle": "Canvia el color de fons a true black per a mode obscur.",
-    "@amoledSubtitle": {
-        "description": "Change background color to true black for dark mode."
-    },
     "reset": "Restableix l'aplicació",
     "@reset": {
         "description": "Factory reset app."
@@ -292,51 +179,9 @@
     "@factoryReset": {
         "description": "Factory reset app."
     },
-    "factoryResetSubtitle": "Restableix totes les preferències i esborra totes les mesures.",
-    "@factoryResetSubtitle": {
-        "description": "Reset all settings and delete all measurements."
-    },
-    "importingAbort": "Importació interrompuda.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
-    "importSuccess": "{count} mesures afegides",
-    "@importSuccess": {
-        "description": "Count of measurements successfully imported.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "importFileError": "No s'ha pogut llegir el fitxer seleccionat. Torna a provar o utilitza un altre fitxer.",
-    "@importFileError": {
-        "description": "Error shown when the selected file cannot be read."
-    },
-    "factoryResetDialog": "Restablir l'aplicació als valors per defecte? Això suprimirà totes les preferències i les mesures afegides. No es podrà desfer.",
-    "@factoryResetDialog": {
-        "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
-    },
     "delete": "Esborrar",
     "@delete": {
         "description": "delete"
-    },
-    "importNoMeasurements": "No s'han trobat mesures vàlides al fitxer seleccionat. Si us plau, comprova el format del fitxer.",
-    "@importNoMeasurements": {
-        "description": "Warning shown when the file was read but no valid measurements were parsed."
-    },
-    "importDialog": "Importa totes les mesures a la base de dades actual. Això no es pot desfer!",
-    "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
-    },
-    "yes": "Sí",
-    "@yes": {
-        "description": "yes"
-    },
-    "ok": "D'acord",
-    "@ok": {
-        "description": "ok"
     },
     "save": "Desa",
     "@save": {
@@ -358,14 +203,6 @@
     "@home": {
         "description": "home screen"
     },
-    "sourcecode": "Codi font",
-    "@sourcecode": {
-        "description": "source code"
-    },
-    "packages": "paquets",
-    "@packages": {
-        "description": "packages"
-    },
     "loading": "Carregant",
     "@loading": {
         "description": "loading"
@@ -378,10 +215,6 @@
     "@version": {
         "description": "version"
     },
-    "tpl": "Llicències de tercers",
-    "@tpl": {
-        "description": "third-party licences"
-    },
     "licence": "Llicència",
     "@licence": {
         "description": "licence"
@@ -390,43 +223,9 @@
     "@changelog": {
         "description": "changelog"
     },
-    "openIssue": "Obre una incidència",
-    "@openIssue": {
-        "description": "open an issue"
-    },
-    "undertpl": "© {years} per {author} sota llicència {licence}",
-    "@undertpl": {
-        "description": "String to show third-party license.",
-        "placeholders": {
-            "years": {
-                "type": "String",
-                "example": "2019"
-            },
-            "author": {
-                "type": "String",
-                "example": "Linux foundation"
-            },
-            "licence": {
-                "type": "String",
-                "example": "MIT"
-            }
-        }
-    },
     "addWeight": "Introdueix el teu pes",
     "@addWeight": {
         "description": "Enter your weight"
-    },
-    "decreaseWeight": "Disminueix el pes",
-    "@decreaseWeight": {
-        "description": "Accessibility label of the minus button below the weight ruler, which lowers the weight by one tick."
-    },
-    "increaseWeight": "Augmenta el pes",
-    "@increaseWeight": {
-        "description": "Accessibility label of the plus button below the weight ruler, which raises the weight by one tick."
-    },
-    "addHeight": "Introdueix la teva alçada",
-    "@addHeight": {
-        "description": "Enter your height"
     },
     "height": "alçada",
     "@height": {
@@ -439,14 +238,6 @@
     "interpolation": "interpolació",
     "@interpolation": {
         "description": "interpolation"
-    },
-    "showUserData": "mostra les meves dades",
-    "@showUserData": {
-        "description": "Toggle label to show user's own data in the interpolation preview"
-    },
-    "personalization": "personalització",
-    "@personalization": {
-        "description": "personalization"
     },
     "strength": "intensitat",
     "@strength": {
@@ -468,74 +259,16 @@
     "@strong": {
         "description": "strong interpolation"
     },
-    "welcome": "Hola",
-    "@welcome": {
-        "description": "welcome"
-    },
-    "onBoarding1": "Aquesta senzilla aplicació amb disseny 'Material You' t'ajuda a arribar al teu pes ideal! Tant si vols guanyar pes com perdre'n o simplement mantenir-lo, les prediccions de pes fiables i les estadístiques versàtils t'ajudaran a no perdre el rumb.\n\nUneix-te avui a la nostra comunitat i fes el seguiment del teu pes.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
-    "@onBoarding1": {
-        "description": "Text of 1st onBoarding screen."
-    },
-    "onBoarding2": "Tria un dels sis temes per personalitzar l'aplicació. Quin expressa millor el teu estat d'ànim?",
-    "@onBoarding2": {
-        "description": "Text of 2nd onBoarding screen."
-    },
-    "profileAndTarget": "Perfil i objectiu",
-    "@profileAndTarget": {
-        "description": "Title of the settings page for the name, the height and the target weight"
-    },
-    "profileAndTargetSubtitle": "Nom, alçada i pes objectiu",
-    "@profileAndTargetSubtitle": {
-        "description": "Subtitle of the profile and target settings"
-    },
     "trendAndChart": "Tendència i gràfic",
     "@trendAndChart": {
         "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
-    },
-    "trendAndChartSubtitle": "Suavització i estil del gràfic",
-    "@trendAndChartSubtitle": {
-        "description": "Subtitle of the trend and chart settings"
-    },
-    "unitsAndDates": "Unitats i dates",
-    "@unitsAndDates": {
-        "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Unitats i format de la data",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
-    },
-    "statsBasisHint": "Les estadístiques es basen en {sourceName}. Ho pots canviar a les preferències, a «{page}».",
-    "@statsBasisHint": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            },
-            "page": {
-                "type": "String",
-                "example": "Trend & chart"
-            }
-        }
     },
     "animatedMeasurements": "Mesures animades",
     "@animatedMeasurements": {
         "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
     },
-    "animatedMeasurementsSubtitle": "Fes el gràfic una mica més divertit.",
-    "@animatedMeasurementsSubtitle": {
-        "description": "Subtitle of the animated measurements setting"
-    },
     "expressiveShapes": "Formes expressives",
     "@expressiveShapes": {
         "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
-    },
-    "expressiveShapesSubtitle": "Formes giratòries en lloc de punts quan amplies.",
-    "@expressiveShapesSubtitle": {
-        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
-    },
-    "needsAnimatedMeasurements": "Només disponible amb les mesures animades.",
-    "@needsAnimatedMeasurements": {
-        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

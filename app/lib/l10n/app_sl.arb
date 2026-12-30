@@ -35,10 +35,6 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "defaultLang": "Sistemsko privzeto",
-    "@defaultLang": {
-        "description": "System default language."
-    },
     "language": "Jezik",
     "@language": {
         "description": "Language menu item."

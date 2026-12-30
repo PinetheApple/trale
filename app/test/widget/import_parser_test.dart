@@ -45,36 +45,6 @@ void main() {
   });
 
   // ---------------------------------------------------------------------------
-  // openScaleIndices
-  // ---------------------------------------------------------------------------
-  group('openScaleIndices', () {
-    test('detects standard OpenScales CSV header', () {
-      const String header =
-          'dateTime,weight,fat,water,muscle,bone,visceralFat,waist,caliper,'
-          'bodyCaliper,comment';
-      final List<String?> lines = <String?>[
-        header,
-        '2024-03-01 08:00,75.4,,,,,,,,,',
-      ];
-      final List<int>? indices = openScaleIndices(lines);
-      expect(indices, isNotNull);
-      expect(indices![0], 0); // dateTime at index 0
-      expect(indices[1], 1); // weight at index 1
-    });
-
-    test('detects OpenScales header with mixed case (Weight, DateTime)', () {
-      final List<String?> lines = <String?>[
-        'DateTime,Weight,Fat,Water',
-        '2024-03-01 08:00,75.4,,',
-      ];
-      final List<int>? indices = openScaleIndices(lines);
-      expect(indices, isNotNull);
-      expect(indices![0], 0);
-      expect(indices[1], 1);
-    });
-  });
-
-  // ---------------------------------------------------------------------------
   // parseMeasurementsCSV
   // ---------------------------------------------------------------------------
   group('parseMeasurementsCSV', () {
@@ -84,7 +54,6 @@ void main() {
         '2024-03-01 08:00,75.4,,,,',
         '2024-03-02 09:30,76.0,,,,',
       ];
-      // openScaleIndices would return [0, 1] for this header
       final List<Measurement> result = parseMeasurementsCSV(
         lines,
         0,

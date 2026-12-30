@@ -5,45 +5,19 @@
     "abort": "Abbrechen",
     "addWeight": "Gewicht eintragen",
     "note": "Notiz",
-    "measuredWeight": "gemessen {weight}",
     "animatedMeasurements": "Animierte Messungen",
-    "animatedMeasurementsSubtitle": "Das Diagramm etwas verspielter machen.",
     "expressiveShapes": "Expressive Formen",
-    "expressiveShapesSubtitle": "Drehende Formen statt Punkte, sobald du hineinzoomst.",
-    "enterWeightManually": "Tippen, um das Gewicht einzugeben",
-    "decreaseWeight": "Gewicht verringern",
-    "increaseWeight": "Gewicht erhöhen",
-    "addTargetWeight": "Zielgewicht hinzufügen",
-    "addUserName": "Wie sollen wir dich nennen?",
-    "amoled": "Schwarz",
-    "amoledSubtitle": "Ändere Hintegrundfarbe zu Schwarz im Nachtmodus.",
     "assets": "Assets",
     "backup": "Sicherung",
-    "dangerzone": "Gefahrenbereich",
     "date": "Datum",
-    "defaultLang": "System Sprache",
     "delete": "Löschen",
     "edit": "Bearbeiten",
     "export": "Exportiere alle Messwerte",
-    "exportDialog": "Dies wird alle Messwerte in den externen Speicher schreiben. Schreibberechtigung wird benötigt.",
-    "exportSubtitle": "Danach haben alle Apps Zugriff auf alle exportierten Messwerte.",
     "faq": "FAQ",
-    "faqtext": "Hier findest du Anworten zu den häufigsten Fragen. Falls du weitere Fragen haben solltest kannst du diese gerne in einem Github Issue an uns stellen.",
-    "faq_a1": "Wir warten die App in unserer Freizeit und versuchen, sie simpel und funktional zu halten. Wir glauben, dass zu viele Funktionen die App unhandlich machen. Falls du glaubst, dass eine Hauptfunktionalität fehlt, kannst du gerne ein Ticket auf GitHub eröffnen.",
-    "faq_a2": "Ja klar! Klick einfach das folgende Icon.",
-    "faq_a2_widget": "Zum Introscreen zurück kehren",
     "faq_a3": "Ein heulender Wolf, sitzend, sein Schwanz teilweise von den Buchstaben „t“ und „r“ verdeckt.",
-    "faq_q1": "Die Funktion X fehlt. Wann wird diese hinzugefügt?",
-    "faq_q2": "Ist es möglich zum Introscreen zurück zukehren?",
-    "faq_q3": "Was ist auf dem Appicon zu sehen?",
     "factoryReset": "Auf Werkseinstellungen Zurücksetzen",
-    "factoryResetDialog": "Setzte App auf Werkseinstellungen zurück? Dadurch werden alle Einstellungen zurück gesetzt und Messwerte unwideruflich gelöscht.",
-    "factoryResetSubtitle": "Setzte alle Einstellungen zurück und lösche alle Messwerte.",
     "home": "Start",
     "import": "Importiere Backup",
-    "importDialog": "Importiere alle Messwerte in die aktuelle Messreihe. Dies kann nicht rückgängig gemacht werden!",
-    "importSubtitle": "Messwerte aus einer Sicherung oder einer .csv-Datei importieren.",
-    "importingAbort": "Import abgebrochen.",
     "interpolation": "Interpolation",
     "language": "Sprache",
     "licence": "Lizenz",
@@ -51,131 +25,32 @@
     "medium": "Mittelstarke Interpolation",
     "measurements": "Messwerte",
     "none": "ohne",
-    "ok": "OK",
-    "onBoarding1": "Diese schlichte App im Material-You-Design hilft Dir dein Traumgewicht zu erreichen! Unabhängig davon ob Du zunehmen, abnehmen oder einfach Dein Gewicht halten willst: Zuverlässige Gewichtsprognosen und vielseitige Statistiken helfen Dir am Ball zu bleiben. \n\n Treten Sie noch heute unserer Community bei, um Ihr Gewicht zu tracken.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
-    "onBoarding2": "Wähle eines aus sechs Designs aus, um die App zu personalisieren. Welches passt am besten zu Dir?",
-    "onBoarding3": "Danke, dass Du unserer App eine Chance gibst. 🙂\n\n Wenn Dir die App gefällt, würden wir uns sehr über dein Feedback, eine Beteiligung auf Github oder einen Kaffee freuen. Im Gegenzug ersparen wir Dir lästige und datenschutzkritische Werbung.",
-    "onBoarding2Title": "Stil",
-    "onBoarding3Title": "Privatsphäre",
     "open": "Öffnen",
-    "openIssue": "Ticket eröffnen",
-    "packages": "Pakete",
     "reset": "Zurücksetzen",
     "save": "Speichern",
     "settings": "Einstellungen",
     "skip": "Überspringen",
     "soft": "schwach",
-    "sourcecode": "Quellcode",
-    "startApp": "Starten",
     "stats": "Statistik",
     "strong": "stark",
     "targetWeight": "Zielgewicht",
-    "targetWeightMotivation": "Sich ein Zielgewicht zu setzen ist sehr wichtig und ein Schritt in die richtige Richtung. Denn ein Ziel vor Augen zu haben motiviert, mehr dafür zu tun.",
-    "targetWeightShort": "Ziel",
     "theme": "Design",
     "time": "Uhrzeit",
-    "tpl": "Drittanbieterlizenz",
-    "undertpl": "© {years} von {author} unter {licence} Lizenz",
     "unit": "Einheiten",
     "user": "Nutzer Profil",
     "userSettings": "Nutzereinstellungen",
     "version": "Version",
     "weight": "Gewicht",
-    "welcome": "Willkommen",
-    "yes": "Ja",
-    "target_weight_warning": "Magersucht ist eine ernstzunehmende Erkrankung, die nicht zuletzt durch die vielen Negativbeispiele in den sozialen Medien zunehmend zu einem gesamtgesellschaftlichen Problem wird. Zur Unterstützung von Präventionsbemühungen erlauben wir keine Zielgewichte unter 50 kg / 110 lb / 7,9 st und BMIs unter 18,5.",
     "firstDay": "Erster Tag",
     "gainWeight": "Gewicht zunehmen",
     "@gainWeight": {
         "description": "Gain weight switch label."
-    },
-    "maintainWeight": "Gewicht halten",
-    "@maintainWeight": {
-        "description": "Name of the goal to keep the weight within a range around the target weight."
-    },
-    "weightGoalSubtitle": "Wähle, ob du Gewicht verlieren, halten oder zunehmen möchtest.",
-    "@weightGoalSubtitle": {
-        "description": "Subtitle of the goal selector in the target weight dialog."
-    },
-    "targetRange": "Zielbereich",
-    "@targetRange": {
-        "description": "Label of the target weight range of the maintain goal."
-    },
-    "targetRangeDaysIn": "dein Gewicht gehalten",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "schon dein Gewicht gehalten",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit}, bis du wieder bei deinem Zielgewicht bist",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "Wochen"
-            }
-        }
-    },
-    "outsideTargetRange": "nicht bei deinem Zielgewicht",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
-    "inTargetRangeShort": "im Zielbereich",
-    "@inTargetRangeShort": {
-        "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": "in",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
     },
     "backupInterval": "Sicherungsintervall",
     "@backupInterval": {
         "description": "Frequency of backup interval"
     },
     "days": "Tage",
-    "dayUnit": "{count, plural, one{Tag} other{Tage}}",
-    "@dayUnit": {
-        "description": "Unit after a number of days, e.g. '3' + 'days'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "weekUnit": "{count, plural, one{Woche} other{Wochen}}",
-    "@weekUnit": {
-        "description": "Unit after a number of weeks, e.g. '6' + 'weeks'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "monthUnit": "{count, plural, one{Monat} other{Monate}}",
-    "@monthUnit": {
-        "description": "Unit after a number of months, e.g. '4' + 'months'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "yearUnit": "{count, plural, one{Jahr} other{Jahre}}",
-    "@yearUnit": {
-        "description": "Unit after a number of years, e.g. '5' + 'years'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
     "week": "Woche",
     "change": "Veränderung",
     "@change": {
@@ -188,10 +63,6 @@
     "mean": "Mittelwert",
     "@mean": {
         "description": "The mathematical quantity (arithmetic mean)"
-    },
-    "measurementFrequency": "Messfrequenz",
-    "@measurementFrequency": {
-        "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
     },
     "month": "Monat",
     "year": "Jahr",
@@ -223,14 +94,6 @@
     "@backupReminderButton": {
         "description": "Back up now"
     },
-    "backupSuccess": "Sicherung erfolgreich exportiert",
-    "@backupSuccess": {
-        "description": "Back successfully exported"
-    },
-    "lastBackup": "Letzte Sicherung",
-    "@lastBackup": {
-        "description": "Time of last backup"
-    },
     "nextBackup": "Nächste Sicherung",
     "@nextBackup": {
         "description": "Time of last backup"
@@ -242,30 +105,6 @@
     "min": "min.",
     "@min": {
         "description": "Shorthand for minimum."
-    },
-    "targetWeightReached": "Du hast dein Zielgewicht erreicht!",
-    "@targetWeightReached": {
-        "description": "Message shown when the user reached their target weight."
-    },
-    "targetWeightReachedIn": "verbleibend bis {weight}",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
-    "maxStreak": "längste Serie",
-    "@maxStreak": {
-        "description": "The longest streak of measurements"
-    },
-    "currentStreak": "aktuelle Serie",
-    "@currentStreak": {
-        "description": "The current streak of measurements"
-    },
-    "timeSinceFirstMeasurement": "Zeit seit der ersten Messung",
-    "@timeSinceFirstMeasurement": {
-        "description": "A brief sentence describing the duration from the first measurement to the present"
-    },
-    "experimentalFeatures": "Experimentelle Funktion",
-    "@experimentalFeatures": {
-        "description": "Label for experimental features section"
     },
     "looseWeight": "Gewicht verlieren",
     "@looseWeight": {
@@ -279,14 +118,6 @@
     "@translate": {
         "description": "translate {trale}"
     },
-    "translateSubtitle": "Hilf, die Anwendung zu übersetzen",
-    "@translateSubtitle": {
-        "description": "translate subtitle"
-    },
-    "addHeight": "Größe eintragen",
-    "@addHeight": {
-        "description": "Enter your height"
-    },
     "height": "Größe",
     "@height": {
         "description": "height"
@@ -299,110 +130,14 @@
     "@name": {
         "description": "Name"
     },
-    "faq_q4": "Kann ich ein Zielgewicht unter 50 kg / 110 lb / 7,9 st eintragen?",
-    "@faq_q4": {
-        "description": "Can I enter a target weight below 50kg / 110 lb / 7.9 st?"
-    },
-    "faq_a4": "Ja; indem du deine Größe einträgst.\n\nMagersucht ist eine ernstzunehmende Erkrankung, die nicht zuletzt durch die vielen Negativbeispiele in den sozialen Medien zunehmend zu einem gesamtgesellschaftlichen Problem wird. Zur Unterstützung von Präventionsbemühungen erlauben wir keine Zielgewichte unter 50 kg / 110 lb / 7,9 st. Eintragen deiner Größe ermöglicht es uns, ein Minimalzielgewicht zu errechnen, das einem BMI von 18,5 entspricht.",
-    "@faq_a4": {
-        "description": "Yes, by providing your height.\nAnorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below 50 kg / 110 lb / 7.9 st. Entering your height allows us to calculate a minimum target weight corresponding to a BMI of 18.5."
-    },
     "schemeVariant": "Variante des Farbschemas",
     "@schemeVariant": {
         "description": "(Color) scheme variant label."
     },
-    "schemeVariantDescription": "Wähle eine Variante, wie das Farbschema ausgehend von der gewählten Farbe erstellt wird.",
-    "@schemeVariantDescription": {
-        "description": "Description for scheme variant selection."
-    },
-    "themeDescription": "Wähle eine Ausgangsfarbe für das Farbschema.",
-    "@themeDescription": {
-        "description": "Description for theme selection."
-    },
-    "additionalSettings": "Weitere Einstellungen",
-    "@additionalSettings": {
-        "description": "additional settings"
-    },
-    "highContrast": "Hoher Kontrast",
-    "@highContrast": {
-        "description": "High contrast mode label (accessibility setting)."
-    },
     "bmi": "BMI",
-    "importLongDescription": "Du kannst Messwerte importieren. Das löscht existierende Messwerte nicht und doppelte Einträge werden ignoriert. „.json“-Sicherungen und „.txt“-Dateien von trale sowie „.csv“-Dateien von OpenScales werden unterstützt. In „.csv“-Dateien müssen die Spalten als „weight“ und „datetime“ benannt sein. Andernfalls wird die erste Spalte als Zeitpunkt und die Zweite als Gewicht interpretiert. Eine „.txt“-Datei sollte eines der folgenden Formate verwenden:",
-    "@importLongDescription": {
-        "description": "Explanation of which files are supported by import."
-    },
-    "donation": "Spende",
-    "@donation": {
-        "description": "Donation title"
-    },
-    "donationSubtitle": "Unterstütze die Entwicklung von trale",
-    "@donationSubtitle": {
-        "description": "Donation subtitle"
-    },
-    "customization": "Personalisierung",
-    "@customization": {
-        "description": "Customization section title"
-    },
-    "themeSubtitle": "Farbschema festlegen",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Sprache festlegen",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Einstellungen zu Messwerten",
-    "@dataSettings": {
-        "description": "Data settings section title"
-    },
-    "importAndExport": "Importieren und Exportieren",
-    "@importAndExport": {
-        "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Speichere und Lade deine Messwerte",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
-    },
-    "aboutTheApp": "Über die Anwendung",
-    "@aboutTheApp": {
-        "description": "About the app section title"
-    },
-    "faqSubtitle": "Finde Antworten auf gängige Fragen",
-    "@faqSubtitle": {
-        "description": "FAQ settings subtitle"
-    },
-    "aboutSubtitle": "Versions- und Lizenzinformationen",
-    "@aboutSubtitle": {
-        "description": "About settings subtitle"
-    },
-    "interpolationExplanation": "Interpolation verwendet einen Gauß-Filter, um die Gewichtskurve zu glätten und einen Trend erkennbar zu machen. Ein stärkerer Filter reduziert tägliche Sprünge aber versteckt eventuell kurzweilige Änderungen. Wähle „{noneInterpol}“, um die rohen Messwerte zu sehen. Extrapolierte Werte werden dann trotzdem noch leicht geglättet.",
-    "@interpolationExplanation": {
-        "description": "Explanation text for interpolation settings",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
-    "interpolationExplanationPhysiological": "Das physiologische KI-Modell findet mit einem Kalman-Glätter den Trend hinter Deinen täglichen Schwankungen, berechnet auf Deinem Gerät. Es lernt aus Deinen Messungen, wie stark Dein Gewicht von Tag zu Tag und von Woche zu Woche schwankt. Eine höhere Stärke gleicht mehr Schwankungen aus, folgt echten Änderungen aber langsamer. Wähle „{noneInterpol}“, um Deine Messungen mit geraden Linien zu verbinden. Die Rate und die Prognose kommen dann trotzdem aus der mittleren Glättung.",
-    "@interpolationExplanationPhysiological": {
-        "description": "Explanation text for interpolation settings when the physiological AI model is on",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
     "physiologicalModel": "Physiologisches KI-Modell",
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
-    },
-    "physiologicalModelSubtitle": "Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
-    "@physiologicalModelSubtitle": {
-        "description": "Subtitle of the physiological AI model setting"
     },
     "autoStrength": "automatische Stärke",
     "@autoStrength": {
@@ -432,27 +167,6 @@
             }
         }
     },
-    "needsAnimatedMeasurements": "Nur mit animierten Messungen verfügbar.",
-    "needsPhysiologicalModel": "Nur mit dem physiologischen KI-Modell verfügbar.",
-    "@needsPhysiologicalModel": {
-        "description": "Line under a setting that is greyed out because the physiological AI model is off"
-    },
-    "needsSmoothing": "Ohne Glättung nicht verfügbar.",
-    "@needsSmoothing": {
-        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
-    },
-    "strengthIsAutomatic": "Automatisch gewählt.",
-    "@strengthIsAutomatic": {
-        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
-    },
-    "unitTitle": "Einheit",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Datumseinstellungen",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Format",
     "@format": {
         "description": "Format label"
@@ -460,26 +174,6 @@
     "defaultFormat": "Standard",
     "@defaultFormat": {
         "description": "Default format option"
-    },
-    "openIssueSubtitle": "Hilf, die Anwendung zu verbessern, indem du uns Feedback zukommen lässt.",
-    "@openIssueSubtitle": {
-        "description": "Open issue subtitle for feedback"
-    },
-    "starOnGithub": "Stern auf GitHub",
-    "@starOnGithub": {
-        "description": "Star banner title"
-    },
-    "starOnGithubSubtitle": "Unterstütze uns damit.",
-    "@starOnGithubSubtitle": {
-        "description": "Star banner subtitle"
-    },
-    "aboutDescription1": "Ein simples Gewichtstagebuch mit kurzzeitiger Extrapolation.",
-    "@aboutDescription1": {
-        "description": "About page first paragraph"
-    },
-    "aboutDescription2": "Deine Privatsphäre wird respektiert. Keine Einkommensquellen in der Anwendung und keine versendeten Protokolle. Bitte erstelle ein Ticket, falls du Probleme hast.",
-    "@aboutDescription2": {
-        "description": "About page second paragraph"
     },
     "aboutFork": "pine-trale ist ein Fork von trale, entwickelt von QuantumPhysique.",
     "@aboutFork": {
@@ -490,10 +184,6 @@
         "description": "Undo action label"
     },
     "today": "heute",
-    "weightForecast": "Vorhersage",
-    "@weightForecast": {
-        "description": "Header for the weight forecast card (today, +1 week, +1 month)"
-    },
     "all": "Gesamter Zeitraum",
     "@all": {
         "description": "Stats range: use all data"
@@ -510,31 +200,9 @@
     "@custom": {
         "description": "Stats range: user-selected date range"
     },
-    "allTimeStats": "Gesamtstatistik",
-    "@allTimeStats": {
-        "description": "Header for all-time statistics section"
-    },
     "precision": "Präzision",
     "@precision": {
         "description": "Label for unit precision setting."
-    },
-    "importSuccess": "{count} Messwerte hinzugefügt",
-    "@importSuccess": {
-        "description": "Count of measurements successfully imported.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "importFileError": "Die gewählte Datei konnte nicht gelesen werden. Bitte versuche es erneut oder wähle eine andere Datei.",
-    "@importFileError": {
-        "description": "Error shown when the selected file cannot be read."
-    },
-    "importNoMeasurements": "Keine Messwerte in der gewählten Datei gefunden. Bitte überprüfe das Dateiformat.",
-    "@importNoMeasurements": {
-        "description": "Warning shown when the file was read but no valid measurements were parsed."
     },
     "restoreSettings": "Einstellungen wiederherstellen",
     "@restoreSettings": {
@@ -544,54 +212,16 @@
     "@changelog": {
         "description": "changelog"
     },
-    "showUserData": "Zeige meine Messwerte",
-    "@showUserData": {
-        "description": "Toggle label to show user's own data in the interpolation preview"
-    },
     "chart": "Diagramm",
     "chartStripes": "Querstreifen",
-    "chartStripesSubtitle": "Gewichte im Diagramm leichter ablesen.",
     "scientificChart": "Wissenschaftliches Diagramm",
-    "scientificChartSubtitle": "Den Trend als Linie zeigen, mit dem Bereich, in dem etwa 95 von 100 Messungen erwartet werden, sobald Du an sieben Tagen gemessen hast.",
     "targetWeightEnabled": "Zielgewicht",
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."
     },
-    "targetWeightEnabledSubtitle": "Lege ein Zielgewicht fest und verfolge Deinen Fortschritt.",
-    "@targetWeightEnabledSubtitle": {
-        "description": "Subtitle for the target weight toggle."
-    },
-    "targetWeightDate": "Angestrebtes Datum",
-    "@targetWeightDate": {
-        "description": "The date by which the user wants to reach their target weight."
-    },
-    "targetWeightDateSubtitle": "Lege eine Rate oder ein Datum, an dem du Dein Ziel erreichen möchtest, fest.",
-    "@targetWeightDateSubtitle": {
-        "description": "Subtitle for the target date toggle."
-    },
-    "addTargetWeightDate": "Angestrebtes Datum festlegen",
-    "@addTargetWeightDate": {
-        "description": "Press to set a target date for reaching target weight."
-    },
-    "targetWeightRate": "Rate",
-    "@targetWeightRate": {
-        "description": "The rate of weight change per week to reach target weight."
-    },
-    "perWeek": "/Woche",
-    "@perWeek": {
-        "description": "Per week suffix for weight rate."
-    },
-    "targetWeightPrompt": "Ein aktueller Messwert wird benötigt, um das angestrebte Datum und die Rate zu errechnen. Du kannst auch ein Datum in der Vergangenheit wählen, um die Berechnung ab dann zu beginnen.",
-    "@targetWeightPrompt": {
-        "description": "Explanation shown when prompting the user to add a weight for target date/rate."
-    },
     "targetWeightRateAdvice": "Wähle eine moderate Rate. Zu niedrig, und Dein Fortschritt wird schwer zu bemerken sein. Zu hoch, und Du riskierst, Muskelmasse statt Fett zu verlieren.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
-    },
-    "startDate": "Startdatum",
-    "@startDate": {
-        "description": "The starting date from which the target weight timeline begins."
     },
     "median": "Median",
     "@median": {
@@ -605,37 +235,9 @@
     "@notifications": {
         "description": "Notifications section title in settings"
     },
-    "reminderTitle": "Erinnerung",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
-    },
-    "reminderSubtitle": "Erinnere dich daran, dein Gewicht einzutragen",
-    "@reminderSubtitle": {
-        "description": "Subtitle shown in settings overview for reminder"
-    },
-    "reminderEnable": "Erinnerung einschalten",
-    "@reminderEnable": {
-        "description": "Label for the reminder on/off toggle"
-    },
-    "reminderEnableSubtitle": "Werde daran erinnert, Dein Gewicht einzutragen",
-    "@reminderEnableSubtitle": {
-        "description": "Subtitle for the reminder toggle"
-    },
     "reminderDaysTitle": "Tage",
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
-    },
-    "reminderTimeTitle": "Tageszeit",
-    "@reminderTimeTitle": {
-        "description": "Section title for selecting reminder time"
-    },
-    "reminderTimeLabel": "Tageszeit der Erinnerung",
-    "@reminderTimeLabel": {
-        "description": "Label next to the time picker"
-    },
-    "reminderExplanation": "Du wirst an den ausgewählten Tagen zur ausgewählten Tageszeit eine Benachrichtigung erhalten, falls Du an diesem Tag noch keinen Messwert eingetragen hast.",
-    "@reminderExplanation": {
-        "description": "Explanation text shown below the reminder settings"
     },
     "reminderNotificationTitle": "Zeit zum Wiegen!",
     "@reminderNotificationTitle": {
@@ -644,14 +246,6 @@
     "reminderNotificationBody": "Du hast heute Dein Gewicht noch nicht eingetragen.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "Kaloriendefizit",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
-    "diffFromTarget": "Diff. zum Ziel",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Statistikzeitraum",
     "@statsRange": {
@@ -669,115 +263,13 @@
     "@dates": {
         "description": "Section title for the date range in the stats range selector"
     },
-    "customDateHint": "Halte ein Datum lange gedrückt, um es abzuwählen. Ein abgewähltes Startdatum lässt die Statistik vom frühesten Messwert an beginnen. Ein abgewähltes Enddatum lässt sie bis heute laufen.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
-    },
-    "statsSourceTitle": "Datenbasis der Statistik",
-    "@statsSourceTitle": {
-        "description": "Title for the stats data source selector (interpolation vs. raw measurements)"
-    },
-    "statsSourceExplanation": "Interpolierte Werte gleichen tägliche Schwankungen durch Flüssigkeitszunahme, Nahrungsaufnahme und andere Faktoren aus und geben ein klareres Bild der Entwicklung Deines Gewichts wieder. Rohe Messwerte geben exakt wieder, was Du eingetragen hast, können aber erheblich von Tag zu Tag schwanken. Interpolierte Werte helfen Dir, Deinen wahren Fortschritt zu verfolgen, anstatt von kurzzeitigen Schwankungen abgelenkt zu werden.",
-    "@statsSourceExplanation": {
-        "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
-    },
-    "statsBasisHint": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
-    "@statsBasisHint": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            },
-            "page": {
-                "type": "String",
-                "example": "Trend & chart"
-            }
-        }
-    },
-    "bmiSevereUnderweight": "Stark untergewichtig",
-    "@bmiSevereUnderweight": {
-        "description": "BMI category label for BMI < 17"
-    },
-    "bmiUnderweight": "Untergewichtig",
-    "@bmiUnderweight": {
-        "description": "BMI category label for BMI 17–18.5"
-    },
-    "bmiNormal": "Normalgewichtig",
-    "@bmiNormal": {
-        "description": "BMI category label for BMI 18.5–25"
-    },
-    "bmiOverweight": "Übergewichtig",
-    "@bmiOverweight": {
-        "description": "BMI category label for BMI 25–30"
-    },
-    "bmiObese": "Adipös",
-    "@bmiObese": {
-        "description": "BMI category label for BMI > 30"
-    },
-    "qp_defaultLangLabel": "Systemstandard",
-    "@qp_defaultLangLabel": {
-        "description": "Label for the system-default language option"
-    },
     "qp_language": "Sprache",
     "@qp_language": {
         "description": "Language settings title"
     },
-    "qp_languageSubtitle": "Anzeigesprache wählen",
-    "@qp_languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "qp_translate": "Übersetzen",
-    "@qp_translate": {
-        "description": "Banner title prompting users to help translate the app"
-    },
     "qp_theme": "Design",
     "@qp_theme": {
         "description": "Theme settings title"
-    },
-    "qp_themeSubtitle": "Farbpalette und -schema",
-    "@qp_themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "qp_darkMode": "Dunkles Design",
-    "@qp_darkMode": {
-        "description": "Dark mode setting label"
-    },
-    "qp_darkModeAuto": "Automatisch",
-    "@qp_darkModeAuto": {
-        "description": "Dark mode option: follow system"
-    },
-    "qp_darkModeLight": "Hell",
-    "@qp_darkModeLight": {
-        "description": "Dark mode option: always light"
-    },
-    "qp_darkModeDark": "Dunkel",
-    "@qp_darkModeDark": {
-        "description": "Dark mode option: always dark"
-    },
-    "qp_amoled": "Reines Schwarz",
-    "@qp_amoled": {
-        "description": "AMOLED pure-black mode label"
-    },
-    "qp_amoledSubtitle": "Nutze reines Schwarz als Hintergrund für das dunkle Design",
-    "@qp_amoledSubtitle": {
-        "description": "AMOLED mode subtitle"
-    },
-    "qp_highContrast": "Kontrast",
-    "@qp_highContrast": {
-        "description": "Contrast level setting label"
-    },
-    "qp_themePalette": "Farbpalette",
-    "@qp_themePalette": {
-        "description": "Palette selection section title"
-    },
-    "qp_schemeVariant": "Variante des Farbschemas",
-    "@qp_schemeVariant": {
-        "description": "Scheme variant selection section title"
-    },
-    "qp_reminderTitle": "Erinnerungen",
-    "@qp_reminderTitle": {
-        "description": "Reminder settings title"
     },
     "qp_reminderEnabled": "Erinnerungen einschalten",
     "@qp_reminderEnabled": {
@@ -787,85 +279,9 @@
     "@qp_reminderDays": {
         "description": "Section title for selecting reminder days"
     },
-    "qp_reminderTime": "Tageszeit, zu der erinnert wird",
-    "@qp_reminderTime": {
-        "description": "Section title for selecting reminder time"
-    },
-    "qp_firstDayOfWeek": "Erster Tag der Woche",
-    "@qp_firstDayOfWeek": {
-        "description": "First day of week setting label"
-    },
-    "qp_firstDayDefault": "Standard (Gebietsschema)",
-    "@qp_firstDayDefault": {
-        "description": "First day of week option: use locale default"
-    },
-    "qp_dateFormat": "Datumsformat",
-    "@qp_dateFormat": {
-        "description": "Date format setting label"
-    },
-    "qp_changelogTitle": "Was gibt's Neues",
-    "@qp_changelogTitle": {
-        "description": "Changelog sheet title"
-    },
-    "qp_settings": "Einstellungen",
-    "@qp_settings": {
-        "description": "Settings overview page title"
-    },
-    "qp_customization": "Personalisierung",
-    "@qp_customization": {
-        "description": "Customization settings group title"
-    },
-    "qp_notifications": "Benachrichtigungen",
-    "@qp_notifications": {
-        "description": "Notifications settings group title"
-    },
     "healthConnect": "Health Connect",
     "@healthConnect": {
         "description": "Title of the Health Connect page and tile"
-    },
-    "healthConnectSubtitle": "Messwerte mit Health Connect synchronisieren",
-    "@healthConnectSubtitle": {
-        "description": "Subtitle of the Health Connect settings option"
-    },
-    "healthConnectWarningTitle": "Datenschutzhinweis",
-    "@healthConnectWarningTitle": {
-        "description": "Title of the privacy advisory card"
-    },
-    "healthConnectWarningText": "Durch das Aktivieren von Health Connect erhalten andere autorisierte Apps auf deinem Gerät Zugriff auf deine Gewichtsdaten. Bitte überprüfe diese Apps, bevor du die Einstellung aktivierst.",
-    "@healthConnectWarningText": {
-        "description": "Text warning the user about privacy implications of sharing data with Health Connect"
-    },
-    "healthConnectEnable": "Health Connect aktivieren",
-    "@healthConnectEnable": {
-        "description": "Label for the master toggle to enable/disable Health Connect integration"
-    },
-    "healthConnectImport": "Gewichtsdaten importieren",
-    "@healthConnectImport": {
-        "description": "Label for importing weight data from Health Connect"
-    },
-    "healthConnectImportDesc": "In Health Connect protokollierte Gewichtseinträge automatisch importieren",
-    "@healthConnectImportDesc": {
-        "description": "Description for the import toggle"
-    },
-    "healthConnectExport": "Gewichtsdaten exportieren",
-    "@healthConnectExport": {
-        "description": "Label for exporting weight data to Health Connect"
-    },
-    "healthConnectExportDesc": "In pine-trale protokollierte Gewichte automatisch in Health Connect schreiben",
-    "@healthConnectExportDesc": {
-        "description": "Description for the export toggle"
-    },
-    "healthConnectSyncNow": "Jetzt synchronisieren",
-    "@healthConnectSyncNow": {
-        "description": "Label for manual sync trigger button"
-    },
-    "healthConnectImportHistory": "Gesamten Verlauf importieren",
-    "@healthConnectImportHistory": {
-        "description": "Label for button to import all historical measurements"
-    },
-    "healthConnectExportHistory": "Gesamten Verlauf exportieren",
-    "@healthConnectExportHistory": {
-        "description": "Label for button to export all historical measurements"
     },
     "healthConnectNotAvailable": "Health Connect wird auf diesem Gerät nicht unterstützt oder ist nicht installiert.",
     "@healthConnectNotAvailable": {
@@ -901,14 +317,6 @@
             }
         }
     },
-    "healthConnectSyncError": "Synchronisierung mit Health Connect fehlgeschlagen.",
-    "@healthConnectSyncError": {
-        "description": "Error message shown when synchronization fails"
-    },
-    "healthConnectPermissionsRequired": "Für die Synchronisierung werden Berechtigungen benötigt. Bitte aktiviere sie.",
-    "@healthConnectPermissionsRequired": {
-        "description": "Warning message when required permissions are not granted"
-    },
     "healthConnectImportNothingFound": "Keine Gewichtsdaten in Health Connect gefunden.",
     "@healthConnectImportNothingFound": {
         "description": "Message shown when Health Connect returned no weight records to import"
@@ -938,47 +346,14 @@
     "@trend": {
         "description": "Current speed of the weight trend, as in 'trend / week'"
     },
-    "dailyFluctuation": "tägliche Schwankung",
-    "@dailyFluctuation": {
-        "description": "Typical difference of a measurement from the weight trend"
-    },
     "targetProgress": "Fortschritt",
     "@targetProgress": {
         "description": "Share of the way to the target weight already covered"
-    },
-    "weekdayPattern": "Wochentagsmuster",
-    "@weekdayPattern": {
-        "description": "Mean difference of the measurements from the trend on each weekday"
-    },
-    "longestGap": "längste Pause",
-    "@longestGap": {
-        "description": "Longest run of days without a measurement"
-    },
-    "profileAndTarget": "Profil & Ziel",
-    "@profileAndTarget": {
-        "description": "Title of the settings page for the name, the height and the target weight"
-    },
-    "profileAndTargetSubtitle": "Name, Größe und Zielgewicht",
-    "@profileAndTargetSubtitle": {
-        "description": "Subtitle of the profile and target settings"
     },
     "trendAndChart": "Trend & Diagramm",
     "@trendAndChart": {
         "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
     },
-    "trendAndChartSubtitle": "Glättung und Stil des Diagramms",
-    "@trendAndChartSubtitle": {
-        "description": "Subtitle of the trend and chart settings"
-    },
-    "unitsAndDates": "Einheiten & Datum",
-    "@unitsAndDates": {
-        "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Einheiten und Datumsformat festlegen",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
-    },
-    "timeToTarget": "Zeit bis zum Ziel",
     "rulerTrend": "Trend",
     "rulerScale": "Waage",
     "rulerPlan": "Plan",
@@ -1045,7 +420,6 @@
     "onPlan": "Im Plan",
     "setTargetDate": "Zieldatum setzen",
     "goalDate": "Zieldatum",
-    "aroundDay": "Um den {day}",
     "notAtThisPace": "Nicht bei diesem Tempo",
     "lastThirtyDays": "Letzte 30 Tage",
     "notEnoughEntries": "Noch zu wenige Einträge",
@@ -1305,7 +679,6 @@
     "rowsFull": "Entferne eine Zeile, um eine andere hinzuzufügen.",
     "rowsNone": "Keine Zeilen. Die Heute-Seite endet mit dem Diagramm.",
     "removeRow": "{row} entfernen",
-    "addRow": "{row} hinzufügen",
     "moveRowUp": "{row} nach oben",
     "moveRowDown": "{row} nach unten",
     "hiddenByTrendOnly": "Ausgeblendet durch „{setting}“",

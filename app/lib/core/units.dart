@@ -1,5 +1,4 @@
 import 'package:trale/core/constants.dart';
-import 'package:trale/core/measurement.dart';
 import 'package:trale/core/unit_precision.dart';
 
 /// Units of weight measurements
@@ -36,15 +35,6 @@ extension TraleUnitExtension on TraleUnit {
     TraleUnit.st: 2,
     TraleUnit.lb: 1,
   }[this]!;
-
-  /// convert weight of measurement to string
-  String measurementToString(
-    Measurement m,
-    TraleUnitPrecision tup, {
-    bool showUnit = true,
-  }) {
-    return weightToString(m.weight, tup, showUnit: showUnit);
-  }
 
   /// weight given in kg to string; [trailingZeros] keeps the zeros that end
   /// its decimals
@@ -95,10 +85,6 @@ extension TraleUnitExtension on TraleUnit {
         (difference.abs() / scaling).toStringAsFixed(decimals(tup)),
       ) ==
       0;
-
-  /// target of the maintain goal given in kg to string, with its tolerance
-  String maintainTargetToString(double target, TraleUnitPrecision tup) =>
-      '${weightToString(target, tup)} ± ${(maintainTolerance * 100).round()}%';
 
   /// round double to given precision
   double doubleToPrecision(double val, TraleUnitPrecision tup) {

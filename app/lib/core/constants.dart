@@ -164,27 +164,6 @@ const int backupVersion = 1;
 /// Only the field enforces it, so longer notes from a backup stay whole.
 const int maxNoteLength = 200;
 
-/// BMI from which a weight counts as underweight rather than severe (WHO).
-const double bmiUnderweightMin = 17;
-
-/// BMI from which a weight counts as normal (WHO).
-const double bmiNormalMin = 18.5;
-
-/// BMI from which a weight counts as overweight (WHO).
-const double bmiOverweightMin = 25;
-
-/// BMI from which a weight counts as obese (WHO).
-const double bmiObeseMin = 30;
-
-/// Fewest measurements on a weekday for the weekday pattern to show it.
-const int minMeasurementsPerWeekday = 2;
-
-/// Decimals of a trend relative to body weight: a few tenths of a percent.
-const int trendPercentDecimals = 2;
-
-/// Decimals of the measurements per week.
-const int measurementFrequencyDecimals = 2;
-
 /// Days with measurements from which the trend is shown.
 const int trendFirstDays = 3;
 

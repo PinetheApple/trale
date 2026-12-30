@@ -1,22 +1,10 @@
 {
-    "achievements": "Saavutused",
-    "@achievements": {
-        "description": "achievements"
-    },
     "days": "päeva",
-    "dayUnit": "{count, plural, one{päev} other{päeva}}",
-    "weekUnit": "{count, plural, one{nädal} other{nädalat}}",
-    "monthUnit": "{count, plural, one{kuu} other{kuud}}",
-    "yearUnit": "{count, plural, one{aasta} other{aastat}}",
     "month": "kuu",
     "year": "aasta",
     "backupReminderButton": "varunda nüüd",
     "@backupReminderButton": {
         "description": "Back up now"
-    },
-    "backupSuccess": "Varukoopia tegemine õnnestus",
-    "@backupSuccess": {
-        "description": "Back successfully exported"
     },
     "weekly": "kord nädalas",
     "@weekly": {
@@ -33,10 +21,6 @@
     "backupInterval": "Varunduse välp",
     "@backupInterval": {
         "description": "Frequency of backup interval"
-    },
-    "lastBackup": "viimane varukoopia",
-    "@lastBackup": {
-        "description": "Time of last backup"
     },
     "nextBackup": "järgmine varukoopia",
     "@nextBackup": {
@@ -78,10 +62,6 @@
     "@export": {
         "description": "Export all measurements"
     },
-    "exportSubtitle": "Sellega on sinu andmed näha kõikidele rakendustele.",
-    "@exportSubtitle": {
-        "description": "This exposes all measurements to all apps."
-    },
     "open": "Ava",
     "@open": {
         "description": "Open (file)."
@@ -93,18 +73,6 @@
     "import": "Impordi varukoopia",
     "@import": {
         "description": "Import backup."
-    },
-    "importSubtitle": "Impordi mõõdistused varukoopiast või .csv-failist.",
-    "@importSubtitle": {
-        "description": "Import measurements from txt backup file."
-    },
-    "amoled": "Süsimust kujundus",
-    "@amoled": {
-        "description": "AMOLED"
-    },
-    "amoledSubtitle": "Tumeda kujunduse puhul kasuta õiget süsimusta värvi.",
-    "@amoledSubtitle": {
-        "description": "Change background color to true black for dark mode."
     },
     "factoryReset": "Taasta rakenduse algseis",
     "@factoryReset": {
@@ -134,43 +102,14 @@
     "@version": {
         "description": "version"
     },
-    "tpl": "Kolmandate osapoolte litsentsid",
-    "@tpl": {
-        "description": "third-party licences"
-    },
     "licence": "Litsents",
     "@licence": {
         "description": "licence"
-    },
-    "openIssue": "Alusta veateate koostamist",
-    "@openIssue": {
-        "description": "open issue"
-    },
-    "undertpl": "© {years} {author}, avaldatud {licence} litsentsi alusel",
-    "@undertpl": {
-        "description": "String to show third-party license.",
-        "placeholders": {
-            "years": {
-                "type": "String",
-                "example": "2019"
-            },
-            "author": {
-                "type": "String",
-                "example": "Linux foundation"
-            },
-            "licence": {
-                "type": "String",
-                "example": "MIT"
-            }
-        }
     },
     "addWeight": "Sisesta oma kaal",
     "@addWeight": {
         "description": "Enter your weight"
     },
-    "enterWeightManually": "Puuduta kaalu sisestamiseks",
-    "decreaseWeight": "Vähenda kaalu",
-    "increaseWeight": "Suurenda kaalu",
     "interpolation": "interpolatsioon",
     "@interpolation": {
         "description": "interpolation"
@@ -187,10 +126,6 @@
     "@medium": {
         "description": "medium interpolation"
     },
-    "packages": "paketid",
-    "@packages": {
-        "description": "packages"
-    },
     "loading": "Laadime",
     "@loading": {
         "description": "loading"
@@ -199,61 +134,13 @@
     "@measurements": {
         "description": "measurements"
     },
-    "welcome": "Tere tulemast",
-    "@welcome": {
-        "description": "welcome"
-    },
-    "onBoarding2": "Rakenduse isiklikustamiseks vali ühe kuuest valmiskujundusest. Missugune neist vastab kõige paremini sinu tunnetele ja meeleolule?",
-    "@onBoarding2": {
-        "description": "Text of 2nd onBoarding screen."
-    },
-    "onBoarding2Title": "Välimus",
-    "@onBoarding2Title": {
-        "description": "Title of 2nd onBoarding screen."
-    },
-    "onBoarding3Title": "Privaatsus",
-    "@onBoarding3Title": {
-        "description": "Title of 3rd onBoarding screen."
-    },
     "skip": "Jäta vahele",
     "@skip": {
         "description": "Skip onboarding screen."
     },
-    "startApp": "Alusta",
-    "@startApp": {
-        "description": "Press to start the app."
-    },
     "targetWeight": "Kaalueesmärk",
     "@targetWeight": {
         "description": "Your target weight."
-    },
-    "addUserName": "Mis nime soovid kasutada?",
-    "@addUserName": {
-        "description": "How shall we call you?"
-    },
-    "addTargetWeight": "Lisa kaalueesmärk",
-    "@addTargetWeight": {
-        "description": "Press to add a target weight."
-    },
-    "intro2": "alustamiseks",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
-    "faq_q1": "Funktsionaalsus X on puudu. Millal te selle lisate?",
-    "@faq_q1": {
-        "description": "The feature/function X is missing. When will it be implemented?"
-    },
-    "faq_a2": "Jah palun! Klõpsi ikooni siin all.",
-    "@faq_a2": {
-        "description": "Yes for sure! Simple press the icon below."
-    },
-    "faq_a2_widget": "Tagasi sissejuhatusse",
-    "@faq_a2_widget": {
-        "description": "Return to onboarding screen"
-    },
-    "faq_q3": "Mis paistab rakenduse ikoonil?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
     },
     "min": "väikseim",
     "@min": {
@@ -267,105 +154,29 @@
     "@mean": {
         "description": "The mathematical quantity (arithmetic mean)"
     },
-    "targetWeightReached": "sa oled saavutanud kaalueesmärgi!",
-    "@targetWeightReached": {
-        "description": "Message shown when the user reached their target weight."
-    },
-    "targetWeightReachedIn": "on jäänud {weight} kaalueesmärgi saavutamiseni",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
-    "maxStreak": "pikim andmejada",
-    "@maxStreak": {
-        "description": "The longest streak of measurements"
-    },
-    "currentStreak": "praegune andmejada",
-    "@currentStreak": {
-        "description": "The current streak of measurements"
-    },
-    "timeSinceFirstMeasurement": "aeg esimesest mõõtmisest",
-    "@timeSinceFirstMeasurement": {
-        "description": "A brief sentence describing the duration from the first measurement to the present"
-    },
     "backupReminder": "Palun tee sagedasti varukoopiaid",
     "@backupReminder": {
         "description": "Please remember to back up your data regularly."
-    },
-    "defaultLang": "Süsteemi keel",
-    "@defaultLang": {
-        "description": "System default language."
     },
     "language": "Keel",
     "@language": {
         "description": "Language menu item."
     },
-    "exportDialog": "Järgnevaga ekspordime kõik kaaluandmed seadme andmeruumi. Selleks on vajalikud kirjutusõigused.",
-    "@exportDialog": {
-        "description": "This will export all measurements to the external storage. Writing permissions are needed."
-    },
     "reset": "Lähtesta rakendus",
     "@reset": {
         "description": "Factory reset app."
-    },
-    "factoryResetSubtitle": "Sellega lähtestad kõik seadistused ja kustutad ka kõik salvestatud kaaluandmed.",
-    "@factoryResetSubtitle": {
-        "description": "Reset all settings and delete all measurements."
-    },
-    "factoryResetDialog": "Kas sa soovid rakenduse lähtestada? Sellega kõik seadistused muutuvad algväärtusteks ja kustutad kõik salvestatud kaaluandmed. Tegevust hiljem tagasi pöörata ei saa.",
-    "@factoryResetDialog": {
-        "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
-    },
-    "importingAbort": "Import on katkestatud.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
-    "ok": "Sobib",
-    "@ok": {
-        "description": "ok"
-    },
-    "importDialog": "Impordi kõik kaalumõõdistused praegusesse andmebaasi. Tegevust ei saa hiljem tagasi pöörata!",
-    "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
     },
     "save": "Salvesta",
     "@save": {
         "description": "save"
     },
-    "yes": "Jah",
-    "@yes": {
-        "description": "yes"
-    },
     "edit": "Muuda",
     "@edit": {
         "description": "edit"
     },
-    "sourcecode": "Lähtekood",
-    "@sourcecode": {
-        "description": "source code"
-    },
     "strong": "Tugev",
     "@strong": {
         "description": "strong interpolation"
-    },
-    "onBoarding1": "See lihtne Material-You kujunduskeelel põhinev rakendus aitab sul jõuda sellise kaaluni, nagu tahaksid! Pole vahet, kas soovid kaalu lisada, kaotada või püsida samas kaalus: usaldusväärne kaaluennustus ja mitmekülgne statistika aitavad sul püsida õigel kursil. \n\n Liitu meie kogukonnaga ja pea arvet oma kaalu üle. \n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
-    "@onBoarding1": {
-        "description": "Text of 1st onBoarding screen."
-    },
-    "onBoarding3": "Tänud, et proovid meie rakendust. 🙂\n\n Kui see rakendus sulle meeldib, siis hea meelega kuuleksime sinu arvamust, näeksime kaastööd GitHubis või naudiksime sinu ostetud kohvi. Vastutasuks jäävad meie poolt ära tüütud ja privaatsusele kahjulikud reklaamid.",
-    "@onBoarding3": {
-        "description": "Text of 3rd onBoarding screen."
-    },
-    "targetWeightShort": "Eesmärk",
-    "@targetWeightShort": {
-        "description": "Short label to show for indicating target weight in line chart."
-    },
-    "targetWeightMotivation": "Kaalueesmärgi lisamine on väga oluline ja on sammuke õiges suunas. Kui sul eesmärk on teada, siis on sul lihtsam astuda järgmisi samme selle saavutamiseks.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
-    "intro1": "Vajuta",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "never": "mitte kunagi",
     "@never": {
@@ -384,34 +195,10 @@
     "@trale": {
         "description": "Name of app: trale"
     },
-    "dangerzone": "Ohutsoon",
-    "@dangerzone": {
-        "description": "Settings which cannot be undone."
-    },
     "unit": "Ühikud",
-    "faqtext": "Järgnevas on vastused meilt tihti küsitule. Lisaküsimuste puhul palun ava teade meie GitHubi koodivaramus.",
-    "@faqtext": {
-        "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
-    },
-    "intro3": "Täna on hea päev kaalulogi pidamisega alustamiseks!",
-    "@intro3": {
-        "description": "Text shown on statsOverview in case of no measurements"
-    },
-    "faq_q2": "Kuidas saan uuesti näha esimese kasutuskorra sissejuhatavat vaadet?",
-    "@faq_q2": {
-        "description": "Can I see once again the intro/onboarding screen?"
-    },
-    "faq_a1": "Me arendame ja haldame rakendust oma vabast ajast ning proovime seda hoida napi ja lihtsana. Usume, et liiga paljude võimaluste lisamine teeks rakenduse kehvemini kasutatavaks. Aga kui arvad, et midagi väga olulist on puudu, siis palun koosta vastav kirjeldus või konkreetne päring uue koodi lisamiseks.",
-    "@faq_a1": {
-        "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
-    },
     "faq_a3": "Seal on üks ulguv hunt, mille saba varjavad osaliselt „t“ ja „r“ tähed.",
     "@faq_a3": {
         "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
-    "target_weight_warning": "Anoreksia on tõsine haigus, mis on meie ühiskondades levinud ja märgatavaks probleemiks. Osaliselt on selles süüdi sotsiaalmeedia, kust võib leida palju negatiivseid näiteid. Toetamaks ennetustegevust me ei võimalda sisestada kaalueesmärki alla 50 kg (110 lb / 7.9 st) või pikkuse ja kaalu kombinatsiooni, millest johtuv kehamassiindeks on alla 18,5.",
-    "@target_weight_warning": {
-        "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
     },
     "change": "muutus",
     "@change": {
@@ -421,10 +208,6 @@
     "@max": {
         "description": "Shorthand for maximum."
     },
-    "measurementFrequency": "kaalumise sagedus",
-    "@measurementFrequency": {
-        "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
-    },
     "strength": "tugevus",
     "@strength": {
         "description": "interpolation strength"
@@ -433,37 +216,13 @@
     "@firstDay": {
         "description": "First displayed day of the week"
     },
-    "experimentalFeatures": "katselised funktsionaalsused",
-    "@experimentalFeatures": {
-        "description": "Label for experimental features section"
-    },
     "looseWeight": "Kaota kaalu",
     "@looseWeight": {
         "description": "Loose weight switch label."
     },
-    "looseWeightSubtitle": "Vaheta vaadet kaalukaotuse ja lisamise vahel.",
-    "@looseWeightSubtitle": {
-        "description": "Switching between loosing or gaining weight."
-    },
     "gainWeight": "Lisa kaalu",
     "@gainWeight": {
         "description": "Gain weight switch label."
-    },
-    "addHeight": "Sisesta oma pikkus",
-    "@addHeight": {
-        "description": "Enter your height"
-    },
-    "faq_q4": "Kas ma saan sisestada oma kaalueesmärgi, mis jääb alla 50 kg / 110 lb / 7.9 st?",
-    "@faq_q4": {
-        "description": "Can I enter a target weight below 50kg / 110 lb / 7.9 st?"
-    },
-    "faq_a4": "Jah, kui lisad oma pikkuse.\n\nAnoreksia on tõsine haigus, mis vaevab meie ühiskondi tervikuna ning on mõjutatud sotsiaalmeedias leiduvatest valedest näidetest. Toetamaks ennetustööd, ei luba me sisestada kaalueesmärke, mis jäävad alla 50 kg / 110 lb / 7.9 st. Sinu pikkuse sisestamine võimaldab arvutada väikesi kaalueesmärke, mis vastavad kehamassiindeksile 18,5.",
-    "@faq_a4": {
-        "description": "Yes, by providing your height.\nAnorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below 50 kg / 110 lb / 7.9 st. Entering your height allows us to calculate a minimum target weight corresponding to a BMI of 18.5."
-    },
-    "highContrast": "Väga kontrastne",
-    "@highContrast": {
-        "description": "High contrast mode label (accessibility setting)."
     },
     "bmi": "KMI/BMI",
     "schemeVariant": "Värvikombinatsiooni variant",
@@ -474,10 +233,6 @@
     "@translate": {
         "description": "translate {trale}"
     },
-    "translateSubtitle": "Aita seda rakendust tõlkida",
-    "@translateSubtitle": {
-        "description": "translate subtitle"
-    },
     "height": "kõrgus",
     "@height": {
         "description": "height"
@@ -486,42 +241,9 @@
     "@target": {
         "description": "Short label for target weight."
     },
-    "personalization": "Kohandamine sulle sobivaks",
-    "@personalization": {
-        "description": "personalization"
-    },
     "name": "nimi",
     "@name": {
         "description": "Name"
-    },
-    "back": "tagasi",
-    "additionalSettings": "täiendavad seadistused",
-    "@additionalSettings": {
-        "description": "additional settings"
-    },
-    "userDialogTitle": "Kasutaja seadistused",
-    "@userDialogTitle": {
-        "description": "User settings"
-    },
-    "aboutTheApp": "Rakenduse teave",
-    "@aboutTheApp": {
-        "description": "About the app section title"
-    },
-    "faqSubtitle": "Vastused korduma kippuvatele küsimustele",
-    "@faqSubtitle": {
-        "description": "FAQ settings subtitle"
-    },
-    "aboutSubtitle": "Versioon ja litsentsiteave",
-    "@aboutSubtitle": {
-        "description": "About settings subtitle"
-    },
-    "unitTitle": "Ühik",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Kuupäeva seadistused",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Vorming",
     "@format": {
@@ -531,103 +253,13 @@
     "@defaultFormat": {
         "description": "Default format option"
     },
-    "openIssueSubtitle": "Saates tagasisidet saad aidata rakenduse paremaks muutmisel.",
-    "@openIssueSubtitle": {
-        "description": "Open issue subtitle for feedback"
-    },
-    "aboutDescription1": "Lihtne kaalujälgimise logi koos lühiajalise ekstrapoleerimise võimalusega.",
-    "@aboutDescription1": {
-        "description": "About page first paragraph"
-    },
-    "aboutDescription2": "Sinu privaatsus on oluline. Rakenduses pole tulundamist ja vealogisid ei saadeta mitte kusagile. Kui sul tekib probleeme, siis palun koosta veakirjeldus.",
-    "@aboutDescription2": {
-        "description": "About page second paragraph"
-    },
-    "measurementDeleted": "Kaaluandmete kirje on kustutatud.",
-    "@measurementDeleted": {
-        "description": "Message shown when a measurement is deleted"
-    },
     "undo": "Võta tegevus tagasi",
     "@undo": {
         "description": "Undo action label"
     },
-    "measurementHintTitle": "Muuda kaaluandmeid",
-    "@measurementHintTitle": {
-        "description": "Title for measurement hint banner"
-    },
-    "measurementHintSubtitle": "Konkreetse kaaluandme kirje muutmiseks või kustutamiseks vajuta temal pikalt. Viipamisega saad selle teate eemaldada.",
-    "@measurementHintSubtitle": {
-        "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "donation": "Rahaline toetus",
-    "@donation": {
-        "description": "Donation title"
-    },
-    "donationSubtitle": "Toeta trale arendust",
-    "@donationSubtitle": {
-        "description": "Donation subtitle"
-    },
-    "customization": "Kohandamine",
-    "@customization": {
-        "description": "Customization section title"
-    },
-    "personalizationTitle": "Kohandamine sulle sobivaks",
-    "@personalizationTitle": {
-        "description": "Personalization settings title"
-    },
-    "personalizationSubtitle": "Kohanda kasutajaliides selliseks, nagu soovid",
-    "@personalizationSubtitle": {
-        "description": "Personalization settings subtitle"
-    },
-    "themeSubtitle": "Vali värviteema",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Vali keel",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Andmete seadistused",
-    "@dataSettings": {
-        "description": "Data settings section title"
-    },
-    "importAndExport": "Import ja eksport",
-    "@importAndExport": {
-        "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Salvesta ja laadi oma andmeid",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
-    },
-    "schemeVariantDescription": "Vali sobilik variant, mis määrab kuidas valitud lähtevärvist luuake terviklik värvivalik.",
-    "@schemeVariantDescription": {
-        "description": "Description for scheme variant selection."
-    },
-    "themeDescription": "Vali värvikombinatsiooni lähtevärv.",
-    "@themeDescription": {
-        "description": "Description for theme selection."
-    },
-    "importLongDescription": "Sa saad andmeid importida. Sellega olemasolevad andmed ei kustu ning topeltkirjed jäävad vahele. Kasutada saad trale .json-faile ja OpenScales'i .csv-faile. Viimasel juhul peavad veergude nimed olema „weight“ ja „datetime“ ja kui see nii pole, siis esimene veerg väärtustub ajatemplina ja teine kaaluna. Kui sa kasutad enda tehtud .txt-faili, siis ta peaks olema ühes järgnevas vormingus:",
-    "@importLongDescription": {
-        "description": "Explanation of which files are supported by import."
-    },
-    "interpolationExplanation": "Interpolatsiooni jaoks on kasutusel moodne Gaussi filtreerimine, mis muudab kaalukõvera sujuvamaks ja loob selgema trendi. Kõrgemad tugevuse tasemed vähendavad igapäevast kõikumist, aga võivad sellega peita lühiajalisi muudatusi. Kui tahad näha töötlemata mõõdistusi, siis vali „{noneInterpol}“. Aga sel puhul ekstrapoleerimine ikkagi kasutab pehmet tasandamist.",
-    "@interpolationExplanation": {
-        "description": "Explanation text for interpolation settings",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
     "precision": "Täpsus",
     "@precision": {
         "description": "Label for unit precision setting."
-    },
-    "showUserData": "näita minu andmeid",
-    "@showUserData": {
-        "description": "Toggle label to show user's own data in the interpolation preview"
     },
     "heightUnit": "Pikkuse mõõtühik",
     "@heightUnit": {
@@ -637,37 +269,9 @@
     "@notifications": {
         "description": "Notifications section title in settings"
     },
-    "reminderTitle": "Meeldetuletus",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
-    },
-    "reminderSubtitle": "Et kaalu logimine ei ununeks, saada endale meeldetuletus",
-    "@reminderSubtitle": {
-        "description": "Subtitle shown in settings overview for reminder"
-    },
-    "reminderEnable": "Võta meeldetuletus kasutusele",
-    "@reminderEnable": {
-        "description": "Label for the reminder on/off toggle"
-    },
-    "reminderEnableSubtitle": "Saad teavituse, et logiksid oma kaalu",
-    "@reminderEnableSubtitle": {
-        "description": "Subtitle for the reminder toggle"
-    },
     "reminderDaysTitle": "Päevi",
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
-    },
-    "reminderTimeTitle": "Kellaaeg",
-    "@reminderTimeTitle": {
-        "description": "Section title for selecting reminder time"
-    },
-    "reminderTimeLabel": "Meeldetuletuse aeg",
-    "@reminderTimeLabel": {
-        "description": "Label next to the time picker"
-    },
-    "reminderExplanation": "Saad teavituse valitud päevade valitud kellaajal, aga seda vaid siis, kui antud päeval pole sa ühtegi kaalukirjet lisatud.",
-    "@reminderExplanation": {
-        "description": "Explanation text shown below the reminder settings"
     },
     "reminderNotificationTitle": "Õige aeg kaalumiseks!",
     "@reminderNotificationTitle": {
@@ -685,31 +289,7 @@
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."
     },
-    "targetWeightEnabledSubtitle": "Sisesta oma kaalueesmärk ja jälgi edenemist.",
-    "@targetWeightEnabledSubtitle": {
-        "description": "Subtitle for the target weight toggle."
-    },
-    "targetWeightDate": "Soovitud kuupäev",
-    "@targetWeightDate": {
-        "description": "The date by which the user wants to reach their target weight."
-    },
-    "targetWeightDateSubtitle": "Sisesta oma kuupäeva eesmärk ja jälgi edenemist.",
-    "@targetWeightDateSubtitle": {
-        "description": "Subtitle for the target date toggle."
-    },
-    "addTargetWeightDate": "Sisesta kuupäeva eesmärk",
-    "@addTargetWeightDate": {
-        "description": "Press to set a target date for reaching target weight."
-    },
-    "targetWeightRate": "Edenemistempo",
-    "@targetWeightRate": {
-        "description": "The rate of weight change per week to reach target weight."
-    },
     "today": "täna",
-    "weightForecast": "ennustus",
-    "@weightForecast": {
-        "description": "Header for the weight forecast card (today, +1 week, +1 month)"
-    },
     "all": "kõik",
     "@all": {
         "description": "Stats range: use all data"
@@ -726,22 +306,6 @@
     "@custom": {
         "description": "Stats range: user-selected date range"
     },
-    "allTimeStats": "Statistika läbi aegade",
-    "@allTimeStats": {
-        "description": "Header for all-time statistics section"
-    },
-    "perWeek": "/nädalas",
-    "@perWeek": {
-        "description": "Per week suffix for weight rate."
-    },
-    "startDate": "Alguskuupäev",
-    "@startDate": {
-        "description": "The starting date from which the target weight timeline begins."
-    },
-    "targetWeightPrompt": "Eesmärgi kuupäeva ja -kiiruse arvutamiseks on vaja praegust kehakaalu. Võid valida ka varasema kuupäeva, et alustada sihtjoone arvestamist sellest hetkest.",
-    "@targetWeightPrompt": {
-        "description": "Explanation shown when prompting the user to add a weight for target date/rate."
-    },
     "targetWeightRateAdvice": "Vali mõõdukas kiirus. Kui see on liiga madal, on edusamme raske märgata; kui see on liiga kõrge, on oht, et kaotad rasva asemel lihasmassi.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
@@ -749,14 +313,6 @@
     "median": "aritmeetiline keskmine",
     "@median": {
         "description": "The mathematical quantity (median)"
-    },
-    "calorieDeficit": "kaloripuudus",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
-    "diffFromTarget": "Erinevus eesmärgist",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Statistikavahemik",
     "@statsRange": {
@@ -774,129 +330,13 @@
     "@dates": {
         "description": "Section title for the date range in the stats range selector"
     },
-    "customDateHint": "Kuupäeva tühistamiseks vajuta tal pikalt. Kui alguskuupäev on tühistatud, tähendab see, et arvestus algab esimesest mõõtmisest; kui lõppkuupäev on tühistatud, tähendab see, et arvestus kestab tänaseni.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
-    },
-    "statsSourceTitle": "Statistiline alus",
-    "@statsSourceTitle": {
-        "description": "Title for the stats data source selector (interpolation vs. raw measurements)"
-    },
-    "statsSourceExplanation": "Interpoleeritud väärtused tasandavad vedeliku tarbimise, söögiaegade ja muude tegurite põhjustatud päevaseid kõikumisi, andes selgema ülevaate sinu tegelikust kaalutrendist. Töötlemata mõõtmistulemused kajastavad täpselt seda, mida sa oled registreerinud, kuid võivad päevast päeva märkimisväärselt erineda. Interpoleeritud kõvera kasutamine aitab sul jälgida tegelikku edasiminekut, mitte lühiajalisi kõikumisi.",
-    "@statsSourceExplanation": {
-        "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
-    },
-    "statsHintBanner": "Statistika põhineb {sourceName} andmetel. Seda saab muuta isikupärastamise seadistustest.",
-    "@statsHintBanner": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            }
-        }
-    },
-    "bmiSevereUnderweight": "Tõsine alakaal",
-    "@bmiSevereUnderweight": {
-        "description": "BMI category label for BMI < 17"
-    },
-    "bmiUnderweight": "Alakaal",
-    "@bmiUnderweight": {
-        "description": "BMI category label for BMI 17–18.5"
-    },
-    "bmiNormal": "Normaalkaal",
-    "@bmiNormal": {
-        "description": "BMI category label for BMI 18.5–25"
-    },
-    "bmiOverweight": "Ülekaal",
-    "@bmiOverweight": {
-        "description": "BMI category label for BMI 25–30"
-    },
-    "bmiObese": "Rasvunud",
-    "@bmiObese": {
-        "description": "BMI category label for BMI > 30"
-    },
-    "importSuccess": "{count} mõõdistust lisatud",
-    "@importSuccess": {
-        "description": "Count of measurements successfully imported.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "importFileError": "Valitud faili lugemine ei õnnestu. Palun proovi uuesti või kasuta muud faili.",
-    "@importFileError": {
-        "description": "Error shown when the selected file cannot be read."
-    },
-    "importNoMeasurements": "Valitud failis ei leidu korrektseid mõõdistusi. Palun kontrolli, kas faili vorming on õige.",
-    "@importNoMeasurements": {
-        "description": "Warning shown when the file was read but no valid measurements were parsed."
-    },
-    "qp_defaultLangLabel": "Süsteemi keel",
-    "@qp_defaultLangLabel": {
-        "description": "Label for the system-default language option"
-    },
     "qp_language": "Keel",
     "@qp_language": {
         "description": "Language settings title"
     },
-    "qp_languageSubtitle": "Vali liidese keel",
-    "@qp_languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "qp_translate": "Tõlgi",
-    "@qp_translate": {
-        "description": "Banner title prompting users to help translate the app"
-    },
     "qp_theme": "Kujundus",
     "@qp_theme": {
         "description": "Theme settings title"
-    },
-    "qp_themeSubtitle": "Kasutatav värvipalett",
-    "@qp_themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "qp_darkMode": "Tume kujundus",
-    "@qp_darkMode": {
-        "description": "Dark mode setting label"
-    },
-    "qp_darkModeAuto": "Automaatne kujundus",
-    "@qp_darkModeAuto": {
-        "description": "Dark mode option: follow system"
-    },
-    "qp_darkModeLight": "Hele kujundus",
-    "@qp_darkModeLight": {
-        "description": "Dark mode option: always light"
-    },
-    "qp_darkModeDark": "Alati tume kujundus",
-    "@qp_darkModeDark": {
-        "description": "Dark mode option: always dark"
-    },
-    "qp_amoled": "Süsimust kujundus",
-    "@qp_amoled": {
-        "description": "AMOLED pure-black mode label"
-    },
-    "qp_amoledSubtitle": "Kasuta tumedas kujunduses süsimusta tausta",
-    "@qp_amoledSubtitle": {
-        "description": "AMOLED mode subtitle"
-    },
-    "qp_highContrast": "Kontrastsus",
-    "@qp_highContrast": {
-        "description": "Contrast level setting label"
-    },
-    "qp_themePalette": "Värvipalett",
-    "@qp_themePalette": {
-        "description": "Palette selection section title"
-    },
-    "qp_schemeVariant": "Värvikombinatsiooni variant",
-    "@qp_schemeVariant": {
-        "description": "Scheme variant selection section title"
-    },
-    "qp_reminderTitle": "Meeldetuletused",
-    "@qp_reminderTitle": {
-        "description": "Reminder settings title"
     },
     "qp_reminderEnabled": "Kasuta meeldetuletusi",
     "@qp_reminderEnabled": {
@@ -906,135 +346,9 @@
     "@qp_reminderDays": {
         "description": "Section title for selecting reminder days"
     },
-    "qp_reminderTime": "Meeldetuletuse aeg",
-    "@qp_reminderTime": {
-        "description": "Section title for selecting reminder time"
-    },
-    "qp_firstDayOfWeek": "Nädala esimene päev",
-    "@qp_firstDayOfWeek": {
-        "description": "First day of week setting label"
-    },
-    "qp_firstDayDefault": "Vaikimisi (lokaadi alusel)",
-    "@qp_firstDayDefault": {
-        "description": "First day of week option: use locale default"
-    },
-    "qp_dateFormat": "Kuupäeva vorming",
-    "@qp_dateFormat": {
-        "description": "Date format setting label"
-    },
-    "qp_changelogTitle": "Mida on meil uut",
-    "@qp_changelogTitle": {
-        "description": "Changelog sheet title"
-    },
-    "qp_settings": "Seadistused",
-    "@qp_settings": {
-        "description": "Settings overview page title"
-    },
-    "qp_customization": "Kohandamine",
-    "@qp_customization": {
-        "description": "Customization settings group title"
-    },
-    "qp_notifications": "Teavitused",
-    "@qp_notifications": {
-        "description": "Notifications settings group title"
-    },
     "healthConnect": "Health Connect",
     "@healthConnect": {
         "description": "Title of the Health Connect page and tile"
-    },
-    "healthConnectSubtitle": "Sünkrooni mõõdistused nutiseadme Health Connect teenusega",
-    "@healthConnectSubtitle": {
-        "description": "Subtitle of the Health Connect settings option"
-    },
-    "healthConnectWarningTitle": "Andmekaitsealane teade",
-    "@healthConnectWarningTitle": {
-        "description": "Title of the privacy advisory card"
-    },
-    "healthConnectWarningText": "Kui lubad sünkroonida Health Connect taustateenusesse, siis sinu kaaluandmetele on ligipääs kõikidel rakendustel, mis võivad Health Connecti kasutada. Enne selle seadistuse sisselülitamist palun vaata see rakenduste loend üle.",
-    "@healthConnectWarningText": {
-        "description": "Text warning the user about privacy implications of sharing data with Health Connect"
-    },
-    "healthConnectEnable": "Luba kasutada Health Connecti lõimingut",
-    "@healthConnectEnable": {
-        "description": "Label for the master toggle to enable/disable Health Connect integration"
-    },
-    "healthConnectImport": "Impordi kaaluandmed",
-    "@healthConnectImport": {
-        "description": "Label for importing weight data from Health Connect"
-    },
-    "maintainWeight": "Kaalu säilitamine",
-    "@maintainWeight": {
-        "description": "Name of the goal to keep the weight within a range around the target weight."
-    },
-    "weightGoalSubtitle": "Vali, kas soovid kaalu kaotada, säilitada või lisada.",
-    "@weightGoalSubtitle": {
-        "description": "Subtitle of the goal selector in the target weight dialog."
-    },
-    "targetRange": "Sihtvahemik",
-    "@targetRange": {
-        "description": "Label of the target weight range of the maintain goal."
-    },
-    "targetRangeDaysIn": "on kaal püsinud samana",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "on kaal järkuvalt püsinud samana",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} kuni jõuad tagasi sihtkaaluni",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "pole rihtimas sihtkaalu suunas",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
-    "inTargetRangeShort": "sihtkaalu vahemikus",
-    "@inTargetRangeShort": {
-        "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": ", jäänud veel",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
-    },
-    "starOnGithub": "Märgi GitHubis tärniga",
-    "@starOnGithub": {
-        "description": "Star banner title"
-    },
-    "starOnGithubSubtitle": "Toeta meid tärniga.",
-    "@starOnGithubSubtitle": {
-        "description": "Star banner subtitle"
-    },
-    "healthConnectImportDesc": "Impordi automaatselt Androidi Health Connectis logitud kaalukirjed",
-    "@healthConnectImportDesc": {
-        "description": "Description for the import toggle"
-    },
-    "healthConnectExport": "Ekspordi kaaluandmed",
-    "@healthConnectExport": {
-        "description": "Label for exporting weight data to Health Connect"
-    },
-    "healthConnectExportDesc": "Salvesta logitud kaaluandmed automaatselt Androidi Health Connecti",
-    "@healthConnectExportDesc": {
-        "description": "Description for the export toggle"
-    },
-    "healthConnectSyncNow": "Sünkrooni kohe",
-    "@healthConnectSyncNow": {
-        "description": "Label for manual sync trigger button"
-    },
-    "healthConnectImportHistory": "Impordi kogu ajalugu",
-    "@healthConnectImportHistory": {
-        "description": "Label for button to import all historical measurements"
-    },
-    "healthConnectExportHistory": "Ekspordi kogu ajalugu",
-    "@healthConnectExportHistory": {
-        "description": "Label for button to export all historical measurements"
     },
     "healthConnectNotAvailable": "Androidi Health Connect pole kas toetatud või on siia seadmesse paigaldamata.",
     "@healthConnectNotAvailable": {
@@ -1070,14 +384,6 @@
             }
         }
     },
-    "healthConnectSyncError": "Androidi Health Connectiga sünkroonimine ei õnnestunud.",
-    "@healthConnectSyncError": {
-        "description": "Error message shown when synchronization fails"
-    },
-    "healthConnectPermissionsRequired": "Sünkroonimiseks on vajalikud õigused. Palun luba need.",
-    "@healthConnectPermissionsRequired": {
-        "description": "Warning message when required permissions are not granted"
-    },
     "healthConnectImportNothingFound": "Androidi Health Connectis ei leidunud kaaluandmeid.",
     "@healthConnectImportNothingFound": {
         "description": "Message shown when Health Connect returned no weight records to import"
@@ -1107,45 +413,17 @@
     "@restoreSettings": {
         "description": "Switch in the import dialog to restore the settings included in a backup."
     },
-    "interpolationExplanationPhysiological": "Füsioloogiline tehisarumudel tuvastab sinu igapäevaste kõikumiste taga peituva suundumuse Kalmani silumisfunktsiooni abil, mida arvutatakse sinu seadmes. Mudel õpib sinu mõõtmistulemuste põhjal, kui palju sinu kaal päevast päeva ja nädalast nädalasse kõigub. Kõrgemad tugevused siluvad igapäevaseid kõikumisi rohkem, kuid reageerivad tegelikele muutustele aeglasemalt. Vali „{noneInterpol}“, et ühendada sinu mõõtmistulemused sirgjoontega; kiirus ja prognoos põhinevad sel juhul endiselt keskmisel silumisel.",
-    "@interpolationExplanationPhysiological": {
-        "description": "Explanation text for interpolation settings when the physiological AI model is on",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
     "physiologicalModel": "füsioloogiline tehisarumudel",
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
-    },
-    "physiologicalModelSubtitle": "Õpib sinu andmete põhjal, kuidas sinu kaal kõigub, ja seda täielikult sinu nutiseadmes.",
-    "@physiologicalModelSubtitle": {
-        "description": "Subtitle of the physiological AI model setting"
     },
     "note": "Märge",
     "@note": {
         "description": "Label of the optional note field of a measurement."
     },
-    "measuredWeight": "mõõdetud {weight}",
-    "@measuredWeight": {
-        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
-        "placeholders": {
-            "weight": {
-                "type": "String",
-                "example": "72.8 kg"
-            }
-        }
-    },
     "animatedMeasurements": "animeeritud mõõtmised",
     "@animatedMeasurements": {
         "description": "Title of the setting that animates the measurements in the line chart"
-    },
-    "animatedMeasurementsSubtitle": "Muuda diagramm natuke mängulisemaks.",
-    "@animatedMeasurementsSubtitle": {
-        "description": "Subtitle of the animated measurements setting"
     },
     "chart": "Diagramm",
     "@chart": {
@@ -1155,108 +433,20 @@
     "@chartStripes": {
         "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
     },
-    "chartStripesSubtitle": "Saad muuta kaaluandmeid diagrammilt lihtsamini loetavaks.",
-    "@chartStripesSubtitle": {
-        "description": "Subtitle of the chart stripes toggle."
-    },
     "trend": "trend",
     "@trend": {
         "description": "Current speed of the weight trend, as in 'trend / week'"
-    },
-    "dailyFluctuation": "päevane kõikumine",
-    "@dailyFluctuation": {
-        "description": "Typical difference of a measurement from the weight trend"
     },
     "targetProgress": "edenemine",
     "@targetProgress": {
         "description": "Share of the way to the target weight already covered"
     },
-    "weekdayPattern": "nädalane muster",
-    "@weekdayPattern": {
-        "description": "Mean difference of the measurements from the trend on each weekday"
-    },
-    "longestGap": "pikim vahemik",
-    "@longestGap": {
-        "description": "Longest run of days without a measurement"
-    },
-    "homeScreen": "Avavaade",
-    "@homeScreen": {
-        "description": "Title of the settings page for the stat cards above the chart"
-    },
-    "homeLayout": "Paigutus",
-    "@homeLayout": {
-        "description": "Heading of the layouts the stat cards above the chart can take"
-    },
-    "homeStatsHint": "Valimaks vahekaardi sisu, klõpsa seda.",
-    "@homeStatsHint": {
-        "description": "Hint below the preview of the stat cards above the chart"
-    },
-    "timeToTarget": "Aeg eesmärgini",
-    "@timeToTarget": {
-        "description": "Name of the stat with the time until the target weight is reached"
-    },
-    "defaultHomeStat": "Vaikimisi: {stat}",
-    "@defaultHomeStat": {
-        "description": "Entry for a stat card left to its default, which follows after the colon",
-        "placeholders": {
-            "stat": {
-                "type": "String",
-                "example": "Monthly trend"
-            }
-        }
-    },
-    "homeScreenSubtitle": "Vali graafiku kohal olevad statistilised andmed",
-    "@homeScreenSubtitle": {
-        "description": "Subtitle of the home screen settings"
-    },
-    "profileAndTarget": "Profiil ja eesmärk",
-    "@profileAndTarget": {
-        "description": "Title of the settings page for the name, the height and the target weight"
-    },
-    "profileAndTargetSubtitle": "Nimi, pikkus ja kaalueesmärk",
-    "@profileAndTargetSubtitle": {
-        "description": "Subtitle of the profile and target settings"
-    },
     "trendAndChart": "Trend ja diagramm",
     "@trendAndChart": {
         "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
     },
-    "trendAndChartSubtitle": "Vali silumine ja diagrammi stiil",
-    "@trendAndChartSubtitle": {
-        "description": "Subtitle of the trend and chart settings"
-    },
-    "unitsAndDates": "Ühikud ja kuupäevad",
-    "@unitsAndDates": {
-        "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Vali ühikud ja kuupäeva vorming",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
-    },
-    "statsBasisHint": "Statistika põhineb {sourceName} andmetel. Seda saab muuta seadistuste lehel „{page}“.",
-    "@statsBasisHint": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            },
-            "page": {
-                "type": "String",
-                "example": "Trend & chart"
-            }
-        }
-    },
     "expressiveShapes": "Ekspressiivsed kujundid",
     "@expressiveShapes": {
         "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
-    },
-    "expressiveShapesSubtitle": "Pöörlevad kujundid punktide asemel, kui suumid sisse.",
-    "@expressiveShapesSubtitle": {
-        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
-    },
-    "needsAnimatedMeasurements": "Saadaval ainult animeeritud mõõtmistega.",
-    "@needsAnimatedMeasurements": {
-        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

@@ -67,19 +67,6 @@ class MeasurementDatabaseBaseclass {
     streamController.add(measurements);
   }
 
-  /// get mean measurements
-  List<Measurement> averageMeasurements(List<Measurement> ms) {
-    if (ms.isEmpty) {
-      return ms;
-    }
-
-    final double meanWeight =
-        ms.fold(0.0, (double sum, Measurement m) => sum + m.weight) / ms.length;
-    return <Measurement>[
-      for (final Measurement m in ms) m.apply(weight: meanWeight),
-    ];
-  }
-
   /// get number of measurements
   int get nMeasurements => measurements.length;
 
@@ -91,14 +78,6 @@ class MeasurementDatabaseBaseclass {
 
   /// date of first measurement
   DateTime get firstDate => measurements.last.date;
-
-  /// time span between first and last measurement in days
-  int get measuredTimeSpan =>
-      isEmpty ? 0 : lastDate.difference(firstDate).inDays;
-
-  /// duration between first and last measurement
-  Duration get measurementDuration =>
-      isEmpty ? Duration.zero : lastDate.difference(firstDate);
 
   /// get largest measurement
   Measurement? get max {
@@ -188,20 +167,6 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
                 other.key != exceptKey && other.measurement.isIdentical(m),
           )
           .firstOrNull;
-
-  /// check if measurement exists on date
-  bool existsMeasurementOnDate(DateTime date) =>
-      dayInMeasurements(date, measurements);
-
-  /// return
-  Measurement? measurementOnDate(DateTime date) {
-    for (final Measurement m in measurements) {
-      if (date.sameDay(m.date)) {
-        return m;
-      }
-    }
-    return null;
-  }
 
   /// Stores [m], unless another measurement is identical to it.
   Future<SaveResult> insertMeasurement(Measurement m) async {
@@ -442,7 +407,4 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
   /// date of first measurement
   @override
   DateTime get firstDate => sortedMeasurements.last.measurement.date;
-
-  /// get largest measurement
-  Measurement get latestMeasurement => sortedMeasurements.first.measurement;
 }

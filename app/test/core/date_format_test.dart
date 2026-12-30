@@ -41,7 +41,6 @@ void main() {
       final BuildContext context = await pumpLocale(tester, 'de');
 
       expect(notifier.dateFormat(context).format(date), '14.09.2026');
-      expect(notifier.dayFormat(context).format(date), '14.09.');
     });
 
     testWidgets('keeps the day before the month in Italian', (
@@ -50,7 +49,6 @@ void main() {
       final BuildContext context = await pumpLocale(tester, 'it');
 
       expect(notifier.dateFormat(context).format(date), '14/09/2026');
-      expect(notifier.dayFormat(context).format(date), '14/09');
     });
   });
 }

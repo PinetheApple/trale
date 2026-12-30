@@ -1,9 +1,5 @@
 {
     "@@locale": "en",
-    "experimentalFeatures": "experimental features",
-    "@experimentalFeatures": {
-        "description": "Label for experimental features section"
-    },
     "looseWeight": "Lose weight",
     "@looseWeight": {
         "description": "Lose weight switch label (label name loose is a typo!)."
@@ -12,97 +8,11 @@
     "@gainWeight": {
         "description": "Gain weight switch label."
     },
-    "maintainWeight": "Maintain weight",
-    "@maintainWeight": {
-        "description": "Name of the goal to keep the weight within a range around the target weight."
-    },
-    "weightGoalSubtitle": "Choose whether to lose, maintain or gain weight.",
-    "@weightGoalSubtitle": {
-        "description": "Subtitle of the goal selector in the target weight dialog."
-    },
-    "targetRange": "Target range",
-    "@targetRange": {
-        "description": "Label of the target weight range of the maintain goal."
-    },
-    "targetRangeDaysIn": "holding your weight steady",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "and still holding your weight steady",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} until you're back at your target weight",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "not at your target weight",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
-    "inTargetRangeShort": "in range",
-    "@inTargetRangeShort": {
-        "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": "in",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
-    },
     "days": "days",
-    "dayUnit": "{count, plural, one{day} other{days}}",
-    "@dayUnit": {
-        "description": "Unit after a number of days, e.g. '3' + 'days'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "weekUnit": "{count, plural, one{week} other{weeks}}",
-    "@weekUnit": {
-        "description": "Unit after a number of weeks, e.g. '6' + 'weeks'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "monthUnit": "{count, plural, one{month} other{months}}",
-    "@monthUnit": {
-        "description": "Unit after a number of months, e.g. '4' + 'months'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "yearUnit": "{count, plural, one{year} other{years}}",
-    "@yearUnit": {
-        "description": "Unit after a number of years, e.g. '5' + 'years'. Only the unit; the number is shown separately.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
     "week": "week",
     "month": "month",
     "year": "year",
     "today": "today",
-    "weightForecast": "forecast",
-    "@weightForecast": {
-        "description": "Header for the weight forecast card (today, +1 week, +1 month)"
-    },
     "all": "all",
     "@all": {
         "description": "Stats range: use all data"
@@ -147,17 +57,9 @@
     "@backupReminderButton": {
         "description": "Back up now"
     },
-    "backupSuccess": "Backup successfully exported",
-    "@backupSuccess": {
-        "description": "Back successfully exported"
-    },
     "backupInterval": "Backup interval",
     "@backupInterval": {
         "description": "Frequency of backup interval"
-    },
-    "lastBackup": "last backup",
-    "@lastBackup": {
-        "description": "Time of last backup"
     },
     "nextBackup": "next backup",
     "@nextBackup": {
@@ -166,10 +68,6 @@
     "stats": "Statistics",
     "@stats": {
         "description": "Header for statistics section"
-    },
-    "allTimeStats": "All-time stats",
-    "@allTimeStats": {
-        "description": "Header for all-time statistics section"
     },
     "trale": "pine-trale",
     "@trale": {
@@ -196,10 +94,6 @@
     "@userSettings": {
         "description": "Settings to customize user experience"
     },
-    "dangerzone": "Danger zone",
-    "@dangerzone": {
-        "description": "Settings which cannot be undone."
-    },
     "settings": "Settings",
     "@settings": {
         "description": "Name of settings menu"
@@ -211,10 +105,6 @@
     "about": "About",
     "@about": {
         "description": "Name of about menu section"
-    },
-    "defaultLang": "System default",
-    "@defaultLang": {
-        "description": "System default language."
     },
     "language": "Language",
     "@language": {
@@ -228,21 +118,9 @@
     "@translate": {
         "description": "translate {trale}"
     },
-    "translateSubtitle": "Help translate the app",
-    "@translateSubtitle": {
-        "description": "translate subtitle"
-    },
     "export": "Export all measurements",
     "@export": {
         "description": "Export all measurements"
-    },
-    "exportSubtitle": "This exposes all measurements to all apps.",
-    "@exportSubtitle": {
-        "description": "This exposes all measurements to all apps."
-    },
-    "exportDialog": "This will export all measurements to the external storage. Writing permissions are needed.",
-    "@exportDialog": {
-        "description": "This will export all measurements to the external storage. Writing permissions are needed."
     },
     "open": "Open",
     "@open": {
@@ -256,18 +134,6 @@
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "Import measurements from a backup or a .csv file.",
-    "@importSubtitle": {
-        "description": "Import measurements from txt backup or .csv file."
-    },
-    "amoled": "Black",
-    "@amoled": {
-        "description": "AMOLED"
-    },
-    "amoledSubtitle": "Change background color to true black for dark mode.",
-    "@amoledSubtitle": {
-        "description": "Change background color to true black for dark mode."
-    },
     "reset": "Reset app",
     "@reset": {
         "description": "Factory reset app."
@@ -276,43 +142,9 @@
     "@factoryReset": {
         "description": "Factory reset app."
     },
-    "factoryResetSubtitle": "Reset all settings and delete all measurements.",
-    "@factoryResetSubtitle": {
-        "description": "Reset all settings and delete all measurements."
-    },
-    "factoryResetDialog": "Reset application to default? This will delete all settings, and added measurements. This can not be undone.",
-    "@factoryResetDialog": {
-        "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
-    },
     "delete": "Delete",
     "@delete": {
         "description": "delete"
-    },
-    "importingAbort": "Import cancelled.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
-    "importSuccess": "{count} measurements added",
-    "@importSuccess": {
-        "description": "Count of measurements successfully imported.",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "importFileError": "Could not read the selected file. Please try again or use a different file.",
-    "@importFileError": {
-        "description": "Error shown when the selected file cannot be read."
-    },
-    "importNoMeasurements": "No valid measurements found in the selected file. Please check the file format.",
-    "@importNoMeasurements": {
-        "description": "Warning shown when the file was read but no valid measurements were parsed."
-    },
-    "importDialog": "Import all measurements to the current database. This can not be undone!",
-    "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
     },
     "restoreSettings": "Restore settings",
     "@restoreSettings": {
@@ -321,14 +153,6 @@
     "home": "Home",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Yes",
-    "@yes": {
-        "description": "yes"
-    },
-    "ok": "OK",
-    "@ok": {
-        "description": "ok"
     },
     "save": "Save",
     "@save": {
@@ -350,10 +174,6 @@
     "@assets": {
         "description": "assets"
     },
-    "packages": "packages",
-    "@packages": {
-        "description": "packages"
-    },
     "loading": "Loading",
     "@loading": {
         "description": "loading"
@@ -366,43 +186,13 @@
     "@version": {
         "description": "version"
     },
-    "tpl": "Third-party licenses",
-    "@tpl": {
-        "description": "third-party licences"
-    },
     "licence": "License",
     "@licence": {
         "description": "licence"
     },
-    "sourcecode": "Source code",
-    "@sourcecode": {
-        "description": "source code"
-    },
     "changelog": "Changelog",
     "@changelog": {
         "description": "changelog"
-    },
-    "openIssue": "Open an issue",
-    "@openIssue": {
-        "description": "open an issue"
-    },
-    "undertpl": "© {years} by {author} under {licence} licence",
-    "@undertpl": {
-        "description": "String to show third-party license.",
-        "placeholders": {
-            "years": {
-                "type": "String",
-                "example": "2019"
-            },
-            "author": {
-                "type": "String",
-                "example": "Linux foundation"
-            },
-            "licence": {
-                "type": "String",
-                "example": "MIT"
-            }
-        }
     },
     "addWeight": "Enter your weight",
     "@addWeight": {
@@ -412,47 +202,13 @@
     "@note": {
         "description": "Label of the optional note field of a measurement."
     },
-    "measuredWeight": "measured {weight}",
-    "@measuredWeight": {
-        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
-        "placeholders": {
-            "weight": {
-                "type": "String",
-                "example": "72.8 kg"
-            }
-        }
-    },
     "animatedMeasurements": "animated measurements",
     "@animatedMeasurements": {
         "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
     },
-    "animatedMeasurementsSubtitle": "Make the chart a little more playful.",
-    "@animatedMeasurementsSubtitle": {
-        "description": "Subtitle of the animated measurements setting"
-    },
     "expressiveShapes": "Expressive shapes",
     "@expressiveShapes": {
         "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
-    },
-    "expressiveShapesSubtitle": "Spinning shapes instead of dots once you zoom in.",
-    "@expressiveShapesSubtitle": {
-        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
-    },
-    "enterWeightManually": "Tap to type the weight",
-    "@enterWeightManually": {
-        "description": "Accessibility label of the weight bar in the add weight dialog, which turns into a text field when tapped."
-    },
-    "decreaseWeight": "Decrease weight",
-    "@decreaseWeight": {
-        "description": "Accessibility label of the minus button below the weight ruler, which lowers the weight by one tick."
-    },
-    "increaseWeight": "Increase weight",
-    "@increaseWeight": {
-        "description": "Accessibility label of the plus button below the weight ruler, which raises the weight by one tick."
-    },
-    "addHeight": "Enter your height",
-    "@addHeight": {
-        "description": "Enter your height"
     },
     "height": "height",
     "@height": {
@@ -466,10 +222,6 @@
     "@interpolation": {
         "description": "interpolation"
     },
-    "showUserData": "show my data",
-    "@showUserData": {
-        "description": "Toggle label to show user's own data in the interpolation preview"
-    },
     "chart": "Chart",
     "@chart": {
         "description": "Title of the personalization section that customizes the chart."
@@ -478,17 +230,9 @@
     "@chartStripes": {
         "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
     },
-    "chartStripesSubtitle": "Make weights easier to read off the chart.",
-    "@chartStripesSubtitle": {
-        "description": "Subtitle of the chart stripes toggle."
-    },
     "scientificChart": "Scientific chart",
     "@scientificChart": {
         "description": "Toggle label for drawing the trend as a line with the range the measurements are expected in; only available with the physiological AI model."
-    },
-    "scientificChartSubtitle": "Show the trend as a line with the range in which about 95 of 100 measurements are expected, once you have measured on seven days.",
-    "@scientificChartSubtitle": {
-        "description": "Subtitle of the scientific chart toggle."
     },
     "strength": "strength",
     "@strength": {
@@ -510,145 +254,29 @@
     "@strong": {
         "description": "strong interpolation"
     },
-    "welcome": "Welcome",
-    "@welcome": {
-        "description": "welcome"
-    },
-    "onBoarding1": "This simplistic Material-You-design app helps you to reach your dream weight! Whether you want to gain weight, lose weight or simply maintain your weight: Reliable weight predictions and versatile statistics help you to stay on track. \n\n Join our community today to trace yourself. \n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
-    "@onBoarding1": {
-        "description": "Text of 1st onBoarding screen."
-    },
-    "onBoarding2": "Choose one out of six themes to personalize your app. Which one does express your feelings the best?",
-    "@onBoarding2": {
-        "description": "Text of 2nd onBoarding screen."
-    },
-    "onBoarding3": "Thank you for giving our app a try. 🙂\n\n If you like the app, we would be very happy about your feedback, a contribution on Github or a coffee. In return, we spare you annoying and privacy-critical ads.",
-    "@onBoarding3": {
-        "description": "Text of 3rd onBoarding screen."
-    },
-    "onBoarding2Title": "Style",
-    "@onBoarding2Title": {
-        "description": "Title of 2nd onBoarding screen."
-    },
-    "onBoarding3Title": "Privacy",
-    "@onBoarding3Title": {
-        "description": "Title of 3rd onBoarding screen."
-    },
     "skip": "Skip",
     "@skip": {
         "description": "Skip onboarding screen."
-    },
-    "startApp": "Start",
-    "@startApp": {
-        "description": "Press to start the app."
     },
     "targetWeight": "Target weight",
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Setting a target weight is very important and a step in the right direction. Having a goal in mind motivates you to do more to achieve it.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
-    "targetWeightShort": "Target",
-    "@targetWeightShort": {
-        "description": "Short label to show for indicating target weight in line chart."
-    },
-    "addUserName": "How shall we call you?",
-    "@addUserName": {
-        "description": "How shall we call you?"
-    },
     "name": "name",
     "@name": {
         "description": "Name"
-    },
-    "addTargetWeight": "Add target weight",
-    "@addTargetWeight": {
-        "description": "Press to add a target weight."
     },
     "targetWeightEnabled": "Target weight",
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."
     },
-    "targetWeightEnabledSubtitle": "Set a target weight and track your progress.",
-    "@targetWeightEnabledSubtitle": {
-        "description": "Subtitle for the target weight toggle."
-    },
-    "targetWeightDate": "Target date",
-    "@targetWeightDate": {
-        "description": "The date by which the user wants to reach their target weight."
-    },
-    "targetWeightDateSubtitle": "Set a target date or rate to reach your goal in time.",
-    "@targetWeightDateSubtitle": {
-        "description": "Subtitle for the target date toggle."
-    },
-    "addTargetWeightDate": "Set target date",
-    "@addTargetWeightDate": {
-        "description": "Press to set a target date for reaching target weight."
-    },
-    "targetWeightRate": "Rate",
-    "@targetWeightRate": {
-        "description": "The rate of weight change per week to reach target weight."
-    },
-    "perWeek": "/week",
-    "@perWeek": {
-        "description": "Per week suffix for weight rate."
-    },
-    "targetWeightPrompt": "A current weight measurement is needed to calculate the target date and rate. You can also pick an older date to start the target line from that point.",
-    "@targetWeightPrompt": {
-        "description": "Explanation shown when prompting the user to add a weight for target date/rate."
-    },
     "targetWeightRateAdvice": "Choose a moderate rate. Too low and progress will be hard to notice; too high and you risk losing muscle mass instead of fat.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
     },
-    "startDate": "Start date",
-    "@startDate": {
-        "description": "The starting date from which the target weight timeline begins."
-    },
-    "faqtext": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository.",
-    "@faqtext": {
-        "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
-    },
-    "faq_q1": "The feature/function X is missing. When will it be implemented?",
-    "@faq_q1": {
-        "description": "The feature/function X is missing. When will it be implemented?"
-    },
-    "faq_a1": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding too many features makes the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request.",
-    "@faq_a1": {
-        "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
-    },
-    "faq_q2": "Can I see once again the intro/onboarding screen?",
-    "@faq_q2": {
-        "description": "Can I see once again the intro/onboarding screen?"
-    },
-    "faq_a2": "Yes for sure! Just press the icon below.",
-    "@faq_a2": {
-        "description": "Yes for sure! Simple press the icon below."
-    },
-    "faq_a2_widget": "Return to onboarding screen",
-    "@faq_a2_widget": {
-        "description": "Return to onboarding screen"
-    },
-    "faq_q3": "What is the app icon showing?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "faq_a3": "A howling wolf sitting, its tail partially hidden by the letter 't', and the letter 'r'.",
     "@faq_a3": {
         "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
-    "faq_q4": "Can I enter a target weight below 50 kg / 110 lb / 7.9 st?",
-    "@faq_q4": {
-        "description": "Can I enter a target weight below 50 kg / 110 lb / 7.9 st?"
-    },
-    "faq_a4": "Yes, by providing your height.\n\nAnorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below 50 kg / 110 lb / 7.9 st. Entering your height allows us to calculate a minimum target weight corresponding to a BMI of 18.5.",
-    "@faq_a4": {
-        "description": "Yes, by providing your height.\nAnorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below 50 kg / 110 lb / 7.9 st. Entering your height allows us to calculate a minimum target weight corresponding to a BMI of 18.5."
-    },
-    "target_weight_warning": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below 50 kg / 110 lb / 7.9 st and BMIs below 18.5.",
-    "@target_weight_warning": {
-        "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. To support prevention efforts, we do not allow target weights below  50 kg / 110 lb / 7.9 st and BMIs below 18.5."
     },
     "max": "max",
     "@max": {
@@ -670,18 +298,6 @@
     "@schemeVariant": {
         "description": "(Color) scheme variant label."
     },
-    "schemeVariantDescription": "Choose a variant to determine how the color scheme is created from the selected seed color.",
-    "@schemeVariantDescription": {
-        "description": "Description for scheme variant selection."
-    },
-    "themeDescription": "Choose a seed color to determine the color scheme.",
-    "@themeDescription": {
-        "description": "Description for theme selection."
-    },
-    "additionalSettings": "additional settings",
-    "@additionalSettings": {
-        "description": "additional settings"
-    },
     "mean": "mean",
     "@mean": {
         "description": "The mathematical quantity (arithmetic mean)"
@@ -690,120 +306,14 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "measurementFrequency": "measurement frequency",
-    "@measurementFrequency": {
-        "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
-    },
-    "targetWeightReached": "you reached your target weight!",
-    "@targetWeightReached": {
-        "description": "Message shown when the user reached their target weight."
-    },
-    "targetWeightReachedIn": "left to reach {weight}",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...' and ends with the target weight and its unit.",
-        "placeholders": {
-            "weight": {
-                "type": "String",
-                "example": "81 kg"
-            }
-        }
-    },
-    "maxStreak": "longest streak",
-    "@maxStreak": {
-        "description": "The longest streak of measurements"
-    },
-    "currentStreak": "current streak",
-    "@currentStreak": {
-        "description": "The current streak of measurements"
-    },
-    "timeSinceFirstMeasurement": "time since first measurement",
-    "@timeSinceFirstMeasurement": {
-        "description": "A brief sentence describing the duration from the first measurement to the present"
-    },
     "firstDay": "First day",
     "@firstDay": {
         "description": "First displayed day of the week"
     },
-    "highContrast": "High contrast",
-    "@highContrast": {
-        "description": "High contrast mode label (accessibility setting)."
-    },
     "bmi": "BMI",
-    "importLongDescription": "You can import data. This will not delete your existing data and any duplicate entries will be ignored. 'json' backups and 'txt' files from trale and 'csv' files from OpenScales are supported. In 'csv' files, the columns must be named 'weight' and 'datetime'; otherwise, the first column will be parsed as a date and the second as a weight. If you are using a custom 'txt' file, it should have one of the following formats:",
-    "@importLongDescription": {
-        "description": "Explanation of which files are supported by import."
-    },
-    "donation": "Donation",
-    "@donation": {
-        "description": "Donation title"
-    },
-    "donationSubtitle": "Support the development of trale",
-    "@donationSubtitle": {
-        "description": "Donation subtitle"
-    },
-    "customization": "Customization",
-    "@customization": {
-        "description": "Customization section title"
-    },
-    "themeSubtitle": "Set the color scheme",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Set the language",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Data settings",
-    "@dataSettings": {
-        "description": "Data settings section title"
-    },
-    "importAndExport": "Import and export",
-    "@importAndExport": {
-        "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Save and load your data",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
-    },
-    "aboutTheApp": "About the app",
-    "@aboutTheApp": {
-        "description": "About the app section title"
-    },
-    "faqSubtitle": "Find answers to common questions",
-    "@faqSubtitle": {
-        "description": "FAQ settings subtitle"
-    },
-    "aboutSubtitle": "Version and license information",
-    "@aboutSubtitle": {
-        "description": "About settings subtitle"
-    },
-    "interpolationExplanation": "Interpolation uses state-of-the-art Gaussian filtering to smooth your weight curve and create a clearer trend. Higher strength levels reduce daily fluctuations but may hide short-term changes. Choose '{noneInterpol}' to see your raw measurements, though extrapolation will still use soft smoothing.",
-    "@interpolationExplanation": {
-        "description": "Explanation text for interpolation settings",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
-    "interpolationExplanationPhysiological": "The physiological AI model finds the trend behind your daily ups and downs with a Kalman smoother, computed on your device. It learns from your measurements how much your weight varies from day to day and from week to week. Higher strengths smooth out more of the day-to-day fluctuations but follow real changes more slowly. Choose '{noneInterpol}' to connect your measurements with straight lines; the rate and the projection then still come from the medium smoothing.",
-    "@interpolationExplanationPhysiological": {
-        "description": "Explanation text for interpolation settings when the physiological AI model is on",
-        "placeholders": {
-            "noneInterpol": {
-                "type": "String",
-                "example": "none"
-            }
-        }
-    },
     "physiologicalModel": "physiological AI model",
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
-    },
-    "physiologicalModelSubtitle": "Learns from your data how your weight varies, entirely on your device.",
-    "@physiologicalModelSubtitle": {
-        "description": "Subtitle of the physiological AI model setting"
     },
     "autoStrength": "automatic strength",
     "@autoStrength": {
@@ -833,30 +343,6 @@
             }
         }
     },
-    "needsAnimatedMeasurements": "Only available with animated measurements.",
-    "@needsAnimatedMeasurements": {
-        "description": "Line under a setting that is greyed out because the animated measurements are off"
-    },
-    "needsPhysiologicalModel": "Only available with the physiological AI model.",
-    "@needsPhysiologicalModel": {
-        "description": "Line under a setting that is greyed out because the physiological AI model is off"
-    },
-    "needsSmoothing": "Not available without smoothing.",
-    "@needsSmoothing": {
-        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
-    },
-    "strengthIsAutomatic": "Set automatically.",
-    "@strengthIsAutomatic": {
-        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
-    },
-    "unitTitle": "Unit",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Date settings",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Format",
     "@format": {
         "description": "Format label"
@@ -864,26 +350,6 @@
     "defaultFormat": "Default",
     "@defaultFormat": {
         "description": "Default format option"
-    },
-    "openIssueSubtitle": "Help improve the app by providing feedback.",
-    "@openIssueSubtitle": {
-        "description": "Open issue subtitle for feedback"
-    },
-    "starOnGithub": "Star on GitHub",
-    "@starOnGithub": {
-        "description": "Star banner title"
-    },
-    "starOnGithubSubtitle": "Support us with a star.",
-    "@starOnGithubSubtitle": {
-        "description": "Star banner subtitle"
-    },
-    "aboutDescription1": "A simple weight log with short-term extrapolation.",
-    "@aboutDescription1": {
-        "description": "About page first paragraph"
-    },
-    "aboutDescription2": "Your privacy is respected. No revenue sources in the app, nor error logs sent. Please open an issue if you have problems.",
-    "@aboutDescription2": {
-        "description": "About page second paragraph"
     },
     "aboutFork": "pine-trale is a fork of trale, made by QuantumPhysique.",
     "@aboutFork": {
@@ -901,37 +367,9 @@
     "@notifications": {
         "description": "Notifications section title in settings"
     },
-    "reminderTitle": "Reminder",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
-    },
-    "reminderSubtitle": "Remind yourself to log your weight",
-    "@reminderSubtitle": {
-        "description": "Subtitle shown in settings overview for reminder"
-    },
-    "reminderEnable": "Enable reminder",
-    "@reminderEnable": {
-        "description": "Label for the reminder on/off toggle"
-    },
-    "reminderEnableSubtitle": "Get notified to log your weight",
-    "@reminderEnableSubtitle": {
-        "description": "Subtitle for the reminder toggle"
-    },
     "reminderDaysTitle": "Days",
     "@reminderDaysTitle": {
         "description": "Section title for selecting reminder days"
-    },
-    "reminderTimeTitle": "Time",
-    "@reminderTimeTitle": {
-        "description": "Section title for selecting reminder time"
-    },
-    "reminderTimeLabel": "Reminder time",
-    "@reminderTimeLabel": {
-        "description": "Label next to the time picker"
-    },
-    "reminderExplanation": "You will receive a notification on the selected days at the chosen time, but only if you have not yet logged a measurement that day.",
-    "@reminderExplanation": {
-        "description": "Explanation text shown below the reminder settings"
     },
     "reminderNotificationTitle": "Time to weigh in!",
     "@reminderNotificationTitle": {
@@ -940,14 +378,6 @@
     "reminderNotificationBody": "You haven't logged your weight today yet.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "calorie deficit",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
-    "diffFromTarget": "Diff. from target",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Stats range",
     "@statsRange": {
@@ -965,115 +395,13 @@
     "@dates": {
         "description": "Section title for the date range in the stats range selector"
     },
-    "customDateHint": "Long press a date to unset it. An unset start date means from the first measurement, an unset end date means until today.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
-    },
-    "statsSourceTitle": "Statistics basis",
-    "@statsSourceTitle": {
-        "description": "Title for the stats data source selector (interpolation vs. raw measurements)"
-    },
-    "statsSourceExplanation": "Interpolated values smooth out daily fluctuations caused by hydration, meal timing, and other factors, giving a clearer picture of your true weight trend. Raw measurements reflect exactly what you recorded but can vary considerably from day to day. Using the interpolated curve helps you track real progress rather than short-term noise.",
-    "@statsSourceExplanation": {
-        "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
-    },
-    "statsBasisHint": "Statistics are based on {sourceName}. You can change this in the settings under “{page}”.",
-    "@statsBasisHint": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
-        "placeholders": {
-            "sourceName": {
-                "type": "String",
-                "example": "interpolation"
-            },
-            "page": {
-                "type": "String",
-                "example": "Trend & chart"
-            }
-        }
-    },
-    "bmiSevereUnderweight": "Severely underweight",
-    "@bmiSevereUnderweight": {
-        "description": "BMI category label for BMI < 17"
-    },
-    "bmiUnderweight": "Underweight",
-    "@bmiUnderweight": {
-        "description": "BMI category label for BMI 17–18.5"
-    },
-    "bmiNormal": "Normal weight",
-    "@bmiNormal": {
-        "description": "BMI category label for BMI 18.5–25"
-    },
-    "bmiOverweight": "Overweight",
-    "@bmiOverweight": {
-        "description": "BMI category label for BMI 25–30"
-    },
-    "bmiObese": "Obese",
-    "@bmiObese": {
-        "description": "BMI category label for BMI > 30"
-    },
-    "qp_defaultLangLabel": "System default",
-    "@qp_defaultLangLabel": {
-        "description": "Label for the system-default language option"
-    },
     "qp_language": "Language",
     "@qp_language": {
         "description": "Language settings title"
     },
-    "qp_languageSubtitle": "Select display language",
-    "@qp_languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "qp_translate": "Translate",
-    "@qp_translate": {
-        "description": "Banner title prompting users to help translate the app"
-    },
     "qp_theme": "Theme",
     "@qp_theme": {
         "description": "Theme settings title"
-    },
-    "qp_themeSubtitle": "Colour palette and scheme",
-    "@qp_themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "qp_darkMode": "Dark mode",
-    "@qp_darkMode": {
-        "description": "Dark mode setting label"
-    },
-    "qp_darkModeAuto": "Auto",
-    "@qp_darkModeAuto": {
-        "description": "Dark mode option: follow system"
-    },
-    "qp_darkModeLight": "Light",
-    "@qp_darkModeLight": {
-        "description": "Dark mode option: always light"
-    },
-    "qp_darkModeDark": "Dark",
-    "@qp_darkModeDark": {
-        "description": "Dark mode option: always dark"
-    },
-    "qp_amoled": "True black",
-    "@qp_amoled": {
-        "description": "AMOLED pure-black mode label"
-    },
-    "qp_amoledSubtitle": "Use pure black background in dark mode",
-    "@qp_amoledSubtitle": {
-        "description": "AMOLED mode subtitle"
-    },
-    "qp_highContrast": "Contrast",
-    "@qp_highContrast": {
-        "description": "Contrast level setting label"
-    },
-    "qp_themePalette": "Colour palette",
-    "@qp_themePalette": {
-        "description": "Palette selection section title"
-    },
-    "qp_schemeVariant": "Colour scheme variant",
-    "@qp_schemeVariant": {
-        "description": "Scheme variant selection section title"
-    },
-    "qp_reminderTitle": "Reminders",
-    "@qp_reminderTitle": {
-        "description": "Reminder settings title"
     },
     "qp_reminderEnabled": "Enable reminders",
     "@qp_reminderEnabled": {
@@ -1083,85 +411,9 @@
     "@qp_reminderDays": {
         "description": "Section title for selecting reminder days"
     },
-    "qp_reminderTime": "Reminder time",
-    "@qp_reminderTime": {
-        "description": "Section title for selecting reminder time"
-    },
-    "qp_firstDayOfWeek": "First day of week",
-    "@qp_firstDayOfWeek": {
-        "description": "First day of week setting label"
-    },
-    "qp_firstDayDefault": "Default (locale)",
-    "@qp_firstDayDefault": {
-        "description": "First day of week option: use locale default"
-    },
-    "qp_dateFormat": "Date format",
-    "@qp_dateFormat": {
-        "description": "Date format setting label"
-    },
-    "qp_changelogTitle": "What's new",
-    "@qp_changelogTitle": {
-        "description": "Changelog sheet title"
-    },
-    "qp_settings": "Settings",
-    "@qp_settings": {
-        "description": "Settings overview page title"
-    },
-    "qp_customization": "Customization",
-    "@qp_customization": {
-        "description": "Customization settings group title"
-    },
-    "qp_notifications": "Notifications",
-    "@qp_notifications": {
-        "description": "Notifications settings group title"
-    },
     "healthConnect": "Health Connect",
     "@healthConnect": {
         "description": "Title of the Health Connect page and tile"
-    },
-    "healthConnectSubtitle": "Sync measurements with Health Connect",
-    "@healthConnectSubtitle": {
-        "description": "Subtitle of the Health Connect settings option"
-    },
-    "healthConnectWarningTitle": "Privacy Advisory",
-    "@healthConnectWarningTitle": {
-        "description": "Title of the privacy advisory card"
-    },
-    "healthConnectWarningText": "Enabling Health Connect gives other authorized apps on your device access to your weight data. Please check these apps before enabling the setting.",
-    "@healthConnectWarningText": {
-        "description": "Text warning the user about privacy implications of sharing data with Health Connect"
-    },
-    "healthConnectEnable": "Enable Health Connect",
-    "@healthConnectEnable": {
-        "description": "Label for the master toggle to enable/disable Health Connect integration"
-    },
-    "healthConnectImport": "Import weight data",
-    "@healthConnectImport": {
-        "description": "Label for importing weight data from Health Connect"
-    },
-    "healthConnectImportDesc": "Automatically import weight records logged in Health Connect",
-    "@healthConnectImportDesc": {
-        "description": "Description for the import toggle"
-    },
-    "healthConnectExport": "Export weight data",
-    "@healthConnectExport": {
-        "description": "Label for exporting weight data to Health Connect"
-    },
-    "healthConnectExportDesc": "Automatically write weights logged in pine-trale to Health Connect",
-    "@healthConnectExportDesc": {
-        "description": "Description for the export toggle"
-    },
-    "healthConnectSyncNow": "Sync now",
-    "@healthConnectSyncNow": {
-        "description": "Label for manual sync trigger button"
-    },
-    "healthConnectImportHistory": "Import all history",
-    "@healthConnectImportHistory": {
-        "description": "Label for button to import all historical measurements"
-    },
-    "healthConnectExportHistory": "Export all history",
-    "@healthConnectExportHistory": {
-        "description": "Label for button to export all historical measurements"
     },
     "healthConnectNotAvailable": "Health Connect is not supported or not installed on this device.",
     "@healthConnectNotAvailable": {
@@ -1197,14 +449,6 @@
             }
         }
     },
-    "healthConnectSyncError": "Failed to sync with Health Connect.",
-    "@healthConnectSyncError": {
-        "description": "Error message shown when synchronization fails"
-    },
-    "healthConnectPermissionsRequired": "Permissions are required to sync. Please enable them.",
-    "@healthConnectPermissionsRequired": {
-        "description": "Warning message when required permissions are not granted"
-    },
     "healthConnectImportNothingFound": "No weight records found in Health Connect.",
     "@healthConnectImportNothingFound": {
         "description": "Message shown when Health Connect returned no weight records to import"
@@ -1234,49 +478,13 @@
     "@trend": {
         "description": "Current speed of the weight trend, as in 'trend / week'"
     },
-    "dailyFluctuation": "daily fluctuation",
-    "@dailyFluctuation": {
-        "description": "Typical difference of a measurement from the weight trend"
-    },
     "targetProgress": "progress",
     "@targetProgress": {
         "description": "Share of the way to the target weight already covered"
     },
-    "weekdayPattern": "weekday pattern",
-    "@weekdayPattern": {
-        "description": "Mean difference of the measurements from the trend on each weekday"
-    },
-    "longestGap": "longest gap",
-    "@longestGap": {
-        "description": "Longest run of days without a measurement"
-    },
-    "profileAndTarget": "Profile & target",
-    "@profileAndTarget": {
-        "description": "Title of the settings page for the name, the height and the target weight"
-    },
-    "profileAndTargetSubtitle": "Your name, height and target weight",
-    "@profileAndTargetSubtitle": {
-        "description": "Subtitle of the profile and target settings"
-    },
     "trendAndChart": "Trend & chart",
     "@trendAndChart": {
         "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
-    },
-    "trendAndChartSubtitle": "Set the smoothing and chart style",
-    "@trendAndChartSubtitle": {
-        "description": "Subtitle of the trend and chart settings"
-    },
-    "unitsAndDates": "Units & dates",
-    "@unitsAndDates": {
-        "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Set the units and the date format",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
-    },
-    "timeToTarget": "Time to target",
-    "@timeToTarget": {
-        "description": "Name of the stat with the time until the target weight is reached"
     },
     "rulerTrend": "Trend",
     "@rulerTrend": {
@@ -1725,16 +933,6 @@
     "goalDate": "Goal date",
     "@goalDate": {
         "description": "Label of the day the trend reaches the target weight at its pace"
-    },
-    "aroundDay": "Around {day}",
-    "@aroundDay": {
-        "description": "Estimated day",
-        "placeholders": {
-            "day": {
-                "type": "String",
-                "example": "12 February"
-            }
-        }
     },
     "notAtThisPace": "Not at this pace",
     "@notAtThisPace": {
@@ -3281,16 +2479,6 @@
     "removeRow": "Remove {row}",
     "@removeRow": {
         "description": "Button that removes a row",
-        "placeholders": {
-            "row": {
-                "type": "String",
-                "example": "Pace"
-            }
-        }
-    },
-    "addRow": "Add {row}",
-    "@addRow": {
-        "description": "Button that adds a row",
         "placeholders": {
             "row": {
                 "type": "String",

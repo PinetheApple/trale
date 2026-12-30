@@ -46,24 +46,6 @@ extension ThemeStateExtension on TraleNotifier {
     }
   }
 
-  /// Advance to the next zoom level.
-  void nextZoomLevel() {
-    final ZoomLevel newLevel = _prefs.zoomLevel.next;
-    if (newLevel != _prefs.zoomLevel) {
-      _prefs.zoomLevel = newLevel;
-      notify;
-    }
-  }
-
-  /// Zoom out one step.
-  void zoomOut() {
-    final ZoomLevel newLevel = _prefs.zoomLevel.zoomOut;
-    if (newLevel != _prefs.zoomLevel) {
-      _prefs.zoomLevel = newLevel;
-      notify;
-    }
-  }
-
   /// Whether a wave runs through the measurements in the chart now and then.
   bool get animatedMeasurements => _prefs.animatedMeasurements;
 
@@ -83,15 +65,6 @@ extension ThemeStateExtension on TraleNotifier {
   set expressiveShapes(bool value) {
     if (value != _prefs.expressiveShapes) {
       _prefs.expressiveShapes = value;
-      notify;
-    }
-  }
-
-  /// Zoom in one step.
-  void zoomIn() {
-    final ZoomLevel newLevel = _prefs.zoomLevel.zoomIn;
-    if (newLevel != _prefs.zoomLevel) {
-      _prefs.zoomLevel = newLevel;
       notify;
     }
   }

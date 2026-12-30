@@ -2,7 +2,7 @@ part of '../trale_notifier.dart';
 
 /// Extension on [TraleNotifier] holding stats and date-format state.
 ///
-/// [dateFormat], [dayFormat], [datePrintFormat] are delegated to
+/// [dateFormat] and [datePrintFormat] are delegated to
 /// [QPDisplayStateExtension] on [QPNotifier].
 extension StatsStateExtension on TraleNotifier {
   // ── Delegates to QPDisplayStateExtension ─────────────────────────────────
@@ -11,12 +11,6 @@ extension StatsStateExtension on TraleNotifier {
   DateFormat dateFormat(BuildContext context) {
     final QPNotifier n = this;
     return n.dateFormat(context);
-  }
-
-  /// Returns a locale-aware [DateFormat] for day/month display.
-  DateFormat dayFormat(BuildContext context) {
-    final QPNotifier n = this;
-    return n.dayFormat(context);
   }
 
   /// Current date print format preference.

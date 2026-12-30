@@ -152,25 +152,6 @@ List<Measurement> parseMeasurementsCSV(
   return newMeasurements;
 }
 
-/// get indices of date and weight column
-List<int>? openScaleIndices(List<String?> lines, {String separator = ','}) {
-  if (lines.isEmpty || lines[0] == null) {
-    return null;
-  }
-  final List<String> names = lines[0]!.split(separator);
-  // return idx of value "weight" in names (case-insensitive, trim whitespace)
-  final int weightIdx = names.indexWhere(
-    (String name) => name.trim().toLowerCase().contains('weight'),
-  );
-  final int dateIdx = names.indexWhere(
-    (String name) => name.trim().toLowerCase().contains('datetime'),
-  );
-  if (weightIdx == -1 || dateIdx == -1) {
-    return null;
-  }
-  return <int>[dateIdx, weightIdx];
-}
-
 /// Parses an OpenScale CSV export, supporting both formats:
 ///
 /// * **Legacy** – a single combined `dateTime` column
