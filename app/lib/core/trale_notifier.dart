@@ -26,7 +26,6 @@ part 'trale_notifier/backup_state.dart';
 part 'trale_notifier/reminder_state.dart';
 part 'trale_notifier/stats_state.dart';
 part 'trale_notifier/theme_state.dart';
-part 'trale_notifier/ui_state.dart';
 part 'trale_notifier/user_state.dart';
 
 /// App-level ChangeNotifier extending [QPNotifier] with trale-specific state.
@@ -50,10 +49,14 @@ class TraleNotifier extends QPNotifier {
   /// Whether a recompute for a changed goal is already scheduled.
   bool _goalRecomputePending = false;
 
-  @override
-  Future<void> factoryReset() async {
-    await super.factoryReset();
+  /// Deletes all entries, settings and reminders; false, with everything still
+  /// there, if the storage reports an error.
+  Future<bool> deleteEverything() async {
+    if (!await MeasurementDatabase().deleteAllMeasurements()) {
+      return false;
+    }
+    await factoryReset();
     await QPReminderRegistry().cancelAll();
-    await MeasurementDatabase().deleteAllMeasurements();
+    return true;
   }
 }

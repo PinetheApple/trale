@@ -74,7 +74,7 @@ class GoalReached extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   removeGoalWithUndo(context);
-                  Navigator.of(context).pop();
+                  Navigator.of(context).maybePop();
                 },
                 child: Text(l10n.noGoalForNow),
               ),

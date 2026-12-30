@@ -6,7 +6,7 @@ import 'package:quantumphysique/quantumphysique.dart'
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/pages/goal_page.dart';
-import 'package:trale/pages/settings_export.dart';
+import 'package:trale/pages/settings_backup.dart';
 import 'package:trale/pages/settings_reminder.dart';
 import 'package:trale/widget/app_page.dart';
 import 'package:trale/widget/list_rows.dart';
@@ -45,7 +45,7 @@ class FirstSteps extends StatelessWidget {
           icon: PhosphorIconsRegular.downloadSimple,
           title: l10n.bringData,
           subtitle: l10n.bringDataHint,
-          onTap: () => openPage(context, const ExportSettingsPage()),
+          onTap: () => openPage(context, const BackupSettingsPage()),
           showChevron: true,
         ),
       ],

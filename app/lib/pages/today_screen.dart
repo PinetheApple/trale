@@ -97,7 +97,8 @@ class TodayScreen extends StatelessWidget {
     if (summary.state == TodayState.starting) {
       return <Widget>[
         const SizedBox(height: AppLayout.spaceLg),
-        _StartRuler(weight: summary.weight!),
+        if (!Provider.of<TraleNotifier>(context).trendOnly)
+          _StartRuler(weight: summary.weight!),
         const SizedBox(height: AppLayout.spaceXl),
         const FirstSteps(offersGoal: true),
       ];
@@ -134,7 +135,9 @@ class _Reading extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _number(context, notifier),
+        // The first readings are all there is, and Trend only hides them.
+        if (summary.state != TodayState.starting || !notifier.trendOnly)
+          _number(context, notifier),
         if (_hasSentence)
           Padding(
             padding: const EdgeInsets.fromLTRB(

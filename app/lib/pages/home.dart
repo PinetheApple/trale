@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
-import 'package:trale/core/changelog.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/pages/changelog_page.dart';
 import 'package:trale/pages/diary_screen.dart';
 import 'package:trale/pages/settings_overview.dart';
 import 'package:trale/pages/today_screen.dart';
@@ -18,9 +18,8 @@ import 'package:trale/widget/app_header.dart';
 import 'package:trale/widget/app_message.dart';
 import 'package:trale/widget/app_navigation.dart';
 import 'package:trale/widget/app_page.dart';
-import 'package:trale/widget/github_star_banner.dart';
-import 'package:trale/widget/io_widgets.dart';
 import 'package:trale/widget/log/log_sheet.dart';
+import 'package:trale/widget/settings/backup_actions.dart';
 
 /// The pages of the navigation.
 enum HomePage {
@@ -112,11 +111,7 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     }
     if (Preferences().showChangelog) {
       Preferences().showChangelog = false;
-      showQPChangelog(
-        context,
-        changelog,
-        headerWidget: const GithubStarBanner(),
-      );
+      openPage(context, const ChangelogPage());
     }
     final TraleNotifier notifier = Provider.of<TraleNotifier>(
       context,

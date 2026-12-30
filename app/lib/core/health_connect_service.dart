@@ -204,6 +204,13 @@ class HealthConnectService {
     }
   }
 
+  /// Opens the page of the app store that has Health Connect.
+  Future<void> install() async {
+    if (Platform.isAndroid) {
+      await _health.installHealthConnect();
+    }
+  }
+
   /// Revoke all Health Connect permissions.
   Future<void> revokePermissions() async {
     if (!Platform.isAndroid) {
@@ -367,9 +374,15 @@ class HealthConnectService {
         newMeasurements.add(m);
       }
 
-      final int count = newMeasurements.isEmpty
-          ? 0
-          : await MeasurementDatabase().insertMeasurementList(newMeasurements);
+      final int? count = await MeasurementDatabase().insertMeasurementList(
+        newMeasurements,
+      );
+      if (count == null) {
+        return const HealthConnectImportResult(
+          HealthConnectImportStatus.failed,
+        );
+      }
+      Preferences().healthConnectSyncedAt = now;
       return HealthConnectImportResult(
         HealthConnectImportStatus.success,
         count: count,
@@ -494,6 +507,7 @@ class HealthConnectService {
       }
       if (Preferences().healthConnectExportEnabled) {
         exported = await _exportAllMeasurements();
+        Preferences().healthConnectSyncedAt = DateTime.now();
       }
 
       return HealthConnectSyncResult(

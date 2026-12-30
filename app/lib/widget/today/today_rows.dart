@@ -64,8 +64,9 @@ class TodayRows extends StatelessWidget {
     return RowGroup(
       children: <Widget>[
         for (final TodayRow row in notifier.todayRows)
-          if (summary.state == TodayState.current ||
-              _withoutTrend.contains(row))
+          if ((summary.state == TodayState.current ||
+                  _withoutTrend.contains(row)) &&
+              !(notifier.trendOnly && row == TodayRow.lastReading))
             _row(contents.of(row)),
       ],
     );

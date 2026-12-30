@@ -143,6 +143,16 @@ const String applicationId = 'io.github.pinetheapple.pinetrale';
 /// Source repository of this fork.
 const String repositoryUrl = 'https://github.com/PinetheApple/trale';
 
+/// Privacy policy of this app.
+const String privacyPolicyUrl =
+    '$repositoryUrl/blob/main/docs/privacy_policy.html';
+
+/// Where trale, and with it this app, is translated.
+const String translationUrl = 'https://hosted.weblate.org/engage/trale/';
+
+/// Donations to the developers of trale.
+const String donationUrl = 'https://ko-fi.com/quantumphysique';
+
 /// App name a backup file is marked with; trale's, so its backups import.
 const String backupApp = 'trale';
 

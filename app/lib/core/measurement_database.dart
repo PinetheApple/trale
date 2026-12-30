@@ -123,6 +123,13 @@ class MeasurementDatabaseBaseclass {
   }
 }
 
+/// The measurements an import adds, and the stored ones, by key, that get a
+/// note from it.
+typedef ImportPlan = ({
+  List<Measurement> added,
+  Map<Object, Measurement> notes,
+});
+
 /// class providing an API to handle measurements stored in hive
 class MeasurementDatabase extends MeasurementDatabaseBaseclass {
   /// singleton constructor
@@ -291,35 +298,68 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     }
   }
 
-  /// Inserts [ms] into the box; a stored measurement without a note takes the
-  /// note of an identical one in [ms]. Returns the number of inserted ones.
-  Future<int> insertMeasurementList(List<Measurement> ms) async {
-    int count = 0;
-    bool noteAdded = false;
+  /// What [insertMeasurementList] would do with [ms].
+  ImportPlan planImport(List<Measurement> ms) {
+    final Map<double, List<SortedMeasurement>> stored =
+        <double, List<SortedMeasurement>>{};
+    for (final SortedMeasurement entry in sortedMeasurements) {
+      stored
+          .putIfAbsent(entry.measurement.weight, () => <SortedMeasurement>[])
+          .add(entry);
+    }
+    final List<Measurement> added = <Measurement>[];
+    final Map<Object, Measurement> notes = <Object, Measurement>{};
+    final Map<double, List<Measurement>> seen = <double, List<Measurement>>{};
     for (final Measurement m in ms) {
-      final SortedMeasurement? stored = sortedMeasurements
-          .where((SortedMeasurement s) => s.measurement.isIdentical(m))
+      final SortedMeasurement? twin = stored[m.weight]
+          ?.where((SortedMeasurement s) => s.measurement.isIdentical(m))
           .firstOrNull;
-      try {
-        if (stored == null) {
-          await box.add(m);
-          count++;
-        } else if (stored.measurement.note == null && m.note != null) {
-          await box.put(stored.key, stored.measurement.apply(note: m.note));
-          noteAdded = true;
+      if (twin != null) {
+        if (twin.measurement.note == null && m.note != null) {
+          notes[twin.key as Object] = twin.measurement.apply(note: m.note);
         }
-      } catch (e) {
-        QPAppLogger.error(
-          'Failed to insert measurement in batch',
-          tag: 'Database',
-          error: e,
-        );
+        continue;
+      }
+      final List<Measurement> same = seen.putIfAbsent(
+        m.weight,
+        () => <Measurement>[],
+      );
+      if (!same.any(m.isIdentical)) {
+        same.add(m);
+        added.add(m);
       }
     }
-    if (count > 0 || noteAdded) {
-      await reinit();
+    return (added: added, notes: notes);
+  }
+
+  /// Adds those of [ms] that are new; a stored measurement without a note
+  /// takes the note of an identical one in [ms].
+  ///
+  /// Returns how many were added, or null if the storage reports an error,
+  /// which leaves the entries as they were.
+  Future<int?> insertMeasurementList(List<Measurement> ms) async {
+    final ImportPlan plan = planImport(ms);
+    if (plan.added.isEmpty && plan.notes.isEmpty) {
+      return 0;
     }
-    return count;
+    try {
+      final Iterable<int> keys = await box.addAll(plan.added);
+      try {
+        await box.putAll(plan.notes);
+      } catch (_) {
+        await box.deleteAll(keys);
+        rethrow;
+      }
+    } catch (e) {
+      QPAppLogger.error(
+        'Failed to insert measurements',
+        tag: 'Database',
+        error: e,
+      );
+      return null;
+    }
+    await reinit();
+    return plan.added.length;
   }
 
   /// Deletes [m]; false if the storage reports an error.
@@ -338,20 +378,20 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
     return true;
   }
 
-  /// delete all Measurements from box
-  Future<void> deleteAllMeasurements() async {
-    for (final SortedMeasurement m in sortedMeasurements) {
-      try {
-        await box.delete(m.key);
-      } catch (e) {
-        QPAppLogger.error(
-          'Failed to delete measurement during deleteAll',
-          tag: 'Database',
-          error: e,
-        );
-      }
+  /// Deletes all measurements; false if the storage reports an error.
+  Future<bool> deleteAllMeasurements() async {
+    try {
+      await box.clear();
+    } catch (e) {
+      QPAppLogger.error(
+        'Failed to delete all measurements',
+        tag: 'Database',
+        error: e,
+      );
+      return false;
     }
     await reinit();
+    return true;
   }
 
   /// re initialize database

@@ -16,17 +16,18 @@ import 'package:trale/widget/goal/holding_view.dart';
 import 'package:trale/widget/log/log_sheet.dart';
 
 /// Opens the goal, or the page to set one while there is none.
-Future<void> openGoal(BuildContext context) {
+Future<void> openGoal(BuildContext context) =>
+    openPage(context, goalEntryPage(context));
+
+/// The page the goal is opened with.
+Widget goalEntryPage(BuildContext context) {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
     context,
     listen: false,
   );
   final bool needsSetup =
       notifier.effectiveTargetWeight == null && !MeasurementDatabase().isEmpty;
-  return openPage(
-    context,
-    needsSetup ? const GoalSetupPage(isNew: true) : const GoalPage(),
-  );
+  return needsSetup ? const GoalSetupPage(isNew: true) : const GoalPage();
 }
 
 /// How far it is to the goal, or what to do once it is reached.

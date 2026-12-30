@@ -11,6 +11,14 @@ extension ReminderPrefsExtension on Preferences {
   /// Set stats range
   set statsRange(StatsRange range) => prefs.setString('statsRange', range.name);
 
+  /// The day reminders start again, null while they are not paused.
+  DateTime? get remindersPausedUntil =>
+      DateTime.tryParse(prefs.getString('remindersPausedUntil')!);
+
+  /// Sets the day reminders start again.
+  set remindersPausedUntil(DateTime? day) =>
+      prefs.setString('remindersPausedUntil', day?.toIso8601String() ?? '');
+
   /// Whether the reminder ids of pre-registry builds have been cancelled.
   bool get legacyReminderIdsCleared =>
       prefs.getBool('legacyReminderIdsCleared') ?? false;

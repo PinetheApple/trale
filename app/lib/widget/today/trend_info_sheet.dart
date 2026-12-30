@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/l10n_extension.dart';
-import 'package:trale/pages/settings_chart.dart';
+import 'package:trale/pages/settings_trend.dart';
 import 'package:trale/theme/app_layout.dart';
 import 'package:trale/widget/app_sheet.dart';
 
@@ -43,7 +43,7 @@ class _TrendInfoSheet extends StatelessWidget {
             ElevatedButton(
               onPressed: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute<void>(
-                  builder: (_) => const ChartSettingsPage(),
+                  builder: (_) => const TrendSettingsPage(),
                 ),
               ),
               child: Text(l10n.changeSmoothing),

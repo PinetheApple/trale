@@ -2891,5 +2891,959 @@
     "goalRemoved": "Goal removed",
     "@goalRemoved": {
         "description": "Message after removing the goal, beside a button to undo it"
+    },
+    "settingsYou": "You",
+    "@settingsYou": {
+        "description": "Group of settings about the user"
+    },
+    "settingsApp": "The app",
+    "@settingsApp": {
+        "description": "Group of settings about the app"
+    },
+    "settingsData": "Your data",
+    "@settingsData": {
+        "description": "Group of settings about the data"
+    },
+    "settingsAbout": "About",
+    "@settingsAbout": {
+        "description": "Group of settings with information about the app"
+    },
+    "profile": "Profile",
+    "@profile": {
+        "description": "Title of the page with name and height"
+    },
+    "notSet": "Not set",
+    "@notSet": {
+        "description": "Value of a setting that is still empty"
+    },
+    "valueOn": "On",
+    "@valueOn": {
+        "description": "Value of a setting that is on"
+    },
+    "valueOff": "Off",
+    "@valueOff": {
+        "description": "Value of a setting that is off"
+    },
+    "reminders": "Reminders",
+    "@reminders": {
+        "description": "Title of the settings of the reminders"
+    },
+    "reminderSummary": "{count, plural, one{{count} day} other{{count} days}}, {time}",
+    "@reminderSummary": {
+        "description": "Days a week with a reminder, and its time",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "6"
+            },
+            "time": {
+                "type": "String",
+                "example": "7:00 AM"
+            }
+        }
+    },
+    "pausedUntil": "Paused until {day}",
+    "@pausedUntil": {
+        "description": "Value of the reminders while they are paused",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "28 December"
+            }
+        }
+    },
+    "todayScreen": "Today screen",
+    "@todayScreen": {
+        "description": "Title of the settings of the screen Today"
+    },
+    "rowCount": "{count, plural, one{{count} row} other{{count} rows}}",
+    "@rowCount": {
+        "description": "How many rows Today shows",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+    "appearance": "Appearance",
+    "@appearance": {
+        "description": "Title of the settings of the colours"
+    },
+    "backupAndImport": "Backup and import",
+    "@backupAndImport": {
+        "description": "Title of the settings of backup and import"
+    },
+    "questionsAndAnswers": "Questions and answers",
+    "@questionsAndAnswers": {
+        "description": "Title of the page with frequent questions"
+    },
+    "aboutApp": "About pine-trale",
+    "@aboutApp": {
+        "description": "Title of the page about the app"
+    },
+    "supportTrale": "Support trale",
+    "@supportTrale": {
+        "description": "Row that opens the donation page of the original developers"
+    },
+    "supportTraleHint": "Donate to the developers of the original app",
+    "@supportTraleHint": {
+        "description": "Explanation of the row Support trale"
+    },
+    "goalBy": "{weight} by {day}",
+    "@goalBy": {
+        "description": "The target weight and its date",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "78 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "12 February"
+            }
+        }
+    },
+    "smoothingAutomatic": "Automatic",
+    "@smoothingAutomatic": {
+        "description": "Value of the smoothing while its strength sets itself"
+    },
+    "sameAsPhone": "Same as phone",
+    "@sameAsPhone": {
+        "description": "Setting that follows the phone"
+    },
+    "mode": "Mode",
+    "@mode": {
+        "description": "Title of the choice between light and dark"
+    },
+    "modeSystem": "System",
+    "@modeSystem": {
+        "description": "Light or dark as the phone"
+    },
+    "modeLight": "Light",
+    "@modeLight": {
+        "description": "Light mode"
+    },
+    "modeDark": "Dark",
+    "@modeDark": {
+        "description": "Dark mode"
+    },
+    "colour": "Colour",
+    "@colour": {
+        "description": "Title of the choice of the palette"
+    },
+    "paletteSystem": "System",
+    "@paletteSystem": {
+        "description": "Palette with the colours of the phone"
+    },
+    "paletteWater": "Water",
+    "@paletteWater": {
+        "description": "Name of a palette"
+    },
+    "paletteBerry": "Berry",
+    "@paletteBerry": {
+        "description": "Name of a palette"
+    },
+    "paletteSand": "Sand",
+    "@paletteSand": {
+        "description": "Name of a palette"
+    },
+    "paletteFire": "Fire",
+    "@paletteFire": {
+        "description": "Name of a palette"
+    },
+    "paletteLemon": "Lemon",
+    "@paletteLemon": {
+        "description": "Name of a palette"
+    },
+    "paletteForest": "Forest",
+    "@paletteForest": {
+        "description": "Name of a palette"
+    },
+    "palettePlum": "Plum",
+    "@palettePlum": {
+        "description": "Name of a palette"
+    },
+    "paletteTeal": "Teal",
+    "@paletteTeal": {
+        "description": "Name of a palette"
+    },
+    "paletteCoffee": "Coffee",
+    "@paletteCoffee": {
+        "description": "Name of a palette"
+    },
+    "paletteAmber": "Amber",
+    "@paletteAmber": {
+        "description": "Name of a palette"
+    },
+    "colourStyle": "Colour style",
+    "@colourStyle": {
+        "description": "How the colours of the app are made from the palette"
+    },
+    "colourStyleHint": "How far the colour spreads through the app",
+    "@colourStyleHint": {
+        "description": "Explanation of the colour style"
+    },
+    "colourStyleSystem": "The system palette brings its own",
+    "@colourStyleSystem": {
+        "description": "Why the colour style cannot be changed"
+    },
+    "styleNeutral": "Neutral",
+    "@styleNeutral": {
+        "description": "A colour style"
+    },
+    "styleBalanced": "Balanced",
+    "@styleBalanced": {
+        "description": "A colour style"
+    },
+    "styleVibrant": "Vibrant",
+    "@styleVibrant": {
+        "description": "A colour style"
+    },
+    "styleExpressive": "Expressive",
+    "@styleExpressive": {
+        "description": "A colour style"
+    },
+    "styleMonochrome": "Monochrome",
+    "@styleMonochrome": {
+        "description": "A colour style"
+    },
+    "styleFaithful": "True to the palette",
+    "@styleFaithful": {
+        "description": "A colour style"
+    },
+    "styleContent": "Close to the palette",
+    "@styleContent": {
+        "description": "A colour style"
+    },
+    "trueBlack": "True black",
+    "@trueBlack": {
+        "description": "Setting for a black background"
+    },
+    "trueBlackHint": "In dark mode",
+    "@trueBlackHint": {
+        "description": "Explanation of true black"
+    },
+    "contrast": "Contrast",
+    "@contrast": {
+        "description": "Setting of the contrast"
+    },
+    "contrastStandard": "Standard",
+    "@contrastStandard": {
+        "description": "The usual contrast"
+    },
+    "contrastLevel": "Raised, level {level}",
+    "@contrastLevel": {
+        "description": "A higher contrast",
+        "placeholders": {
+            "level": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "exampleChart": "An example, until you have three days of entries",
+    "@exampleChart": {
+        "description": "Below the preview of the chart without own data"
+    },
+    "smoothing": "Smoothing",
+    "@smoothing": {
+        "description": "Title of the strength of the smoothing"
+    },
+    "smoothingMedium": "Medium",
+    "@smoothingMedium": {
+        "description": "A strength of the smoothing, as short as possible"
+    },
+    "smoothingHint": "Stronger smoothing hides more of the daily noise, and follows real changes later.",
+    "@smoothingHint": {
+        "description": "Explanation of the smoothing"
+    },
+    "learnFromData": "Learn from my data",
+    "@learnFromData": {
+        "description": "Setting of the model that fits itself to the user"
+    },
+    "learnFromDataHint": "Experimental. Runs on this phone only",
+    "@learnFromDataHint": {
+        "description": "Explanation of learning from the data"
+    },
+    "automaticStrength": "Set the strength automatically",
+    "@automaticStrength": {
+        "description": "Setting of the automatic smoothing"
+    },
+    "needsSetting": "Needs “{setting}”",
+    "@needsSetting": {
+        "description": "Why a setting is off, with the one it needs",
+        "placeholders": {
+            "setting": {
+                "type": "String",
+                "example": "Learn from my data"
+            }
+        }
+    },
+    "trendOnly": "Trend only",
+    "@trendOnly": {
+        "description": "Setting that hides the readings of the scale"
+    },
+    "trendOnlyHint": "Hide scale readings across the app",
+    "@trendOnlyHint": {
+        "description": "Explanation of the setting Trend only"
+    },
+    "statisticsUse": "Statistics use",
+    "@statisticsUse": {
+        "description": "What the statistics are worked out from"
+    },
+    "statisticsTrend": "Trend",
+    "@statisticsTrend": {
+        "description": "The statistics use the trend"
+    },
+    "statisticsScale": "Scale readings",
+    "@statisticsScale": {
+        "description": "The statistics use the readings of the scale"
+    },
+    "statisticsTrendOnly": "Trend only hides scale readings",
+    "@statisticsTrendOnly": {
+        "description": "Why the statistics cannot use the readings"
+    },
+    "chartDetails": "Chart details",
+    "@chartDetails": {
+        "description": "Title of the settings of the look of the chart"
+    },
+    "chartDetailsHint": "Band, guide stripes, animation, shapes",
+    "@chartDetailsHint": {
+        "description": "What the page Chart details has"
+    },
+    "chartStyle": "Style",
+    "@chartStyle": {
+        "description": "Title of the choice between a simple and a scientific chart"
+    },
+    "chartSimple": "Simple",
+    "@chartSimple": {
+        "description": "The simple chart"
+    },
+    "chartScientific": "Scientific",
+    "@chartScientific": {
+        "description": "The chart with a band"
+    },
+    "chartScientificHint": "Scientific adds the band where about 95 of 100 readings should fall. It needs seven days of entries.",
+    "@chartScientificHint": {
+        "description": "Explanation of the scientific chart"
+    },
+    "scientificNeedsSmoothing": "The band needs some smoothing.",
+    "@scientificNeedsSmoothing": {
+        "description": "Why the scientific chart is not available"
+    },
+    "scientificNeedsReadings": "The band is hidden while “{setting}” is on.",
+    "@scientificNeedsReadings": {
+        "description": "Why the scientific chart is not available",
+        "placeholders": {
+            "setting": {
+                "type": "String",
+                "example": "Trend only"
+            }
+        }
+    },
+    "guideStripes": "Guide stripes",
+    "@guideStripes": {
+        "description": "Setting for stripes behind the chart"
+    },
+    "guideStripesHint": "Easier to read weights off the chart",
+    "@guideStripesHint": {
+        "description": "Explanation of the stripes"
+    },
+    "animatedReadings": "Animated readings",
+    "@animatedReadings": {
+        "description": "Setting for a wave through the dots of the chart"
+    },
+    "readingShapes": "Shapes when zoomed in",
+    "@readingShapes": {
+        "description": "Setting for shapes instead of dots"
+    },
+    "todayRowsHint": "Choose up to four rows to show under the chart.",
+    "@todayRowsHint": {
+        "description": "Explanation of the page of the rows of Today"
+    },
+    "rowsShowing": "Showing",
+    "@rowsShowing": {
+        "description": "Title of the rows in use"
+    },
+    "rowsAdd": "Add",
+    "@rowsAdd": {
+        "description": "Title of the rows that can be added"
+    },
+    "rowsFull": "Remove a row to add another one.",
+    "@rowsFull": {
+        "description": "Shown while four rows are in use"
+    },
+    "rowsNone": "No rows. Today ends with the chart.",
+    "@rowsNone": {
+        "description": "Shown while no row is in use"
+    },
+    "removeRow": "Remove {row}",
+    "@removeRow": {
+        "description": "Button that removes a row",
+        "placeholders": {
+            "row": {
+                "type": "String",
+                "example": "Pace"
+            }
+        }
+    },
+    "addRow": "Add {row}",
+    "@addRow": {
+        "description": "Button that adds a row",
+        "placeholders": {
+            "row": {
+                "type": "String",
+                "example": "Pace"
+            }
+        }
+    },
+    "moveRowUp": "Move {row} up",
+    "@moveRowUp": {
+        "description": "Button that moves a row up",
+        "placeholders": {
+            "row": {
+                "type": "String",
+                "example": "Pace"
+            }
+        }
+    },
+    "moveRowDown": "Move {row} down",
+    "@moveRowDown": {
+        "description": "Button that moves a row down",
+        "placeholders": {
+            "row": {
+                "type": "String",
+                "example": "Pace"
+            }
+        }
+    },
+    "hiddenByTrendOnly": "Hidden by “{setting}”",
+    "@hiddenByTrendOnly": {
+        "description": "Why a row does not show",
+        "placeholders": {
+            "setting": {
+                "type": "String",
+                "example": "Trend only"
+            }
+        }
+    },
+    "unitsAndDatesTitle": "Units and dates",
+    "@unitsAndDatesTitle": {
+        "description": "Title of the settings of units and dates"
+    },
+    "units": "Units",
+    "@units": {
+        "description": "Title of the settings of the units"
+    },
+    "stepSize": "Step",
+    "@stepSize": {
+        "description": "Smallest step between two weights"
+    },
+    "lengthUnit": "Length",
+    "@lengthUnit": {
+        "description": "Unit of the height"
+    },
+    "feetAndInches": "ft, in",
+    "@feetAndInches": {
+        "description": "Feet and inches"
+    },
+    "dateFormat": "Date format",
+    "@dateFormat": {
+        "description": "Setting of the format of dates"
+    },
+    "weekStart": "Week starts on",
+    "@weekStart": {
+        "description": "Setting of the first day of the week"
+    },
+    "remindMeToWeighIn": "Remind me to weigh in",
+    "@remindMeToWeighIn": {
+        "description": "Switch of the reminders"
+    },
+    "reminderNotAllowed": "Notifications are not allowed for pine-trale. You can change that in the settings of your phone.",
+    "@reminderNotAllowed": {
+        "description": "Shown when the user refused notifications"
+    },
+    "reminderNoDays": "Choose at least one day to get reminders.",
+    "@reminderNoDays": {
+        "description": "Shown while no day is chosen"
+    },
+    "reminderOnlyWithoutEntry": "You only get a reminder on days without an entry.",
+    "@reminderOnlyWithoutEntry": {
+        "description": "Explanation of the reminders"
+    },
+    "pauseReminders": "Pause reminders",
+    "@pauseReminders": {
+        "description": "Row to pause the reminders"
+    },
+    "pauseRemindersHint": "For a holiday or a break",
+    "@pauseRemindersHint": {
+        "description": "Explanation of the pause"
+    },
+    "pauseWeeks": "{count, plural, one{{count} week} other{{count} weeks}}, until {day}",
+    "@pauseWeeks": {
+        "description": "Length of a pause",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            },
+            "day": {
+                "type": "String",
+                "example": "28 December"
+            }
+        }
+    },
+    "endPause": "End the pause now",
+    "@endPause": {
+        "description": "Button that starts the reminders again"
+    },
+    "backupTitle": "Backup",
+    "@backupTitle": {
+        "description": "Title of the group of backups"
+    },
+    "lastBackupRow": "Last backup",
+    "@lastBackupRow": {
+        "description": "When the last backup was saved"
+    },
+    "remindMeToBackUp": "Remind me to back up",
+    "@remindMeToBackUp": {
+        "description": "How often to be reminded of a backup"
+    },
+    "nextReminder": "Next on {day}",
+    "@nextReminder": {
+        "description": "When the next reminder of a backup comes",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "12 January"
+            }
+        }
+    },
+    "saveAFile": "Save a file",
+    "@saveAFile": {
+        "description": "Button that saves a backup"
+    },
+    "share": "Share",
+    "@share": {
+        "description": "Button that shares a backup"
+    },
+    "backupNotEncrypted": "The file is not encrypted. Anyone who has it can read your weight.",
+    "@backupNotEncrypted": {
+        "description": "Below the buttons for a backup"
+    },
+    "backupSaved": "Backup saved",
+    "@backupSaved": {
+        "description": "Message after saving a backup"
+    },
+    "importTitle": "Import",
+    "@importTitle": {
+        "description": "Title of the group of the import"
+    },
+    "chooseFile": "Choose a file",
+    "@chooseFile": {
+        "description": "Row that picks a file to import"
+    },
+    "chooseFileHint": "trale .json or .txt, openScale or other .csv",
+    "@chooseFileHint": {
+        "description": "Files that can be imported"
+    },
+    "whichFormats": "Which formats work?",
+    "@whichFormats": {
+        "description": "Row that explains the formats"
+    },
+    "importNeverDeletes": "Importing adds to your entries. It never deletes any.",
+    "@importNeverDeletes": {
+        "description": "Below the rows of the import"
+    },
+    "formatJson": "A backup of pine-trale or trale, with your settings and goal if you want them.",
+    "@formatJson": {
+        "description": "Explanation of .json files"
+    },
+    "formatTxt": "One entry per line: the date, a space and the weight in kg.",
+    "@formatTxt": {
+        "description": "Explanation of .txt files, above examples"
+    },
+    "formatCsv": "An export of openScale, or any table whose first two columns are the date and the weight in kg. The first line is the heading.",
+    "@formatCsv": {
+        "description": "Explanation of .csv files, above examples"
+    },
+    "importEntriesTitle": "{count, plural, one{Import {count} entry?} other{Import {count} entries?}}",
+    "@importEntriesTitle": {
+        "description": "Title of the question before an import",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "412"
+            }
+        }
+    },
+    "importSettingsTitle": "Restore your settings?",
+    "@importSettingsTitle": {
+        "description": "Title of the question before restoring settings only"
+    },
+    "importNew": "New",
+    "@importNew": {
+        "description": "Entries an import adds"
+    },
+    "importSkipped": "Already here, skipped",
+    "@importSkipped": {
+        "description": "Entries an import leaves out"
+    },
+    "importNotes": "Notes added to entries",
+    "@importNotes": {
+        "description": "Entries that get a note from an import"
+    },
+    "importDates": "Dates",
+    "@importDates": {
+        "description": "First and last day of an import"
+    },
+    "importUnread": "Lines that could not be read",
+    "@importUnread": {
+        "description": "Lines of a file that are left out"
+    },
+    "importSettings": "Restore settings and goal",
+    "@importSettings": {
+        "description": "Switch in the question before an import"
+    },
+    "importSettingsHint": "Replaces the ones you have now",
+    "@importSettingsHint": {
+        "description": "Explanation of restoring the settings"
+    },
+    "importAdd": "{count, plural, one{Add {count} entry} other{Add {count} entries}}",
+    "@importAdd": {
+        "description": "Button that starts the import",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "398"
+            }
+        }
+    },
+    "importApply": "Import",
+    "@importApply": {
+        "description": "Button that starts an import without new entries"
+    },
+    "importNothingNew": "Everything in this file is already here.",
+    "@importNothingNew": {
+        "description": "Shown when an import would change nothing"
+    },
+    "importDone": "{count, plural, =0{Import finished} one{{count} entry added} other{{count} entries added}}",
+    "@importDone": {
+        "description": "Message after an import",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "398"
+            }
+        }
+    },
+    "importNoWeights": "No weights found in {file}",
+    "@importNoWeights": {
+        "description": "Title of the error of an import",
+        "placeholders": {
+            "file": {
+                "type": "String",
+                "example": "notes.csv"
+            }
+        }
+    },
+    "importNoWeightsHint": "The file needs a date column and a weight column.",
+    "@importNoWeightsHint": {
+        "description": "Explanation of the error of an import"
+    },
+    "importCannotOpen": "{file} could not be opened",
+    "@importCannotOpen": {
+        "description": "Title of the error of an import",
+        "placeholders": {
+            "file": {
+                "type": "String",
+                "example": "notes.csv"
+            }
+        }
+    },
+    "nothingChanged": "Nothing was changed.",
+    "@nothingChanged": {
+        "description": "Below an error"
+    },
+    "seeFormats": "See formats",
+    "@seeFormats": {
+        "description": "Button that explains the formats"
+    },
+    "chooseAnother": "Choose another",
+    "@chooseAnother": {
+        "description": "Button that picks another file"
+    },
+    "startOver": "Start over",
+    "@startOver": {
+        "description": "Title of the group to delete everything"
+    },
+    "deleteEverything": "Delete everything",
+    "@deleteEverything": {
+        "description": "Button that deletes all data"
+    },
+    "deleteEverythingHint": "All entries and settings on this phone",
+    "@deleteEverythingHint": {
+        "description": "Explanation of deleting everything"
+    },
+    "deleteEverythingTitle": "Delete everything?",
+    "@deleteEverythingTitle": {
+        "description": "Title of the question before deleting everything"
+    },
+    "deleteEverythingText": "{count, plural, =0{This removes all settings from this phone.} one{This removes {count} weigh-in and all settings from this phone.} other{This removes {count} weigh-ins and all settings from this phone.}} It cannot be undone.",
+    "@deleteEverythingText": {
+        "description": "Question before deleting everything",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "168"
+            }
+        }
+    },
+    "deleteKeepsHealthConnect": "Weights that were sent to Health Connect stay there.",
+    "@deleteKeepsHealthConnect": {
+        "description": "Added to the question before deleting everything"
+    },
+    "saveBackupFirst": "Save a backup first",
+    "@saveBackupFirst": {
+        "description": "Button before deleting everything"
+    },
+    "everythingDeleted": "Everything was deleted",
+    "@everythingDeleted": {
+        "description": "Message after deleting everything"
+    },
+    "healthWarningTitle": "Other apps can read what you share",
+    "@healthWarningTitle": {
+        "description": "Title of the notice about Health Connect"
+    },
+    "healthWarningText": "Apps you have allowed in Health Connect will see your weight. Check that list first.",
+    "@healthWarningText": {
+        "description": "Notice about Health Connect"
+    },
+    "useHealthConnect": "Use Health Connect",
+    "@useHealthConnect": {
+        "description": "Switch of Health Connect"
+    },
+    "bringWeightsIn": "Bring weights in",
+    "@bringWeightsIn": {
+        "description": "Switch to import from Health Connect"
+    },
+    "bringWeightsInHint": "Checks each time you open pine-trale",
+    "@bringWeightsInHint": {
+        "description": "Explanation of the import from Health Connect"
+    },
+    "sendWeightsOut": "Send weights out",
+    "@sendWeightsOut": {
+        "description": "Switch to export to Health Connect"
+    },
+    "sendWeightsOutHint": "Shares entries you log in pine-trale",
+    "@sendWeightsOutHint": {
+        "description": "Explanation of the export to Health Connect"
+    },
+    "rightNow": "Right now",
+    "@rightNow": {
+        "description": "Title of the group of actions"
+    },
+    "syncNow": "Sync",
+    "@syncNow": {
+        "description": "Row that syncs with Health Connect"
+    },
+    "importAllHistory": "Import all history",
+    "@importAllHistory": {
+        "description": "Row that imports all weights from Health Connect"
+    },
+    "exportAllHistory": "Export all history",
+    "@exportAllHistory": {
+        "description": "Row that exports all weights to Health Connect"
+    },
+    "turnOnFirst": "Turn on “{setting}” first",
+    "@turnOnFirst": {
+        "description": "Why an action is not available",
+        "placeholders": {
+            "setting": {
+                "type": "String",
+                "example": "Send weights out"
+            }
+        }
+    },
+    "minutesAgo": "{count, plural, =0{Just now} other{{count} min ago}}",
+    "@minutesAgo": {
+        "description": "When the last sync was",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "healthRefusedTitle": "pine-trale is not allowed to use your weights",
+    "@healthRefusedTitle": {
+        "description": "Title of the notice after a refused permission"
+    },
+    "healthRefusedText": "Nothing was synced. You can allow it in Health Connect.",
+    "@healthRefusedText": {
+        "description": "Notice after a refused permission"
+    },
+    "askAgain": "Ask again",
+    "@askAgain": {
+        "description": "Button that asks for the permission again"
+    },
+    "healthMissingTitle": "Health Connect is not on this phone",
+    "@healthMissingTitle": {
+        "description": "Title of the notice without Health Connect"
+    },
+    "healthMissingText": "It is an app of Google that keeps health data on your phone.",
+    "@healthMissingText": {
+        "description": "Notice without Health Connect"
+    },
+    "getHealthConnect": "Get Health Connect",
+    "@getHealthConnect": {
+        "description": "Button that opens the app store"
+    },
+    "nameLabel": "Name",
+    "@nameLabel": {
+        "description": "Name of the user"
+    },
+    "heightLabel": "Height",
+    "@heightLabel": {
+        "description": "Height of the user"
+    },
+    "heightHint": "Used for BMI and the lowest safe target",
+    "@heightHint": {
+        "description": "Explanation of the height"
+    },
+    "profileHint": "Both are optional and stay on this phone.",
+    "@profileHint": {
+        "description": "Below name and height"
+    },
+    "heightNotRead": "Enter a height like {example}",
+    "@heightNotRead": {
+        "description": "Error for a height that cannot be right",
+        "placeholders": {
+            "example": {
+                "type": "String",
+                "example": "178"
+            }
+        }
+    },
+    "faqTrendQuestion": "Why is my trend above the scale?",
+    "@faqTrendQuestion": {
+        "description": "A frequent question"
+    },
+    "faqTargetQuestion": "Why is there a lowest target weight?",
+    "@faqTargetQuestion": {
+        "description": "A frequent question"
+    },
+    "faqMissingQuestion": "Something is missing. When will it come?",
+    "@faqMissingQuestion": {
+        "description": "A frequent question"
+    },
+    "faqMissingAnswer": "pine-trale is built in free time and kept simple on purpose. If you miss something important, open an issue.",
+    "@faqMissingAnswer": {
+        "description": "Answer to a frequent question"
+    },
+    "faqIconQuestion": "What is the app icon showing?",
+    "@faqIconQuestion": {
+        "description": "A frequent question"
+    },
+    "faqTargetAnswer": "It is a BMI of 18.5 at your height, or 50 kg while your height is not set. Anorexia is a serious illness, and an app for weight should not help it along. If food or your weight worry you, please talk to someone you trust or a doctor.",
+    "@faqTargetAnswer": {
+        "description": "Answer to a frequent question"
+    },
+    "openIssueOnGithub": "Open an issue on GitHub",
+    "@openIssueOnGithub": {
+        "description": "Button below the frequent questions"
+    },
+    "appTagline": "A weight diary that keeps your data on your phone.",
+    "@appTagline": {
+        "description": "What the app is, on the page about it"
+    },
+    "whatsNew": "What’s new",
+    "@whatsNew": {
+        "description": "Page with the changes of each version"
+    },
+    "sourceCodeRow": "Source code",
+    "@sourceCodeRow": {
+        "description": "Row that opens the source code"
+    },
+    "licenceRow": "Licence",
+    "@licenceRow": {
+        "description": "Row with the licence of the app"
+    },
+    "librariesAndFonts": "Libraries and fonts",
+    "@librariesAndFonts": {
+        "description": "Page with the licences of others"
+    },
+    "fontsAndIcons": "Fonts and icons",
+    "@fontsAndIcons": {
+        "description": "Group of licences"
+    },
+    "libraries": "Libraries",
+    "@libraries": {
+        "description": "Group of licences"
+    },
+    "licenceLine": "{licence}, {years} {author}",
+    "@licenceLine": {
+        "description": "A licence in one line",
+        "placeholders": {
+            "licence": {
+                "type": "String",
+                "example": "MIT"
+            },
+            "years": {
+                "type": "String",
+                "example": "2019"
+            },
+            "author": {
+                "type": "String",
+                "example": "Remi Rousselet"
+            }
+        }
+    },
+    "privacyPolicy": "Privacy policy",
+    "@privacyPolicy": {
+        "description": "Row that opens the privacy policy"
+    },
+    "helpTranslate": "Help translate",
+    "@helpTranslate": {
+        "description": "Button that opens the translation website"
+    },
+    "linkNotOpened": "The link could not be opened: {url}",
+    "@linkNotOpened": {
+        "description": "Message when no app opens a link",
+        "placeholders": {
+            "url": {
+                "type": "String",
+                "example": "https://example.org"
+            }
+        }
+    },
+    "savedEntry": "Saved",
+    "@savedEntry": {
+        "description": "Message after an entry was saved while its weight is hidden"
+    },
+    "deletedEntry": "Deleted the entry from {day}",
+    "@deletedEntry": {
+        "description": "Message after an entry was deleted while its weight is hidden",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "16 Jul"
+            }
+        }
+    },
+    "alreadyLoggedEntry": "This weight is already logged at {time}",
+    "@alreadyLoggedEntry": {
+        "description": "Message when the same entry was there before, while its weight is hidden",
+        "placeholders": {
+            "time": {
+                "type": "String",
+                "example": "06:37"
+            }
+        }
+    },
+    "datesTitle": "Dates",
+    "@datesTitle": {
+        "description": "Title of the settings of date formats and the start of the week"
     }
 }

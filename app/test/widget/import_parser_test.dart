@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:trale/core/import_file.dart';
 import 'package:trale/core/measurement.dart';
-import 'package:trale/widget/io_widgets.dart';
 
 void main() {
   // ---------------------------------------------------------------------------

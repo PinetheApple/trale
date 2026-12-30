@@ -122,9 +122,11 @@ class _GoalSetupPageState extends State<GoalSetupPage> {
   /// Leaves both this page and that of the goal.
   void _remove() {
     removeGoalWithUndo(context);
-    Navigator.of(context)
-      ..pop()
-      ..pop();
+    final NavigatorState navigator = Navigator.of(context)..pop();
+    // Beside the settings, that page is the first one.
+    if (navigator.canPop()) {
+      navigator.pop();
+    }
   }
 
   @override

@@ -17,7 +17,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added Features and Improvements 🙌:
 - The app is now pine-trale, a fork of trale that installs beside it; import a trale backup to bring your data over
 - Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, the diary beside today's weight and the numbers beside the chart
-- The Health Connect settings now look like the other settings
 - True black now also covers the settings and the navigation bar
 - A new Today screen: your trend weight first, a sentence on where it is going and a chart you can read at a glance
 - Log your weight in one place: turn the ruler, tap the number to type, add a note or choose another day in a calendar that marks the days you logged
@@ -31,14 +30,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A new Goal page: lose, hold steady or gain, a plan where the date and the pace follow each other, and a choice once you are there
 - A calmer look with a new font, clearer buttons and a new ruler for setting your weight
 - A new default colour palette; all others stay available
-- Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
-- The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings
-- Clearer settings: your profile, the chart and the units have their own pages, and the chart stays in view while you change it
-- A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting
-- Scientific chart for the AI model: the trend as a line with the range your measurements are expected in
+- Smoothing that sets its own strength: calm while your weight holds, quicker while it changes or after you set a goal
+- The trend now learns from your data by default; you can switch back under Trend & chart
+- New settings that show every value in the list, with your own chart in view while you change it
+- Choose the rows below the chart on Today and their order
+- Trend only hides the scale readings across the app
+- Pause reminders for a holiday or a break
+- An import shows what it would add before anything changes, and deleting everything offers a backup first
+- Animated readings are now off by default, and their shapes have their own setting
+- A scientific chart style: the trend with the range your readings are expected in
 
 ### Bugfix 🐛:
-- Fixed cards in the settings and dialogs looking darker than the page in dark mode
 - Fixed the total change counting from the highest weight instead of the start of the range
 - Fixed the stats counting days outside your measurements, such as a minimum weight dated in the future
 - Fixed the target weight showing as not reached with only one measurement
@@ -54,9 +56,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the settings closing when an import is cancelled
 - Fixed the calendar ignoring the first day of the week you chose
 - Fixed the chart getting harder to read with a raised contrast
-- Fixed the wave on the about page moving with animations turned off
 - Fixed the Health Connect actions only reacting to a tap on their icon
-- Fixed typos and capital letters on the FAQ and about pages
 - Fixed weights with their unit and sign out of order in right-to-left languages
 
 ### Other Changes:

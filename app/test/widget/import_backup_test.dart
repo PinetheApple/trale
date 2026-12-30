@@ -1,29 +1,23 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/backup.dart';
+import 'package:trale/core/import_file.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
-import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/widget/io_widgets.dart';
+import 'package:trale/widget/settings/backup_actions.dart';
 
 import '../helpers/widget_test_helper.dart';
 
-// Covers the file picker side of importBackup, which is the part the
-// file_picker 12 upgrade touched: which file is handed to the parser, how its
-// extension decides between the json, txt and csv branches, and what happens
-// when the user backs out.  The parsers themselves are covered by
-// import_parser_test.dart, and the insert path is untouched by the upgrade —
-// every test here stops at the confirmation dialog, which lists exactly what
-// was parsed.
+// Covers which file is handed to the parser and how its extension decides
+// between the json, txt and csv branches. The parsers themselves are covered
+// by import_parser_test.dart.
 
 /// Stands in for the picked file without going near the platform channel.
 ///
 /// Only [name] and [uri] are real: `path` and `extension` are what
-/// importBackup reads, and both are computed by [PlatformFile] itself from
+/// pickImport reads, and both are computed by [PlatformFile] itself from
 /// those two — so this exercises the same getters the app relies on.
 final class _FakePickedFile extends PlatformFile {
   _FakePickedFile({required this.name, required this.uri});
@@ -34,7 +28,7 @@ final class _FakePickedFile extends PlatformFile {
   @override
   final Uri uri;
 
-  // Forwards the members importBackup never touches (xFile, length,
+  // Forwards the members pickImport never touches (xFile, length,
   // readAsBytes, readAsByteStream) so they need not be implemented.
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -72,11 +66,10 @@ final class _FakePicker extends FilePickerPlatform {
 }
 
 void main() {
-  late TraleNotifier notifier;
   late Directory tempDir;
 
   setUp(() async {
-    notifier = await setUpWidgetTestDependencies();
+    await setUpWidgetTestDependencies();
     tempDir = Directory.systemTemp.createTempSync('trale_import_test');
   });
 
@@ -113,64 +106,27 @@ void main() {
     return picker;
   }
 
-  /// Renders a button that runs importBackup and taps it.
-  Future<void> runImport(WidgetTester tester) async {
-    await tester.pumpWidget(
-      buildTestApp(
-        notifier: notifier,
-        child: Builder(
-          builder: (BuildContext context) => TextButton(
-            onPressed: () => importBackup(context),
-            child: const Text('import'),
-          ),
-        ),
-      ),
-    );
-    await tester.tap(find.text('import'));
-    await tester.pumpAndSettle();
-  }
-
-  /// Number of measurement rows listed in the confirmation dialog.
-  int listedMeasurements() => find.byType(AutoSizeText).evaluate().length;
-
-  testWidgets('a picked legacy .txt backup is routed to the txt parser', (
-    WidgetTester tester,
-  ) async {
+  test('a picked legacy .txt backup is routed to the txt parser', () async {
     installPicker('trale_legacy.txt', content: traleBackup);
 
-    await runImport(tester);
-
-    expect(find.byType(Dialog), findsOneWidget);
-    expect(listedMeasurements(), 3);
+    expect((await pickImport())!.file!.measurements, hasLength(3));
   });
 
-  testWidgets('a picked .csv backup is routed to the csv parser', (
-    WidgetTester tester,
-  ) async {
+  test('a picked .csv backup is routed to the csv parser', () async {
     installPicker('openscale.csv', content: openScaleCsv);
 
-    await runImport(tester);
-
-    expect(find.byType(Dialog), findsOneWidget);
-    expect(listedMeasurements(), 2);
+    expect((await pickImport())!.file!.measurements, hasLength(2));
   });
 
-  testWidgets('a file without an extension is refused, not guessed', (
-    WidgetTester tester,
-  ) async {
+  test('a file without an extension is refused, not guessed', () async {
     installPicker('backup', content: traleBackup);
 
-    await runImport(tester);
-
-    expect(find.byType(Dialog), findsNothing);
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect((await pickImport())!.file, isNull);
   });
 
   // The point of the whole feature: what the app writes out has to come back
   // in unchanged.  Runs the real export string through the real parser.
-  testWidgets('an exported backup parses back to the same measurements', (
-    WidgetTester tester,
-  ) async {
+  test('an exported backup parses back to the same measurements', () async {
     final List<Measurement> original = <Measurement>[
       Measurement(weight: 75.5, date: DateTime(2024, 3, 1, 8)),
       Measurement(weight: 76.0, date: DateTime(2024, 3, 2, 8)),
@@ -179,15 +135,16 @@ void main() {
     MeasurementDatabase.testInstance = MeasurementDatabase.forTestingWithData(
       original,
     );
-
     installPicker(
       'trale_roundtrip.json',
       content: Backup.current().toJsonString(),
     );
 
-    await runImport(tester);
+    final ImportFile file = (await pickImport())!.file!;
 
-    expect(find.byType(Dialog), findsOneWidget);
-    expect(listedMeasurements(), original.length);
+    expect(
+      file.measurements.map((Measurement m) => (m.date, m.weight)),
+      unorderedEquals(original.map((Measurement m) => (m.date, m.weight))),
+    );
   });
 }

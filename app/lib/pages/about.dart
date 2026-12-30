@@ -1,207 +1,107 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quantumphysique/quantumphysique.dart';
-import 'package:trale/core/changelog.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:trale/core/constants.dart';
 import 'package:trale/core/l10n_extension.dart';
-import 'package:trale/widget/github_star_banner.dart';
-import 'package:trale/widget/icon_hero.dart';
-import 'package:trale/widget/sinewave.dart';
+import 'package:trale/pages/changelog_page.dart';
+import 'package:trale/pages/licences_page.dart';
+import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/app_page.dart';
+import 'package:trale/widget/list_rows.dart';
+import 'package:trale/widget/open_link.dart';
 
-/// list of third party licences (assets: fonts, icons)
-final List<QPThirdPartyLicence> tplsAssets =
-    <QPThirdPartyLicence>[
-      const QPThirdPartyLicence(
-        name: 'Instrument Sans',
-        url: 'https://github.com/Instrument/instrument-sans',
-        licence: 'SIL Open Font',
-        author: 'Instrument Sans Project Authors',
-        years: '2022',
-      ),
-      const QPThirdPartyLicence(
-        name: 'Roboto Flex',
-        url: 'https://github.com/TypeNetwork/Roboto-Flex',
-        licence: 'SIL Open Font',
-        author: 'Roboto Flex Project Authors',
-        years: '2017',
-      ),
-      const QPThirdPartyLicence(
-        name: 'Roboto Mono',
-        url: 'https://github.com/googlefonts/RobotoMono',
-        licence: 'SIL Open Font',
-        author: 'Roboto Mono Project Authors',
-        years: '2007',
-      ),
-      const QPThirdPartyLicence(
-        name: 'Phosphor Icons',
-        url: 'https://phosphoricons.com/',
-        licence: 'MIT',
-        author: 'Phosphor Icons',
-        years: '2020',
-      ),
-    ]..sort(
-      (QPThirdPartyLicence a, QPThirdPartyLicence b) =>
-          a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-    );
+/// What the app is, and where to learn more about it.
+class AboutPage extends StatelessWidget {
+  /// Creates the page.
+  const AboutPage({super.key});
 
-/// list of third party licences (packages)
-final List<QPThirdPartyLicence> tpls =
-    <QPThirdPartyLicence>[
-      const QPThirdPartyLicence(
-        name: 'dynamic color',
-        url:
-            'https://github.com/material-foundation/flutter-packages/tree/main/packages/dynamic_color',
-        licence: 'Apache',
-        author: 'Material Foundation',
-        years: '2023',
-      ),
-      const QPThirdPartyLicence(
-        name: 'file picker',
-        url: 'https://github.com/miguelpruivo/flutter_file_picker',
-        licence: 'MIT',
-        author: 'Miguel Ruivo',
-        years: '2018',
-      ),
-      const QPThirdPartyLicence(
-        name: 'fl chart',
-        url: 'https://github.com/imaNNeoFighT/fl_chart',
-        licence: 'BSD 3',
-        author: 'Iman Khoshabi',
-        years: '2019',
-      ),
-      const QPThirdPartyLicence(
-        name: 'flutter auto size text',
-        url: 'https://github.com/FaFre/auto_size_text',
-        licence: 'MIT',
-        author: 'Simon Leier',
-        years: '2018',
-      ),
-      const QPThirdPartyLicence(
-        name: 'flutter svg',
-        url:
-            'https://github.com/dnfield/flutter_svg/tree/master/packages/flutter_svg',
-        licence: 'MIT',
-        author: 'Dan Field',
-        years: '2018',
-      ),
-      const QPThirdPartyLicence(
-        name: 'font awesome flutter',
-        url: 'https://github.com/fluttercommunity/font_awesome_flutter',
-        licence: 'MIT',
-        author: 'Brian Egan',
-        years: '2017',
-      ),
-      const QPThirdPartyLicence(
-        name: 'hive',
-        url: 'https://github.com/hivedb/hive/',
-        licence: 'Apache',
-        author: 'Simon Leier',
-        years: '2019',
-      ),
-      const QPThirdPartyLicence(
-        name: 'hive flutter',
-        url: 'https://github.com/hivedb/hive_flutter/',
-        licence: 'Apache',
-        author: 'Simon Leier',
-        years: '2019',
-      ),
-      const QPThirdPartyLicence(
-        name: 'intl',
-        url: 'https://github.com/dart-lang/intl',
-        licence: 'BSD',
-        author: 'Dart project authors',
-        years: '2013',
-      ),
-      const QPThirdPartyLicence(
-        name: 'introduction screen',
-        url: 'https://github.com/pyozer/introduction_screen',
-        licence: 'MIT',
-        author: 'Jean-Charles Moussé',
-        years: '2019',
-      ),
-      const QPThirdPartyLicence(
-        name: 'package info plus',
-        url:
-            'https://github.com/fluttercommunity/plus_plugins/tree/main/packages/package_info_plus/package_info_plus',
-        licence: 'BSD',
-        author: 'Chromium authors',
-        years: '2017',
-      ),
-      const QPThirdPartyLicence(
-        name: 'path provider',
-        url:
-            'https://github.com/flutter/packages/tree/main/packages/path_provider/path_provider',
-        licence: 'BSD',
-        author: 'Flutter authors',
-        years: '2013',
-      ),
-      const QPThirdPartyLicence(
-        name: 'provider',
-        url: 'https://github.com/rrousselGit/provider',
-        licence: 'MIT',
-        author: 'Remi Rousselet',
-        years: '2019',
-      ),
-      const QPThirdPartyLicence(
-        name: 'shared preferences',
-        url:
-            'https://github.com/flutter/plugins/tree/master/packages/shared_preferences/shared_preferences',
-        licence: 'BSD',
-        author: 'Flutter authors',
-        years: '2013',
-      ),
-      const QPThirdPartyLicence(
-        name: 'share plus',
-        url:
-            'https://github.com/fluttercommunity/plus_plugins/tree/main/packages/share_plus/share_plus',
-        licence: 'BSD',
-        author: 'Flutter authors',
-        years: '2017',
-      ),
-      const QPThirdPartyLicence(
-        name: 'url launcher',
-        url:
-            'https://github.com/flutter/plugins/tree/master/packages/url_launcher/url_launcher',
-        licence: 'BSD',
-        author: 'Flutter authors',
-        years: '2013',
-      ),
-      const QPThirdPartyLicence(
-        name: 'Flutter Launcher Icon',
-        url: 'https://github.com/fluttercommunity/flutter_launcher_icons',
-        licence: 'MIT',
-        author: "Mark O'Sullivan",
-        years: '2019',
-      ),
-    ]..sort(
-      (QPThirdPartyLicence a, QPThirdPartyLicence b) =>
-          a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-    );
-
-/// About page widget.
-class About extends StatelessWidget {
-  /// Constructor.
-  const About({super.key});
+  static const String _licence = 'GNU AGPLv3+';
 
   @override
   Widget build(BuildContext context) {
-    return QPAboutPage(
-      aboutStrings: qpAboutStringsFromL10n(context.l10n),
-      descriptionWidget: QPGroupedText(
-        text: Text(
-          '${context.l10n.aboutDescription1}\n\n'
-          '${context.l10n.aboutDescription2}\n\n'
-          '${context.l10n.aboutFork}',
+    final AppLocalizations l10n = context.l10n;
+    return AppPage(
+      title: l10n.aboutApp,
+      children: <Widget>[
+        _header(context),
+        GroupNote(l10n.aboutFork),
+        RowGroup(
+          children: <Widget>[
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (_, AsyncSnapshot<PackageInfo> info) => AppListRow(
+                title: l10n.whatsNew,
+                value: info.data?.version,
+                onTap: () => openPage(context, const ChangelogPage()),
+                showChevron: true,
+              ),
+            ),
+            _linkRow(context, l10n.sourceCodeRow, repositoryUrl),
+            _linkRow(
+              context,
+              l10n.licenceRow,
+              '$repositoryUrl/blob/main/LICENSE',
+              value: _licence,
+            ),
+            AppListRow(
+              title: l10n.librariesAndFonts,
+              onTap: () => openPage(context, const LicencesPage()),
+              showChevron: true,
+            ),
+            _linkRow(context, l10n.privacyPolicy, privacyPolicyUrl),
+            _linkRow(context, l10n.helpTranslate, translationUrl),
+          ],
         ),
-      ),
-      heroWidget: const IconHero(),
-      changelog: changelog,
-      changelogHeader: const GithubStarBanner(),
-      decorationWidget: const SineWave(),
-      sourceCodeUrl: repositoryUrl,
-      licenceName: 'GNU AGPLv3+',
-      licenceUrl: '$repositoryUrl/blob/main/LICENSE',
-      tpls: tpls,
-      tplAssets: tplsAssets,
+      ],
     );
   }
+
+  Widget _header(BuildContext context) {
+    final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.all(AppLayout.spaceLg),
+      child: Row(
+        spacing: AppLayout.spaceLg,
+        children: <Widget>[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppLayout.profileRadius),
+            // The icon is drawn in dark colours.
+            child: ColoredBox(
+              color: colors.brightness == Brightness.dark
+                  ? colors.onSurface
+                  : colors.surface,
+              child: SvgPicture.asset(
+                'assets/trale_icon.svg',
+                width: AppLayout.appIconSize,
+                height: AppLayout.appIconSize,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(context.l10n.trale, style: text.titleLarge),
+                Text(context.l10n.appTagline, style: text.bodyLarge),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _linkRow(
+    BuildContext context,
+    String title,
+    String url, {
+    String? value,
+  }) => AppListRow(
+    title: title,
+    value: value,
+    onTap: () => openLink(context, url),
+    showChevron: true,
+  );
 }

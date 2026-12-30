@@ -26,18 +26,26 @@ import 'package:trale/widget/ruler/ruler_grid.dart';
 import 'package:trale/widget/weight_texts.dart';
 
 /// Opens the sheet to log a weight, starting at the last one.
-Future<void> showLogSheet(BuildContext context) {
-  final List<SortedMeasurement> entries =
-      MeasurementDatabase().sortedMeasurements;
-  return showAppSheet<void>(
-    context: context,
-    builder: (_) => LogSheet(
-      weight:
-          entries.firstOrNull?.measurement.weight ??
-          Preferences().defaultUserWeight,
-      date: DateTime.now(),
+Future<void> showLogSheet(BuildContext context) => showAppSheet<void>(
+  context: context,
+  builder: (_) => LogSheet(
+    weight: _startWeight(
+      isTrendOnly: Provider.of<TraleNotifier>(context, listen: false).trendOnly,
     ),
-  );
+    date: DateTime.now(),
+  ),
+);
+
+/// The last weight in kg, or the trend on its day where readings are hidden.
+double _startWeight({required bool isTrendOnly}) {
+  final Measurement? last =
+      MeasurementDatabase().sortedMeasurements.firstOrNull?.measurement;
+  if (last == null) {
+    return Preferences().defaultUserWeight;
+  }
+  return isTrendOnly
+      ? MeasurementInterpolation().interpolationForDay(last.date)!
+      : last.weight;
 }
 
 /// Opens the sheet to change or delete [entry].
@@ -276,7 +284,7 @@ class _LogSheetState extends State<LogSheet> {
       return TypoQuestion(
         weight: _weight,
         typo: typo,
-        reference: _reference,
+        reference: _notifier.trendOnly ? null : _reference,
         notifier: _notifier,
         onKeep: _isSaving ? null : () => _store(_weight),
         onUse: _useSuggestion,

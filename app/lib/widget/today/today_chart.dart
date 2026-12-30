@@ -42,6 +42,7 @@ class TodayChart extends StatelessWidget {
       end: summary.trendDay!,
       unitInKg: scaling,
       minSpan: ChartLayout.minSpanKg / scaling,
+      showReadings: !notifier.trendOnly,
       showBand: notifier.showsBand,
     );
     return Column(
@@ -49,7 +50,9 @@ class TodayChart extends StatelessWidget {
         TrendChart(
           data: data,
           grid: notifier.rulerGrid,
-          reading: summary.lastEntry!.measurement.weight / scaling,
+          reading: notifier.trendOnly
+              ? null
+              : summary.lastEntry!.measurement.weight / scaling,
           summary: chartSummary(context, data),
         ),
         Padding(

@@ -86,6 +86,15 @@ abstract final class AppLayout {
   /// Side of a chevron.
   static const double chevronSize = 16;
 
+  /// Side of the colour of a palette.
+  static const double swatchSize = 36;
+
+  /// Side of the icon of the app on the page about it.
+  static const double appIconSize = 64;
+
+  /// Width of the list of the settings beside their page.
+  static const double settingsListWidth = 360;
+
   /// Width of a hairline.
   static const double hairline = 1;
 
@@ -341,6 +350,9 @@ abstract final class AppMotion {
 
   /// A sheet closing.
   static const Duration sheetClose = Duration(milliseconds: 200);
+
+  /// How long a button that cannot be undone waits before it reacts.
+  static const Duration dangerDelay = Duration(seconds: 1);
 
   /// How long a message with a way back stays.
   static const Duration message = Duration(seconds: 8);

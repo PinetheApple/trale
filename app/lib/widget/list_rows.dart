@@ -95,6 +95,7 @@ class AppListRow extends StatelessWidget {
     this.onTap,
     this.showChevron = false,
     this.enabled = true,
+    this.isSelected = false,
     this.destructive = false,
     super.key,
   });
@@ -126,6 +127,9 @@ class AppListRow extends StatelessWidget {
   /// Whether the row can be used right now.
   final bool enabled;
 
+  /// Whether the page the row opens shows beside it.
+  final bool isSelected;
+
   /// Whether the row deletes something.
   final bool destructive;
 
@@ -136,41 +140,50 @@ class AppListRow extends StatelessWidget {
       child: Semantics(
         button: onTap != null && trailing == null && leading == null,
         enabled: enabled,
+        selected: isSelected,
         child: InkWell(
           onTap: enabled ? onTap : null,
           child: Opacity(
             opacity: enabled ? 1 : AppLayout.disabledOpacity,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: AppLayout.rowHeight),
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppLayout.spaceLg,
-                vertical: AppLayout.rowPadding,
-              ),
-              child: Row(
-                spacing: AppLayout.spaceMd,
-                children: <Widget>[
-                  ?leading,
-                  if (icon != null)
-                    Icon(
-                      icon,
-                      size: AppLayout.iconSize,
-                      color: destructive
-                          ? colors.error
-                          : colors.onSurfaceVariant,
-                    ),
-                  Expanded(child: _text(context)),
-                  ?trailing,
-                  if (showChevron)
-                    // Phosphor mirrors it for right-to-left text.
-                    Icon(
-                      PhosphorIconsRegular.caretRight,
-                      size: AppLayout.chevronSize,
-                      color: colors.onSurfaceVariant,
-                    ),
-                ],
-              ),
+            child: Ink(
+              color: isSelected ? colors.primaryContainer : null,
+              child: _content(context),
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context) {
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppLayout.rowHeight),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppLayout.spaceLg,
+          vertical: AppLayout.rowPadding,
+        ),
+        child: Row(
+          spacing: AppLayout.spaceMd,
+          children: <Widget>[
+            ?leading,
+            if (icon != null)
+              Icon(
+                icon,
+                size: AppLayout.iconSize,
+                color: destructive ? colors.error : colors.onSurfaceVariant,
+              ),
+            Expanded(child: _text(context)),
+            ?trailing,
+            if (showChevron)
+              // Phosphor mirrors it for right-to-left text.
+              Icon(
+                PhosphorIconsRegular.caretRight,
+                size: AppLayout.chevronSize,
+                color: colors.onSurfaceVariant,
+              ),
+          ],
         ),
       ),
     );
