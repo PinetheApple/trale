@@ -1336,5 +1336,21 @@
                 "example": "Monthly trend"
             }
         }
+    },
+    "rulerTrend": "Trend",
+    "@rulerTrend": {
+        "description": "Below the mark of the weight trend on a ruler, at most 10 letters"
+    },
+    "rulerScale": "Scale",
+    "@rulerScale": {
+        "description": "Beside the latest scale reading on the ruler of the chart, at most 6 letters"
+    },
+    "rulerPlan": "Plan",
+    "@rulerPlan": {
+        "description": "Beside the weight planned for today on the ruler of the chart, at most 6 letters"
+    },
+    "defaultPalette": "Default",
+    "@defaultPalette": {
+        "description": "Name of the app's own colour palette"
     }
 }

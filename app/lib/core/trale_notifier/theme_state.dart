@@ -2,9 +2,39 @@ part of '../trale_notifier.dart';
 
 /// Extension on [TraleNotifier] holding theme and visual display state.
 ///
-/// [themeMode], [isAmoled], [contrastLevel], [schemeVariant], [theme] are now
-/// inherited from [QPNotifier] / [QPThemeStateExtension].
+/// [themeMode], [isAmoled], [contrastLevel] and [schemeVariant] are inherited
+/// from [QPNotifier] / [QPThemeStateExtension].
 extension ThemeStateExtension on TraleNotifier {
+  /// Colour palette.
+  Palette get palette => _prefs.palette;
+
+  /// Sets the colour palette.
+  set palette(Palette value) {
+    if (value != palette) {
+      _prefs.palette = value;
+      notify;
+    }
+  }
+
+  /// The app's light theme, replacing the one of quantumphysique.
+  ThemeData get lightTheme => themeOf(palette, Brightness.light);
+
+  /// The app's dark theme, replacing the one of quantumphysique.
+  ThemeData get darkTheme => themeOf(palette, Brightness.dark);
+
+  /// The theme [palette] has with the other settings as they are.
+  ThemeData themeOf(Palette palette, Brightness brightness) => appTheme(
+    QPTheme(
+      seedColor: seedOf(palette),
+      brightness: brightness,
+      schemeVariant: schemeVariant.toDynamicSchemeVariant,
+      contrast: contrastLevel.contrast,
+      isAmoled: isAmoled,
+      systemColors: palette == Palette.system ? systemColors : null,
+    ),
+    ownAccent: palette == Palette.standard,
+  );
+
   /// Current zoom level.
   ZoomLevel get zoomLevel => _prefs.zoomLevel;
 

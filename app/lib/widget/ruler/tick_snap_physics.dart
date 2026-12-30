@@ -1,10 +1,9 @@
-part of '../weight_picker.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Custom scroll physics for snapping the ruler picker to discrete intervals.
-
-class MultiItemSnapScrollPhysics extends ScrollPhysics {
-  /// Creates snap-based scroll physics.
-  const MultiItemSnapScrollPhysics({
+/// Scrolling that comes to rest on a tick of a ruler.
+class TickSnapPhysics extends ScrollPhysics {
+  /// Creates the physics for ticks [snapSize] apart.
+  const TickSnapPhysics({
     required this.snapSize,
     this.maxItemsPerFling = 50.0,
     this.velocityDivisor = 10.0,
@@ -27,8 +26,8 @@ class MultiItemSnapScrollPhysics extends ScrollPhysics {
   static const double ratio = 0.8;
 
   @override
-  MultiItemSnapScrollPhysics applyTo(ScrollPhysics? ancestor) {
-    return MultiItemSnapScrollPhysics(
+  TickSnapPhysics applyTo(ScrollPhysics? ancestor) {
+    return TickSnapPhysics(
       snapSize: snapSize,
       maxItemsPerFling: maxItemsPerFling,
       velocityDivisor: velocityDivisor,
@@ -102,85 +101,4 @@ class MultiItemSnapScrollPhysics extends ScrollPhysics {
 
   @override
   bool get allowImplicitScrolling => false;
-}
-
-class _Painter extends CustomPainter {
-  _Painter({
-    required this.width,
-    required this.height,
-    required this.lineColor,
-  });
-
-  final double width;
-  final double height;
-  final Color lineColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = lineColor
-      ..style = PaintingStyle.fill;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(0, 0, width, height),
-        Radius.circular(width / 4),
-      ),
-      paint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) => false;
-}
-
-/// Marker widget displayed at the center top of the RulerPicker
-class _SliderMarker extends StatelessWidget {
-  const _SliderMarker({
-    required this.widthLargeTick,
-    required this.heightLargeTick,
-    required this.barWidth,
-    required this.tickWidth,
-  });
-
-  final double widthLargeTick;
-  final double heightLargeTick;
-  final double barWidth;
-  final double tickWidth;
-
-  @override
-  Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    Widget triangle() {
-      return SizedBox(
-        width: widthLargeTick,
-        height: 0,
-        child: CustomPaint(
-          painter: _Painter(
-            lineColor: colorScheme.secondary,
-            width: widthLargeTick,
-            height: 2 * widthLargeTick,
-          ),
-        ),
-      );
-    }
-
-    return SizedBox(
-      width: widthLargeTick,
-      height: heightLargeTick,
-      child: Stack(
-        alignment: Alignment.topCenter,
-        children: <Widget>[
-          triangle(),
-          Container(
-            width: barWidth,
-            height: heightLargeTick,
-            decoration: BoxDecoration(
-              color: colorScheme.secondary,
-              borderRadius: BorderRadius.circular(tickWidth),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

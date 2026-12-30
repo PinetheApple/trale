@@ -196,7 +196,6 @@ Future<bool> showAddWeightDialog({
               currentSliderValue = newValue.toDouble();
               setState(() {});
             },
-            height: 0.15 * MediaQuery.of(context).size.height,
             value: currentSliderValue,
             ticksPerStep:
                 notifier.unitPrecision.ticksPerStep ??
@@ -347,7 +346,6 @@ Future<bool> showTargetWeightDialog({
               currentSliderValue = newValue.toDouble();
               setState(() {});
             },
-            height: 0.15 * MediaQuery.of(context).size.height,
             value: currentSliderValue,
             // Same grid as the add weight dialog, so that the precision
             // setting reaches both rulers and the typed value can always be

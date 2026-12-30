@@ -37,6 +37,7 @@ dependencies:
   intl: ^0.20.3
   material_ui: ^1.13.0
   ml_linalg: ^13.12.9
+  package_info_plus: ^10.2.2
   path_provider: ^2.1.6
   phosphor_flutter: ^2.1.0
   provider: ^6.1.5+1
@@ -113,6 +114,12 @@ flutter:
   assets:
     - assets/trale_icon_extended.svg
     - assets/trale_icon.svg
+    - assets/fonts/instrument_sans/OFL.txt
+
+  fonts:
+    - family: InstrumentSans
+      fonts:
+        - asset: assets/fonts/instrument_sans/InstrumentSans-Variable.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

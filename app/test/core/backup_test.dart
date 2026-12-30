@@ -9,6 +9,7 @@ import 'package:trale/core/backup.dart';
 import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/palette.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/units.dart';
 
@@ -99,6 +100,7 @@ void main() {
       }
       prefs
         ..nightMode = 'on'
+        ..palette = Palette.water
         ..unit = TraleUnit.lb
         ..homeLayout = HomeLayout.quarters
         ..homeShortStats = <HomeStat?>[null, HomeStat.currentStreak, null, null]
@@ -112,6 +114,7 @@ void main() {
       expect(backup.measurements[1].note, 'After breakfast');
       expect(backup.settings, <String, Object>{
         'qp_nightMode': 'on',
+        'qp_theme': 'water',
         'unit': 'lb',
         'homeLayout': 'quarters',
         'homeShortStats': ',currentStreak,,',

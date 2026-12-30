@@ -552,7 +552,7 @@ class _CustomLineChartState extends State<CustomLineChart>
         widget.targetWeightLabelBackgroundColor ??
         colorScheme.surfaceContainerLow;
     final Color targetRangeColor =
-        widget.targetRangeColor ?? colorScheme.surfaceContainerHigh;
+        widget.targetRangeColor ?? colorScheme.surfaceContainerHighest;
     final Color tooltipLineColor = colorScheme.tertiary;
 
     final List<FlSpot> measurements = vectorsToFlSpot(msTimes, ms);
@@ -1011,7 +1011,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                               )
                               .toList(),
                   touchTooltipData: LineTouchTooltipData(
-                    getTooltipColor: (_) => colorScheme.surfaceContainerHigh,
+                    getTooltipColor: (_) => colorScheme.surfaceContainerHighest,
                     fitInsideHorizontally: true,
                     tooltipPadding: const EdgeInsets.symmetric(
                       horizontal: 8,

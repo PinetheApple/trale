@@ -84,6 +84,7 @@ Released state is different: Hive fields, preference keys and the backup format 
 ## Project structure
 
 - `lib/core/` — model, persistence, statistics, preferences, notifier; `preferences/` and `trale_notifier/` hold `part` files grouped by concern
+- `lib/theme/` — colours, type, sizes and component themes; `lib/app.dart` applies them
 - `lib/pages/`, `lib/widget/` — UI
 - `lib/l10n/` — ARB files; `lib/l10n-gen/` is generated, never edit it
 - `test/core/`, `test/widget/` — suites; shared setup in `test/helpers/`
@@ -92,7 +93,8 @@ Released state is different: Hive fields, preference keys and the backup format 
 ## Code
 
 - Types everywhere (`always_specify_types`); `const` where possible; single quotes; 80 columns
-- Theme only through `QPTheme.of(context)` and `Theme.of(context)` — no literal colours, sizes or radii
+- Theme only through `Theme.of(context)` and the constants in `lib/theme/app_layout.dart` — no literal colours, sizes or radii. `lib/theme/` holds the colours, text styles and component themes; put a look there before styling a widget
+- `QPTheme.of(context)` and `QPLayout` only in screens the redesign has not reached yet
 - Strings only through `context.l10n`; new keys go in `app_en.arb` and `app_de.arb`; the other languages fall back to English. Their translations come from trale's Weblate through upstream merges, so edit them by hand only for the app name or to drop a key
 - `qp_*` keys are the vocabulary shared with the other quantumphysique apps, which copy them over verbatim, so they must never name trale or weight tracking. A `QPStrings` field that does (`translateSubtitle`, `reminderSubtitle`) is fed from an app-owned key in `l10n_extension.dart`; `test/core/qp_strings_test.dart` enforces it
 - Enums carry behaviour in extensions (see `units.dart`)
