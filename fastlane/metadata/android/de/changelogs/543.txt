@@ -1,0 +1,8 @@
+- trale heißt jetzt pine-trale: Importiere eine trale-Sicherung, um deine Daten mitzunehmen
+- Neues Design mit Heute, Trends, Körper, Tagebuch und Ziel
+- Eintragen am Lineal, mit Rückgängig und Nachfrage bei Tippfehlern
+- Meilensteine und Körpermaße
+- Drei Widgets für den Startbildschirm
+- Gewicht direkt in der Erinnerung eintragen
+- Dein Zieldatum ist jetzt ein Zeitraum
+- Sicherungen haben ein neues Format, das trale nicht lesen kann

@@ -1,0 +1,8 @@
+- trale is now pine-trale: import a trale backup to bring your data over
+- New look with Today, Trends, Body, Diary and Goal screens
+- Log on a ruler, with undo and a question for likely typos
+- Milestones and body measurements
+- Three home screen widgets
+- Type your weight in the reminder, without opening the app
+- Your goal date is now a range
+- Backups have a new format that trale cannot read
