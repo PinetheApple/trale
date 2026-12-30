@@ -270,7 +270,9 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
       const VerticalDivider(),
       Expanded(
         flex: AppLayout.paneFlex.side,
-        child: _page == HomePage.today ? _diary() : const SizedBox.shrink(),
+        child: _page == HomePage.today
+            ? _diary(isPane: true)
+            : const SizedBox.shrink(),
       ),
     ],
   );
@@ -291,8 +293,9 @@ class HomeState extends State<Home> with WidgetsBindingObserver {
     profileButton: _profileButton(),
   );
 
-  Widget _diary() => DiaryScreen(
+  Widget _diary({bool isPane = false}) => DiaryScreen(
     key: _diaryKey,
+    isPane: isPane,
     profileButton: _profileButton(),
     onSearching: _setSearching,
   );
