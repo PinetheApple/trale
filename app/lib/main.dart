@@ -8,11 +8,11 @@ import 'package:trale/core/body_database.dart';
 import 'package:trale/core/body_measurement.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/language.dart';
+import 'package:trale/core/log_requests.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/milestone.dart';
 import 'package:trale/core/milestone_database.dart';
 import 'package:trale/core/preferences.dart';
-import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/reminders.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/pages/splash.dart';
@@ -26,8 +26,7 @@ Future<void> main() async {
   // Populate QPLanguage.supportedLanguages from AppLocalizations.
   initLanguages();
 
-  // Register the home-screen app shortcut callback (long-press launcher icon).
-  QuickActionsService().init();
+  LogRequests().init();
 
   runApp(
     TraleApp(

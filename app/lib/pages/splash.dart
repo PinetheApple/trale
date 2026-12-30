@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 
+import 'package:trale/core/log_requests.dart';
 import 'package:trale/core/measurement_database.dart';
-import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/core/reminder_texts.dart';
 import 'package:trale/l10n-gen/app_localizations.dart';
 import 'package:trale/pages/home.dart';
@@ -26,8 +26,7 @@ class Splash extends StatelessWidget {
         final AppLocalizations? l10n = AppLocalizations.of(context);
         if (l10n != null) {
           applyReminders(l10n);
-          // Register the (translated) home-screen shortcut entry.
-          QuickActionsService().setShortcuts(title: l10n.addWeight);
+          LogRequests().setShortcuts(l10n);
         }
       },
       homeBuilder: (_) => const Home(),

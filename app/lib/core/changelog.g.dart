@@ -37,6 +37,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Trend only hides the scale readings across the app',
         'Pause reminders for a holiday or a break',
         'A reminder to measure, every two weeks or less often',
+        'Press and hold the app icon to log measurements, not only your weight',
         'An import shows what it would add before anything changes, leaves everything as it was if it fails, and deleting everything offers a backup first',
         'Animated readings are now off by default, and their shapes have their own setting',
         'A scientific chart style: the trend with the range your readings are expected in',

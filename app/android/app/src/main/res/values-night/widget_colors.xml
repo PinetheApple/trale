@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's own palette, until the app has saved the chosen one. -->
+    <color name="shortcut_background">#253034</color>
+    <color name="shortcut_icon">#7FCADB</color>
+</resources>
