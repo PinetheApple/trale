@@ -14,6 +14,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-30
+
 ### Added Features and Improvements 🙌:
 - The app is now pine-trale, a fork of trale that installs beside it; import a trale backup to bring your data over
 - Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, the diary beside today's weight and the numbers beside the chart
@@ -672,7 +674,8 @@ This release is the foundation for the upcoming version 1.0. Now that the UI has
 - initial release
 
 
-[Unreleased]: https://github.com/quantumphysique/trale/compare/v1.7.0...main
+[Unreleased]: https://github.com/PinetheApple/trale/compare/v2.0.0...main
+[2.0.0]: https://github.com/PinetheApple/trale/compare/v1.7.0...v2.0.0
 [1.7.0]: https://github.com/quantumphysique/trale/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/quantumphysique/trale/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/quantumphysique/trale/compare/v1.5.2...v1.6.0

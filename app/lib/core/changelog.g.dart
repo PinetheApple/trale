@@ -10,6 +10,10 @@ part of 'changelog.dart';
 const Changelog changelog = Changelog(<ChangelogEntry>[
   ChangelogEntry(
     version: 'Unreleased',
+  ),
+  ChangelogEntry(
+    version: '2.0.0',
+    dateString: '2026-12-30',
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
         'The app is now pine-trale, a fork of trale that installs beside it; import a trale backup to bring your data over',
