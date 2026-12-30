@@ -153,18 +153,8 @@ class _VerticalRulerPainter extends CustomPainter {
     minSpacing: RulerLayout.verticalMinTickSpacing,
   );
 
-  /// The marks of the ruler that are multiples of [step] hundredths.
-  Iterable<int> _marks(int step) sync* {
-    const int hundredths = RulerScale.hundredths;
-    final int last = (ruler.max * hundredths).round();
-    for (
-      int mark = (ruler.min * hundredths / step).ceil() * step;
-      mark <= last;
-      mark += step
-    ) {
-      yield mark;
-    }
-  }
+  Iterable<int> _marks(int step) =>
+      rulerMarks(min: ruler.min, max: ruler.max, step: step);
 
   void _paintTicks(Canvas canvas, Size size) {
     final RulerScale scale = _scale(size);
@@ -219,17 +209,12 @@ class _VerticalRulerPainter extends CustomPainter {
   ) {
     final double height = style.lineHeight(style.note);
     final double pointerRoom = (height + style.lineHeight(style.label)) / 2;
-    for (final int mark in _marks(_scale(size).major)) {
+    final RulerScale scale = _scale(size);
+    for (final int mark in _marks(scale.major)) {
       final double y = _yOf(mark / RulerScale.hundredths, size);
       if ((y - pointer).abs() >= pointerRoom &&
           notes.every((double note) => (y - note).abs() >= height)) {
-        _paintLabel(
-          canvas,
-          size,
-          '${mark ~/ RulerScale.hundredths}',
-          style.note,
-          y,
-        );
+        _paintLabel(canvas, size, scale.format(mark), style.note, y);
       }
     }
   }

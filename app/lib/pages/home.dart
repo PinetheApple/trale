@@ -1,39 +1,68 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/changelog.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
-import 'package:trale/pages/measurement_screen.dart';
-import 'package:trale/pages/overview.dart';
+import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/pages/diary_screen.dart';
 import 'package:trale/pages/settings_overview.dart';
 import 'package:trale/pages/stat_screen.dart';
-import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/pages/today_screen.dart';
+import 'package:trale/theme/app_layout.dart';
+import 'package:trale/widget/app_header.dart';
+import 'package:trale/widget/app_message.dart';
+import 'package:trale/widget/app_navigation.dart';
 import 'package:trale/widget/github_star_banner.dart';
-import 'package:trale/widget/user_dialog.dart';
+import 'package:trale/widget/io_widgets.dart';
+import 'package:trale/widget/log/log_sheet.dart';
 
-/// home scaffold
+/// The pages of the navigation.
+enum HomePage {
+  /// How the weight is doing.
+  today,
+
+  /// All statistics.
+  trends,
+
+  /// All entries.
+  diary,
+}
+
+/// The first screen: its pages, the navigation and the button to log.
 class Home extends StatefulWidget {
   /// constructor
   const Home({super.key});
+
   @override
-  /// create state
-  State<Home> createState() => _HomeState();
+  State<Home> createState() => HomeState();
 }
 
-class _HomeState extends State<Home> with WidgetsBindingObserver {
-  bool _popupShown = false;
+/// State of [Home], which can switch between its pages.
+class HomeState extends State<Home> with WidgetsBindingObserver {
+  // Keeps the diary as it is while it moves between a page and a pane.
+  final GlobalKey<DiaryScreenState> _diaryKey = GlobalKey<DiaryScreenState>();
+
+  HomePage _page = HomePage.today;
+
+  /// The pages that were opened, as the others are not built.
+  final Set<HomePage> _opened = <HomePage>{HomePage.today};
+  DateTime _today = DateTime.now();
+  bool _isSheetOpen = false;
+  bool _isSearching = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Open the add-weight dialog when launched via the home-screen shortcut.
-    // Handles the warm-start case (app already running) and flushes any
-    // pending request stored during cold start.
+    // Handles taps on the shortcut while the app runs, and the one that may
+    // have started it.
     QuickActionsService().registerHandler(_onShortcut);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showNews());
   }
 
   @override
@@ -45,79 +74,229 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // Check if Health Connect integration is enabled and trigger
-      // a 30-day sync on app resume.
-      if (Preferences().healthConnectEnabled &&
-          Preferences().healthConnectImportEnabled) {
-        HealthConnectService().importMeasurements(days: 30);
-      }
+    if (state != AppLifecycleState.resumed) {
+      return;
+    }
+    // It may be another day by now.
+    setState(() => _today = DateTime.now());
+    if (Preferences().healthConnectEnabled &&
+        Preferences().healthConnectImportEnabled) {
+      HealthConnectService().importMeasurements(days: 30);
     }
   }
 
   void _onShortcut() {
-    // Defer to the next frame so the navigator/overlay is ready to host the
-    // dialog (the handler may fire during initState on cold start).
+    // Defer to the next frame so the navigator is ready to host the sheet
+    // (the handler may fire during initState on cold start).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && !_popupShown) {
-        _onFABPressed();
+      if (mounted && !_isSheetOpen) {
+        _log();
       }
     });
   }
 
-  Future<void> _onFABPressed() async {
-    setState(() {
-      _popupShown = true;
-    });
-    await showTodaysAddWeightDialog(context);
-    setState(() {
-      _popupShown = false;
-    });
+  Future<void> _log() async {
+    _isSheetOpen = true;
+    await showLogSheet(context);
+    _isSheetOpen = false;
   }
 
-  void _onPostInit(BuildContext ctx) {
+  /// Shows the changelog after an update and the reminder to back up.
+  void _showNews() {
+    if (!mounted) {
+      return;
+    }
     if (Preferences().showChangelog) {
       Preferences().showChangelog = false;
-      showQPChangelog(ctx, changelog, headerWidget: const GithubStarBanner());
+      showQPChangelog(
+        context,
+        changelog,
+        headerWidget: const GithubStarBanner(),
+      );
+    }
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(
+      context,
+      listen: false,
+    );
+    if (notifier.showBackupReminder) {
+      showAppMessage(
+        context,
+        text: context.l10n.backupReminder,
+        actionLabel: context.l10n.backupReminderButton.inCaps,
+        onAction: () => exportBackup(context),
+      );
+      notifier.latestBackupReminderDate = DateTime.now();
+    }
+  }
+
+  /// Opens [page].
+  void open(HomePage page) => setState(() {
+    _page = page;
+    _opened.add(page);
+  });
+
+  /// Opens the diary at [day].
+  void openDay(DateTime day) {
+    open(HomePage.diary);
+    // The diary may only be built with the next frame.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _diaryKey.currentState?.showDay(day),
+    );
+  }
+
+  void _onBack() {
+    if (_isSearching) {
+      _diaryKey.currentState!.closeSearch();
+    } else {
+      open(HomePage.today);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return QPHomePage(
-      // No tab has a text field; only dialogs open the keyboard and they
-      // float above it, so the tabs must not be squeezed by its inset.
-      resizeToAvoidBottomInset: false,
-      tabs: <QPHomeTab>[
-        QPHomeTab(
-          icon: PPIcon(PhosphorIconsDuotone.lineSegments, context),
-          selectedIcon: PPIcon(PhosphorIconsFill.lineSegments, context),
-          label: context.l10n.home,
-          buildContent: (TabController tc) => OverviewScreen(tabController: tc),
+    final Size window = MediaQuery.sizeOf(context);
+    final QPWindowSize size = QPWindowSize.fromWidth(window.width);
+    final bool hasRail = size.isAtLeast(QPWindowSize.medium);
+    final bool hasPane = size.isAtLeast(QPWindowSize.expanded);
+    final Widget pages = SafeArea(
+      bottom: hasRail,
+      child: IndexedStack(
+        index: _page.index,
+        sizing: StackFit.expand,
+        children: <Widget>[
+          for (final HomePage page in HomePage.values)
+            TickerMode(
+              enabled: page == _page,
+              child: _opened.contains(page)
+                  ? _content(page, hasPane: hasPane)
+                  : const SizedBox.shrink(),
+            ),
+        ],
+      ),
+    );
+    return PopScope(
+      canPop: _page == HomePage.today && !_isSearching,
+      onPopInvokedWithResult: (bool didPop, _) {
+        if (!didPop) {
+          _onBack();
+        }
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: _overlayStyle(context),
+        child: Scaffold(
+          bottomNavigationBar: hasRail ? null : _bar(context),
+          body: hasRail
+              ? Row(
+                  children: <Widget>[
+                    _rail(context),
+                    Expanded(child: pages),
+                  ],
+                )
+              : pages,
         ),
-        QPHomeTab(
-          icon: PPIcon(PhosphorIconsDuotone.trophy, context),
-          selectedIcon: PPIcon(PhosphorIconsFill.trophy, context),
-          label: context.l10n.achievements,
-          buildContent: (TabController tc) => StatsScreen(tabController: tc),
-        ),
-        QPHomeTab(
-          icon: PPIcon(PhosphorIconsDuotone.archive, context),
-          selectedIcon: PPIcon(PhosphorIconsFill.archive, context),
-          label: context.l10n.measurements,
-          buildContent: (TabController tc) =>
-              MeasurementScreen(tabController: tc),
-        ),
-      ],
-      // On wide windows, the list shows beside the chart on demand instead
-      // of as a tab of its own.
-      supportingTabs: const <int, int>{0: 2},
-      settingsPageBuilder: (_) => const SettingsOverviewPage(),
-      onUserPressed: () => showUserDialog(context: context),
-      onFABPressed: _popupShown ? null : _onFABPressed,
-      fabOnFirstTabOnly: true,
-      fabTooltip: context.l10n.addWeight,
-      onPostInit: _onPostInit,
+      ),
     );
   }
+
+  /// Icons of the status bar that show on the page, as there is no app bar.
+  SystemUiOverlayStyle _overlayStyle(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.light
+      ? SystemUiOverlayStyle.dark
+      : SystemUiOverlayStyle.light;
+
+  Widget _content(HomePage page, {required bool hasPane}) => switch (page) {
+    HomePage.today => hasPane ? _todayWithDiary() : _column(_todayScreen()),
+    HomePage.trends => Column(
+      children: <Widget>[
+        AppHeader(
+          title: context.l10n.navTrends,
+          actions: <Widget>[_profileButton()],
+        ),
+        Expanded(child: StatsScreen(onLog: _log)),
+      ],
+    ),
+    // On Today, the pane has it.
+    HomePage.diary =>
+      hasPane && _page == HomePage.today
+          ? const SizedBox.shrink()
+          : _column(_diary()),
+  };
+
+  /// [child] no wider than lines read well.
+  Widget _column(Widget child) => Align(
+    alignment: Alignment.topCenter,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: AppLayout.maxContentWidth),
+      child: child,
+    ),
+  );
+
+  Widget _todayWithDiary() => Row(
+    children: <Widget>[
+      Expanded(
+        flex: AppLayout.paneFlex.main,
+        child: _todayScreen(hasProfile: false),
+      ),
+      const VerticalDivider(),
+      Expanded(
+        flex: AppLayout.paneFlex.side,
+        child: _page == HomePage.today ? _diary() : const SizedBox.shrink(),
+      ),
+    ],
+  );
+
+  Widget _todayScreen({bool hasProfile = true}) => TodayScreen(
+    today: _today,
+    onOpenDay: openDay,
+    onOpenTrends: () => open(HomePage.trends),
+    profileButton: hasProfile ? _profileButton() : null,
+  );
+
+  Widget _diary() => DiaryScreen(
+    key: _diaryKey,
+    profileButton: _profileButton(),
+    onSearching: (bool isSearching) =>
+        setState(() => _isSearching = isSearching),
+  );
+
+  Widget _profileButton() => ProfileButton(
+    name: Provider.of<TraleNotifier>(context).userName,
+    onPressed: () => Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const SettingsOverviewPage()),
+    ),
+  );
+
+  List<AppDestination> _destinations(BuildContext context) => <AppDestination>[
+    AppDestination(
+      icon: PhosphorIconsRegular.sunHorizon,
+      selectedIcon: PhosphorIconsFill.sunHorizon,
+      label: context.l10n.navToday,
+    ),
+    AppDestination(
+      icon: PhosphorIconsRegular.chartLine,
+      selectedIcon: PhosphorIconsFill.chartLine,
+      label: context.l10n.navTrends,
+    ),
+    AppDestination(
+      icon: PhosphorIconsRegular.notebook,
+      selectedIcon: PhosphorIconsFill.notebook,
+      label: context.l10n.navDiary,
+    ),
+  ];
+
+  Widget _bar(BuildContext context) => AppNavigationBar(
+    destinations: _destinations(context),
+    selectedIndex: _page.index,
+    onSelected: (int index) => open(HomePage.values[index]),
+    logLabel: context.l10n.logAction,
+    onLog: _log,
+  );
+
+  Widget _rail(BuildContext context) => AppNavigationRail(
+    destinations: _destinations(context),
+    selectedIndex: _page.index,
+    onSelected: (int index) => open(HomePage.values[index]),
+    logLabel: context.l10n.logAction,
+    onLog: _log,
+  );
 }

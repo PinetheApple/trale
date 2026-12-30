@@ -127,8 +127,10 @@ const String backupApp = 'trale';
 /// Version of the backup format; every change to the format raises it.
 const int backupVersion = 1;
 
-/// Longest note of a measurement, in characters: one line of the list.
-const int maxNoteLength = 20;
+/// Longest note that can be typed, in characters: a few sentences.
+///
+/// Only the field enforces it, so longer notes from a backup stay whole.
+const int maxNoteLength = 200;
 
 /// BMI from which a weight counts as underweight rather than severe (WHO).
 const double bmiUnderweightMin = 17;
@@ -151,14 +153,30 @@ const int trendPercentDecimals = 2;
 /// Decimals of the measurements per week.
 const int measurementFrequencyDecimals = 2;
 
-/// Short stats the layouts above the chart pick from, shared between them so
-/// that a layout keeps its stats while another one is tried.
-const int homeShortSlots = 4;
+/// Days with measurements from which the trend is shown.
+const int trendFirstDays = 3;
 
-/// Long stats the layouts above the chart pick from, see [homeShortSlots].
-const int homeLongSlots = 2;
+/// Days after the last measurement for which the trend is continued.
+const int trendMaxGapDays = 7;
 
-/// Widest the stat cards above the chart get in windows wider than a phone,
-/// in dp: a large phone's width, as the bento cells are square and wider
-/// cards would also grow taller.
-const double homeStatsMaxWidth = 412;
+/// Weekly change of the trend, as a fraction of body weight, below which it
+/// counts as steady: 0.08 kg at 80 kg.
+const double steadyWeeklyChange = 0.001;
+
+/// Distance of a reading from the trend, as a fraction of body weight, from
+/// which the daily sentence mentions it: 0.16 kg at 80 kg.
+const double notableReadingDistance = 0.002;
+
+/// Distance of a weight from the entry closest in time, as a fraction, from
+/// which it is asked about.
+const double typoDistance = 0.3;
+
+/// Distance from that entry, as a fraction, within which a weight with a
+/// shifted decimal point counts as the one that was meant.
+const double typoMatchDistance = 0.15;
+
+/// Weights in kg that a first entry is not asked about.
+const ({double min, double max}) plausibleWeightKg = (min: 20, max: 400);
+
+/// Most rows below the chart of Today.
+const int maxTodayRows = 4;

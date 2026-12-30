@@ -1,9 +1,5 @@
 {
     "@@locale": "en",
-    "achievements": "Achievements",
-    "@achievements": {
-        "description": "achievements"
-    },
     "experimentalFeatures": "experimental features",
     "@experimentalFeatures": {
         "description": "Label for experimental features section"
@@ -610,18 +606,6 @@
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
     },
-    "intro1": "Press",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "to get started",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
-    "intro3": "Today is a good day to start with your first measurement!",
-    "@intro3": {
-        "description": "Text shown on statsOverview in case of no measurements"
-    },
     "faqtext": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository.",
     "@faqtext": {
         "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
@@ -745,11 +729,6 @@
         "description": "High contrast mode label (accessibility setting)."
     },
     "bmi": "BMI",
-    "back": "back",
-    "userDialogTitle": "User settings",
-    "@userDialogTitle": {
-        "description": "User settings"
-    },
     "importLongDescription": "You can import data. This will not delete your existing data and any duplicate entries will be ignored. 'json' backups and 'txt' files from trale and 'csv' files from OpenScales are supported. In 'csv' files, the columns must be named 'weight' and 'datetime'; otherwise, the first column will be parsed as a date and the second as a weight. If you are using a custom 'txt' file, it should have one of the following formats:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
@@ -910,21 +889,9 @@
     "@aboutFork": {
         "description": "About page line crediting the original app"
     },
-    "measurementDeleted": "Measurement was deleted.",
-    "@measurementDeleted": {
-        "description": "Message shown when a measurement is deleted"
-    },
     "undo": "Undo",
     "@undo": {
         "description": "Undo action label"
-    },
-    "measurementHintTitle": "Edit measurements",
-    "@measurementHintTitle": {
-        "description": "Title for measurement hint banner"
-    },
-    "measurementHintSubtitle": "Long press on a measurement to edit or delete it. Swipe this message to dismiss.",
-    "@measurementHintSubtitle": {
-        "description": "Subtitle explaining how to edit or delete measurements"
     },
     "heightUnit": "Height unit",
     "@heightUnit": {
@@ -1307,35 +1274,9 @@
     "@unitsAndDatesSubtitle": {
         "description": "Subtitle of the units and dates settings"
     },
-    "homeScreen": "Home screen",
-    "@homeScreen": {
-        "description": "Title of the settings page for the stat cards above the chart"
-    },
-    "homeScreenSubtitle": "Choose the stats above the chart",
-    "@homeScreenSubtitle": {
-        "description": "Subtitle of the home screen settings"
-    },
-    "homeLayout": "Layout",
-    "@homeLayout": {
-        "description": "Heading of the layouts the stat cards above the chart can take"
-    },
-    "homeStatsHint": "Tap a card to choose what it shows.",
-    "@homeStatsHint": {
-        "description": "Hint below the preview of the stat cards above the chart"
-    },
     "timeToTarget": "Time to target",
     "@timeToTarget": {
         "description": "Name of the stat with the time until the target weight is reached"
-    },
-    "defaultHomeStat": "Default: {stat}",
-    "@defaultHomeStat": {
-        "description": "Entry for a stat card left to its default, which follows after the colon",
-        "placeholders": {
-            "stat": {
-                "type": "String",
-                "example": "Monthly trend"
-            }
-        }
     },
     "rulerTrend": "Trend",
     "@rulerTrend": {
@@ -1352,5 +1293,857 @@
     "defaultPalette": "Default",
     "@defaultPalette": {
         "description": "Name of the app's own colour palette"
+    },
+    "navToday": "Today",
+    "@navToday": {
+        "description": "Name of the first tab: how the weight is doing today"
+    },
+    "navTrends": "Trends",
+    "@navTrends": {
+        "description": "Name of the tab with the statistics"
+    },
+    "navDiary": "Diary",
+    "@navDiary": {
+        "description": "Name of the tab with all entries"
+    },
+    "logAction": "Log",
+    "@logAction": {
+        "description": "Button that opens the sheet to enter a weight, and title of that sheet; at most 9 letters"
+    },
+    "trendWeight": "Trend weight",
+    "@trendWeight": {
+        "description": "Label above the smoothed weight, the main number of the app"
+    },
+    "trendWeightOn": "Trend weight on {day}",
+    "@trendWeightOn": {
+        "description": "Label above the smoothed weight of an earlier day",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "28 November"
+            }
+        }
+    },
+    "firstReading": "First reading",
+    "@firstReading": {
+        "description": "Label above the weight of the first entry"
+    },
+    "lastReading": "Last scale reading",
+    "@lastReading": {
+        "description": "Label of the latest weight on the scale"
+    },
+    "trendDown": "Your trend is going down.",
+    "@trendDown": {
+        "description": "Sentence of the day. Neutral: neither praise nor blame."
+    },
+    "trendStillDown": "Your trend is still going down.",
+    "@trendStillDown": {
+        "description": "Sentence of the day, when the trend went down a week ago too"
+    },
+    "trendUp": "Your trend is going up.",
+    "@trendUp": {
+        "description": "Sentence of the day. Neutral: neither praise nor blame."
+    },
+    "trendStillUp": "Your trend is still going up.",
+    "@trendStillUp": {
+        "description": "Sentence of the day, when the trend went up a week ago too"
+    },
+    "trendSteady": "Your trend is holding steady.",
+    "@trendSteady": {
+        "description": "Sentence of the day, when the trend hardly changes"
+    },
+    "trendStillSteady": "Your trend is still holding steady.",
+    "@trendStillSteady": {
+        "description": "Sentence of the day, when the trend hardly changed a week ago either"
+    },
+    "readingHigher": "Today’s reading is higher.",
+    "@readingHigher": {
+        "description": "In front of the sentence about the trend, when the weight on the scale is above it"
+    },
+    "readingLower": "Today’s reading is lower.",
+    "@readingLower": {
+        "description": "In front of the sentence about the trend, when the weight on the scale is below it"
+    },
+    "trendStart": "That is your starting point. The trend line appears after three days of weigh-ins.",
+    "@trendStart": {
+        "description": "Sentence of the day after the first entry"
+    },
+    "trendSoon": "The trend line appears after {count, plural, one{one more day} other{{count} more days}} of weigh-ins.",
+    "@trendSoon": {
+        "description": "Sentence of the day while there are too few entries for a trend",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "welcomeBack": "Welcome back. Log a weight and the trend picks up from here.",
+    "@welcomeBack": {
+        "description": "Sentence of the day after a long time without entries"
+    },
+    "inRange": "You are inside your range, {range}.",
+    "@inRange": {
+        "description": "Sentence of the day while the goal is to hold the weight",
+        "placeholders": {
+            "range": {
+                "type": "String",
+                "example": "77.2 to 78.8 kg"
+            }
+        }
+    },
+    "inRangeSince": "You are inside your range, {range}, and have been for {days, plural, one{{days} day} other{{days} days}}.",
+    "@inRangeSince": {
+        "description": "Sentence of the day while the goal is to hold the weight",
+        "placeholders": {
+            "range": {
+                "type": "String",
+                "example": "77.2 to 78.8 kg"
+            },
+            "days": {
+                "type": "int",
+                "example": "24"
+            }
+        }
+    },
+    "aboveRange": "Your trend is above your range, {range}, and {direction, select, down{going down} up{going up} other{holding steady}}.",
+    "@aboveRange": {
+        "description": "Sentence of the day while the goal is to hold the weight",
+        "placeholders": {
+            "range": {
+                "type": "String",
+                "example": "77.2 to 78.8 kg"
+            },
+            "direction": {
+                "type": "String",
+                "example": "down"
+            }
+        }
+    },
+    "belowRange": "Your trend is below your range, {range}, and {direction, select, down{going down} up{going up} other{holding steady}}.",
+    "@belowRange": {
+        "description": "Sentence of the day while the goal is to hold the weight",
+        "placeholders": {
+            "range": {
+                "type": "String",
+                "example": "77.2 to 78.8 kg"
+            },
+            "direction": {
+                "type": "String",
+                "example": "up"
+            }
+        }
+    },
+    "goalReached": "Your trend has reached your goal, {weight}.",
+    "@goalReached": {
+        "description": "Sentence of the day at the target weight or past it. Neutral: no praise.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "78.0 kg"
+            }
+        }
+    },
+    "weightRange": "{lower} to {upper}",
+    "@weightRange": {
+        "description": "A range of weights; only the second one has the unit",
+        "placeholders": {
+            "lower": {
+                "type": "String",
+                "example": "77.2"
+            },
+            "upper": {
+                "type": "String",
+                "example": "78.8 kg"
+            }
+        }
+    },
+    "logTodaysWeight": "Log today’s weight",
+    "@logTodaysWeight": {
+        "description": "Main button of Today while there is no entry of today"
+    },
+    "logWeight": "Log weight",
+    "@logWeight": {
+        "description": "Button that opens the sheet to enter a weight"
+    },
+    "logFirstWeight": "Log your first weight",
+    "@logFirstWeight": {
+        "description": "Button of a screen without any entries"
+    },
+    "emptyTodayTitle": "Your weight will show here",
+    "@emptyTodayTitle": {
+        "description": "Title of Today without any entries"
+    },
+    "emptyTodayText": "It starts with one entry. A rough number is fine.",
+    "@emptyTodayText": {
+        "description": "Text of Today without any entries"
+    },
+    "emptyTrendsTitle": "Your trends will show here",
+    "@emptyTrendsTitle": {
+        "description": "Title of the statistics without any entries"
+    },
+    "emptyTrendsText": "They are worked out from your entries.",
+    "@emptyTrendsText": {
+        "description": "Text of the statistics without any entries"
+    },
+    "periodMonths": "{count}M",
+    "@periodMonths": {
+        "description": "Tab with the period of the chart in months, as short as possible",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "6"
+            }
+        }
+    },
+    "periodYears": "{count}Y",
+    "@periodYears": {
+        "description": "Tab with the period of the chart in years, as short as possible",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "periodAll": "All",
+    "@periodAll": {
+        "description": "Tab that shows all entries in the chart"
+    },
+    "periodMonthsLong": "{count, plural, one{{count} month} other{{count} months}}",
+    "@periodMonthsLong": {
+        "description": "The period of the chart for screen readers",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "6"
+            }
+        }
+    },
+    "periodYearsLong": "{count, plural, one{{count} year} other{{count} years}}",
+    "@periodYearsLong": {
+        "description": "The period of the chart for screen readers",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "chartFell": "Trend weight fell from {from} to {to} since {day}.",
+    "@chartFell": {
+        "description": "The chart in words, for screen readers",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "83.5 kg"
+            },
+            "to": {
+                "type": "String",
+                "example": "81.0 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "22 October"
+            }
+        }
+    },
+    "chartRose": "Trend weight rose from {from} to {to} since {day}.",
+    "@chartRose": {
+        "description": "The chart in words, for screen readers",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "81.0 kg"
+            },
+            "to": {
+                "type": "String",
+                "example": "83.5 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "22 October"
+            }
+        }
+    },
+    "chartHeld": "Trend weight stayed at {weight} since {day}.",
+    "@chartHeld": {
+        "description": "The chart in words, for screen readers",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.0 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "22 October"
+            }
+        }
+    },
+    "chartPlan": "The plan for today is {weight}.",
+    "@chartPlan": {
+        "description": "Follows the chart in words, for screen readers",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "80.7 kg"
+            }
+        }
+    },
+    "scaleAt": "Scale, {time}",
+    "@scaleAt": {
+        "description": "Label of the last scale reading if it is of today",
+        "placeholders": {
+            "time": {
+                "type": "String",
+                "example": "6:36 AM"
+            }
+        }
+    },
+    "weightYesterday": "{weight} yesterday",
+    "@weightYesterday": {
+        "description": "The last scale reading if it is of yesterday",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            }
+        }
+    },
+    "weightOnDay": "{weight}, {day}",
+    "@weightOnDay": {
+        "description": "The last scale reading if it is older",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "28 November"
+            }
+        }
+    },
+    "pace": "Pace",
+    "@pace": {
+        "description": "Label of how fast the trend changes"
+    },
+    "pacePerWeek": "{change} a week",
+    "@pacePerWeek": {
+        "description": "How fast the trend changes",
+        "placeholders": {
+            "change": {
+                "type": "String",
+                "example": "−0.2 kg"
+            }
+        }
+    },
+    "goalRow": "Goal, {weight}",
+    "@goalRow": {
+        "description": "Label of what is left to the target weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "78 kg"
+            }
+        }
+    },
+    "weightToGo": "{weight} to go",
+    "@weightToGo": {
+        "description": "What is left to the target weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "3.0 kg"
+            }
+        }
+    },
+    "reached": "Reached",
+    "@reached": {
+        "description": "The trend is at the target weight"
+    },
+    "insideRange": "Inside your range",
+    "@insideRange": {
+        "description": "The trend is in the range to hold"
+    },
+    "weightAbove": "{weight} above",
+    "@weightAbove": {
+        "description": "How far the trend is above the plan or the range",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "0.3 kg"
+            }
+        }
+    },
+    "weightBelow": "{weight} below",
+    "@weightBelow": {
+        "description": "How far the trend is below the plan or the range",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "0.3 kg"
+            }
+        }
+    },
+    "setGoal": "Set a goal",
+    "@setGoal": {
+        "description": "Row that opens the goal"
+    },
+    "setGoalHint": "Lose, gain or hold steady. Optional.",
+    "@setGoalHint": {
+        "description": "Explains the row that opens the goal"
+    },
+    "setReminder": "Set a reminder",
+    "@setReminder": {
+        "description": "Row that opens the reminder"
+    },
+    "setReminderHint": "On the days you choose",
+    "@setReminderHint": {
+        "description": "Explains the row that opens the reminder"
+    },
+    "bringData": "Bring in older data",
+    "@bringData": {
+        "description": "Row that opens the import"
+    },
+    "bringDataHint": "From a file or Health Connect",
+    "@bringDataHint": {
+        "description": "Explains the row that opens the import"
+    },
+    "comparedWithPlan": "Compared with plan",
+    "@comparedWithPlan": {
+        "description": "Label of the difference between the trend and the plan"
+    },
+    "onPlan": "On plan",
+    "@onPlan": {
+        "description": "The trend is where the plan has it"
+    },
+    "setTargetDate": "Set a target date",
+    "@setTargetDate": {
+        "description": "Value of a row that needs the date the target weight is planned for"
+    },
+    "goalDate": "Goal date",
+    "@goalDate": {
+        "description": "Label of the day the trend reaches the target weight at its pace"
+    },
+    "aroundDay": "Around {day}",
+    "@aroundDay": {
+        "description": "Estimated day",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "12 February"
+            }
+        }
+    },
+    "notAtThisPace": "Not at this pace",
+    "@notAtThisPace": {
+        "description": "The trend does not lead to the target weight"
+    },
+    "lastThirtyDays": "Last 30 days",
+    "@lastThirtyDays": {
+        "description": "Label of the change of the trend over 30 days"
+    },
+    "notEnoughEntries": "Not enough entries yet",
+    "@notEnoughEntries": {
+        "description": "Value that cannot be worked out yet"
+    },
+    "energyBalance": "Estimated energy balance",
+    "@energyBalance": {
+        "description": "Label of the energy balance worked out from the trend"
+    },
+    "energyPerDay": "{kcal} kcal a day",
+    "@energyPerDay": {
+        "description": "Estimated energy balance",
+        "placeholders": {
+            "kcal": {
+                "type": "String",
+                "example": "−170"
+            }
+        }
+    },
+    "addYourHeight": "Add your height",
+    "@addYourHeight": {
+        "description": "Value of the BMI row without a height"
+    },
+    "highestAndLowest": "Highest and lowest",
+    "@highestAndLowest": {
+        "description": "Label of the extremes of the weight"
+    },
+    "highestAndLowestValue": "{highest} and {lowest}",
+    "@highestAndLowestValue": {
+        "description": "The extremes of the weight; only the second one has the unit",
+        "placeholders": {
+            "highest": {
+                "type": "String",
+                "example": "91.5"
+            },
+            "lowest": {
+                "type": "String",
+                "example": "80.6 kg"
+            }
+        }
+    },
+    "trendAndScale": "Trend and scale",
+    "@trendAndScale": {
+        "description": "Title of the explanation of the trend"
+    },
+    "trendExplanation": "Your weight moves up and down every day with water, salt and meals. The trend averages recent weigh-ins, so it shows the change underneath.",
+    "@trendExplanation": {
+        "description": "First part of the explanation of the trend"
+    },
+    "trendLagLosing": "It follows a little later. While you lose weight, it usually sits just above the scale.",
+    "@trendLagLosing": {
+        "description": "Second part of the explanation of the trend"
+    },
+    "trendLagGaining": "It follows a little later. While you gain weight, it usually sits just below the scale.",
+    "@trendLagGaining": {
+        "description": "Second part of the explanation of the trend, with the goal to gain weight"
+    },
+    "changeSmoothing": "Change how smooth it is",
+    "@changeSmoothing": {
+        "description": "Button that opens the settings of the trend"
+    },
+    "editEntry": "Edit entry",
+    "@editEntry": {
+        "description": "Title of the sheet that changes an entry"
+    },
+    "todayAtTime": "Today, {time}",
+    "@todayAtTime": {
+        "description": "When an entry is from",
+        "placeholders": {
+            "time": {
+                "type": "String",
+                "example": "6:36 AM"
+            }
+        }
+    },
+    "dayAtTime": "{day}, {time}",
+    "@dayAtTime": {
+        "description": "When an entry is from",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "Saturday 12 December"
+            },
+            "time": {
+                "type": "String",
+                "example": "8:10 AM"
+            }
+        }
+    },
+    "changeAction": "Change",
+    "@changeAction": {
+        "description": "Button that changes the date or the time beside it"
+    },
+    "typeWeight": "Type the weight",
+    "@typeWeight": {
+        "description": "Action of the number above the ruler, for screen readers"
+    },
+    "useRuler": "Use the ruler",
+    "@useRuler": {
+        "description": "Action of the number above the keypad, for screen readers"
+    },
+    "deleteDigit": "Delete the last digit",
+    "@deleteDigit": {
+        "description": "Key of the keypad, for screen readers"
+    },
+    "addNote": "Add a note",
+    "@addNote": {
+        "description": "Hint of the empty note field and button at an entry without a note"
+    },
+    "saveWeight": "Save {weight}",
+    "@saveWeight": {
+        "description": "Main button of the sheet to enter a weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            }
+        }
+    },
+    "savedWeight": "Saved {weight}",
+    "@savedWeight": {
+        "description": "Message after an entry was stored, beside Undo",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            }
+        }
+    },
+    "deletedWeight": "Deleted {weight} from {day}",
+    "@deletedWeight": {
+        "description": "Message after an entry was deleted, beside Undo",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "80.7 kg"
+            },
+            "day": {
+                "type": "String",
+                "example": "12 December"
+            }
+        }
+    },
+    "alreadyLogged": "{weight} at {time} is already logged",
+    "@alreadyLogged": {
+        "description": "Message when the same entry exists, beside a button to edit it",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3 kg"
+            },
+            "time": {
+                "type": "String",
+                "example": "6:36 AM"
+            }
+        }
+    },
+    "editIt": "Edit it",
+    "@editIt": {
+        "description": "Button that opens the entry a message is about"
+    },
+    "actionFailed": "That did not work, and nothing was changed. Please try again.",
+    "@actionFailed": {
+        "description": "Message when an entry could not be stored or deleted"
+    },
+    "typoMeant": "{weight} looks like a typo. Did you mean {suggestion}?",
+    "@typoMeant": {
+        "description": "Question before an unlikely weight is stored",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "813 kg"
+            },
+            "suggestion": {
+                "type": "String",
+                "example": "81.3"
+            }
+        }
+    },
+    "typoFar": "{weight} is far from {reference}, the entry closest in time. Is it right?",
+    "@typoFar": {
+        "description": "Question before an unlikely weight is stored",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "120 kg"
+            },
+            "reference": {
+                "type": "String",
+                "example": "81.3 kg"
+            }
+        }
+    },
+    "typoFirst": "{weight} is unusual. Is it right?",
+    "@typoFirst": {
+        "description": "Question before an unlikely weight is stored as the first entry",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "2 kg"
+            }
+        }
+    },
+    "keepWeight": "Keep {weight}",
+    "@keepWeight": {
+        "description": "Button that stores an unlikely weight as it is",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "813"
+            }
+        }
+    },
+    "useWeight": "Use {weight}",
+    "@useWeight": {
+        "description": "Button that stores the suggested weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3"
+            }
+        }
+    },
+    "changeIt": "Change it",
+    "@changeIt": {
+        "description": "Button that goes back to an unlikely weight"
+    },
+    "chooseDay": "Choose a day",
+    "@chooseDay": {
+        "description": "Title of the calendar for the day of an entry"
+    },
+    "goToDay": "Go to a day",
+    "@goToDay": {
+        "description": "Title of the calendar that scrolls the diary, and the button that opens it"
+    },
+    "typeDate": "Type a date",
+    "@typeDate": {
+        "description": "Button that shows a field instead of the calendar"
+    },
+    "showCalendar": "Show the calendar",
+    "@showCalendar": {
+        "description": "Button that shows the calendar instead of a field"
+    },
+    "useDay": "Use {day}",
+    "@useDay": {
+        "description": "Button that takes the chosen day",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "12 December"
+            }
+        }
+    },
+    "goToChosenDay": "Go to {day}",
+    "@goToChosenDay": {
+        "description": "Button that scrolls the diary to the chosen day",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "12 December"
+            }
+        }
+    },
+    "dateExample": "For example {date}",
+    "@dateExample": {
+        "description": "Helps with typing a date",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/31/2026"
+            }
+        }
+    },
+    "dateNotRead": "Write the date like {date}",
+    "@dateNotRead": {
+        "description": "Error of the field for a date",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/31/2026"
+            }
+        }
+    },
+    "dateToCome": "That day is still to come",
+    "@dateToCome": {
+        "description": "Error of the field for a date"
+    },
+    "dayWithEntry": "{day}, has an entry",
+    "@dayWithEntry": {
+        "description": "A day of the calendar, for screen readers",
+        "placeholders": {
+            "day": {
+                "type": "String",
+                "example": "12 December"
+            }
+        }
+    },
+    "weekTrendDown": "This week your trend moved down {weight}.",
+    "@weekTrendDown": {
+        "description": "Sentence at the top of the diary",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "0.3 kg"
+            }
+        }
+    },
+    "weekTrendUp": "This week your trend moved up {weight}.",
+    "@weekTrendUp": {
+        "description": "Sentence at the top of the diary",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "0.3 kg"
+            }
+        }
+    },
+    "weekTrendSteady": "This week your trend held steady.",
+    "@weekTrendSteady": {
+        "description": "Sentence at the top of the diary"
+    },
+    "weekReadings": "The scale read between {lowest} and {highest}.",
+    "@weekReadings": {
+        "description": "Sentence at the top of the diary",
+        "placeholders": {
+            "lowest": {
+                "type": "String",
+                "example": "80.6"
+            },
+            "highest": {
+                "type": "String",
+                "example": "81.3"
+            }
+        }
+    },
+    "weekReading": "The scale read {weight}.",
+    "@weekReading": {
+        "description": "Sentence at the top of the diary, with one entry in the week",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81.3"
+            }
+        }
+    },
+    "gapDays": "{from} to {to}, no entries",
+    "@gapDays": {
+        "description": "Days without entries in the diary",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "20"
+            },
+            "to": {
+                "type": "String",
+                "example": "22 November"
+            }
+        }
+    },
+    "gapTwoDays": "{from} and {to}, no entries",
+    "@gapTwoDays": {
+        "description": "Two days without entries in the diary",
+        "placeholders": {
+            "from": {
+                "type": "String",
+                "example": "17"
+            },
+            "to": {
+                "type": "String",
+                "example": "18 November"
+            }
+        }
+    },
+    "emptyDiaryTitle": "Your entries will line up here",
+    "@emptyDiaryTitle": {
+        "description": "Title of the diary without any entries"
+    },
+    "emptyDiaryText": "Each weigh-in and note, newest first.",
+    "@emptyDiaryText": {
+        "description": "Text of the diary without any entries"
+    },
+    "searchNotes": "Search notes",
+    "@searchNotes": {
+        "description": "Button and field of the search in the diary"
+    },
+    "noNotesWith": "No notes with “{query}”",
+    "@noNotesWith": {
+        "description": "The search in the diary found nothing",
+        "placeholders": {
+            "query": {
+                "type": "String",
+                "example": "ramen"
+            }
+        }
+    },
+    "noNotes": "No notes yet. You can add one to any entry.",
+    "@noNotes": {
+        "description": "The search in the diary without any notes"
+    },
+    "clearSearch": "Clear search",
+    "@clearSearch": {
+        "description": "Button that empties the search field"
     }
 }

@@ -15,17 +15,17 @@
 // `<form factor>/<theme>/<light|dark>/<NN_screen>.png`; the driver turns the
 // slashes in each screenshot name into directories.
 //
-// On a foldable or tablet, the list shows beside the chart and settings beside
-// their pages, so 03_measurements is the chart with the list and 06_settings
-// already shows the profile page.
+// On a foldable or tablet, the diary shows beside Today and settings beside
+// their pages, so 01_today has both and 06_settings already shows the profile
+// page.
 //
 // NOTE ON POINTER EVENTS:
 //   binding.convertFlutterSurfaceToImage() is one-way inside a single
 //   testWidgets body — the binding only reverts it in its own tearDown — and it
 //   breaks subsequent taps (see integration_test/smoke_test.dart).  This tour
 //   therefore never taps: themes are switched through TraleNotifier, tabs
-//   through the shared TabController, and every page and dialog is opened by
-//   calling Navigator/showDialog directly.
+//   through HomeState, and every page and sheet is opened by calling the
+//   Navigator directly.
 //
 // The cached Home BuildContext is used deliberately across the whole tour: the
 // Element stays mounted for the entire run, so the async-gap lint does not
@@ -45,13 +45,14 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/main.dart' as app;
-import 'package:trale/pages/overview.dart';
+import 'package:trale/pages/home.dart';
 import 'package:trale/pages/settings_chart.dart';
 import 'package:trale/pages/settings_overview.dart';
+import 'package:trale/pages/settings_profile.dart';
 import 'package:trale/pages/settings_reminder.dart';
 import 'package:trale/pages/settings_theme.dart';
-import 'package:trale/widget/add_weight_dialog.dart';
-import 'package:trale/widget/user_dialog.dart';
+import 'package:trale/widget/app_navigation.dart';
+import 'package:trale/widget/log/log_sheet.dart';
 
 import 'screenshot_data.dart';
 
@@ -105,7 +106,7 @@ void main() {
       await tester.pump(pollInterval);
       if (find
           .byWidgetPredicate(
-            (Widget w) => w is NavigationBar || w is NavigationRail,
+            (Widget w) => w is AppNavigationBar || w is AppNavigationRail,
           )
           .evaluate()
           .isNotEmpty) {
@@ -145,36 +146,23 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     }
 
-    // Cache the handles the tour drives.  Both survive theme rebuilds: the
-    // Element identity is stable and QPHomePage keeps its TabController in a
-    // `late final` State field.
-    final BuildContext ctx = tester.element(find.byType(QPHomePage));
+    // Cache the handles the tour drives; their Elements outlive theme rebuilds.
+    final HomeState home = tester.state<HomeState>(find.byType(Home));
+    final BuildContext ctx = home.context;
     final TraleNotifier notifier = Provider.of<TraleNotifier>(
       ctx,
       listen: false,
     );
-    final TabController tabs = tester
-        .widget<OverviewScreen>(find.byType(OverviewScreen))
-        .tabController!;
 
-    // QPHomePage drops its TabBarView for panes in expanded windows, the
-    // width from which settings show beside their pages too.
-    final bool wide = find.byType(TabBarView).evaluate().isEmpty;
+    // The width from which settings show beside their pages.
+    final bool wide = QPWindowSize.fromWidth(
+      MediaQuery.sizeOf(ctx).width,
+    ).isAtLeast(QPWindowSize.expanded);
     expect(
       wide,
       _formFactor != 'phone',
       reason: '${wide ? 'Wide' : 'Compact'} window on a $_formFactor',
     );
-
-    /// Shows or hides the measurement list beside the chart.
-    void togglePane() => tester
-        .widget<IconButton>(
-          find.ancestor(
-            of: find.byTooltip(ctx.l10n.measurements),
-            matching: find.byType(IconButton),
-          ),
-        )
-        .onPressed!();
 
     /// Replaces the database content and user profile with [persona]'s.
     ///
@@ -229,13 +217,9 @@ void main() {
     // resume once the tab has been left again — so a tab captured on its
     // very first visit comes out blank.  Mounting each tab once here means
     // every capture below is a second visit, with the animations already
-    // resolved.  In wide windows the list is a pane beside the chart instead.
-    for (final int i in wide ? <int>[1, 0] : <int>[1, 2, 0]) {
-      await live(const Duration(seconds: 3), () => tabs.animateTo(i));
-    }
-    if (wide) {
-      await live(const Duration(seconds: 3), togglePane);
-      await live(const Duration(seconds: 3), togglePane);
+    // resolved.
+    for (final HomePage page in HomePage.values.reversed) {
+      await live(const Duration(seconds: 3), () => home.open(page));
     }
 
     // From here on: no taps (see the note at the top of this file).
@@ -248,13 +232,9 @@ void main() {
       await binding.takeScreenshot(name);
     }
 
-    /// Switches to the home tab at [index] and captures it.
-    ///
-    /// Uses animateTo rather than assigning `index`: the tab content relies
-    /// on the TabController animation sweeping through intermediate values
-    /// to trigger its entrance animations, which an instant jump skips.
-    Future<void> captureTab(String name, int index) async {
-      await live(const Duration(seconds: 3), () => tabs.animateTo(index));
+    /// Switches to [page] and captures it.
+    Future<void> captureTab(String name, HomePage page) async {
+      await live(const Duration(seconds: 3), () => home.open(page));
       await shoot(name);
     }
 
@@ -284,20 +264,11 @@ void main() {
         .widget<ListTile>(find.widgetWithText(QPGroupedListTile, title).first)
         .onTap!();
 
-    /// Opens a dialog via [open], captures it, then dismisses it.
-    ///
-    /// Both dialogs are shown with the default `useRootNavigator: true` and
-    /// are popped with `false` so no measurement is written.
-    Future<void> captureDialog(
-      String name,
-      Future<bool> Function() open,
-    ) async {
+    /// Opens a sheet via [open], captures it, then closes it without saving.
+    Future<void> captureSheet(String name, Future<void> Function() open) async {
       await live(const Duration(seconds: 3), () => unawaited(open()));
       await shoot(name);
-      await live(
-        const Duration(seconds: 2),
-        () => Navigator.of(ctx, rootNavigator: true).pop(false),
-      );
+      await live(const Duration(seconds: 2), () => Navigator.of(ctx).pop());
     }
 
     for (int i = 0; i < themes.length; i++) {
@@ -321,28 +292,13 @@ void main() {
             '$_formFactor/${theme.name}/'
             '${mode == ThemeMode.dark ? 'dark' : 'light'}';
 
-        await captureTab('$dir/01_home', 0);
-        await captureTab('$dir/02_stats', 1);
-        if (wide) {
-          await live(const Duration(seconds: 2), () => tabs.animateTo(0));
-          await live(const Duration(seconds: 3), togglePane);
-          await shoot('$dir/03_measurements');
-          await live(const Duration(seconds: 3), togglePane);
-        } else {
-          await captureTab('$dir/03_measurements', 2);
-          // Dialogs and settings pages are opened from the Home tab.
-          await live(const Duration(seconds: 2), () => tabs.animateTo(0));
-        }
-
-        await captureDialog(
-          '$dir/04_add_weight',
-          () => showAddWeightDialog(
-            context: ctx,
-            weight: MeasurementDatabase().latestMeasurement.weight,
-            date: DateTime.now(),
-          ),
-        );
-        await captureDialog('$dir/05_user', () => showUserDialog(context: ctx));
+        await captureTab('$dir/01_today', HomePage.today);
+        await captureTab('$dir/02_trends', HomePage.trends);
+        await captureTab('$dir/03_diary', HomePage.diary);
+        // Sheets and settings pages are opened from Today.
+        await live(const Duration(seconds: 2), () => home.open(HomePage.today));
+        await captureSheet('$dir/04_log', () => showLogSheet(ctx));
+        await capturePage('$dir/05_profile', const ProfileSettingsPage());
 
         await capturePage('$dir/06_settings', const SettingsOverviewPage());
         if (wide) {

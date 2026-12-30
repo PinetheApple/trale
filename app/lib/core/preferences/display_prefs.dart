@@ -41,26 +41,11 @@ extension DisplayPrefsExtension on Preferences {
   set scientificChart(bool enabled) =>
       prefs.setBool('scientificChart', enabled);
 
-  /// Layout of the stats above the chart.
-  HomeLayout get homeLayout => prefs.getString('homeLayout')!.toHomeLayout()!;
+  /// Rows below the chart of Today, from top to bottom.
+  List<TodayRow> get todayRows =>
+      decodeTodayRows(prefs.getString('todayRows')!);
 
-  /// Sets the layout of the stats above the chart.
-  set homeLayout(HomeLayout layout) =>
-      prefs.setString('homeLayout', layout.name);
-
-  /// Short stats of the layouts by slot, null for the slot's default.
-  List<HomeStat?> get homeShortStats =>
-      decodeHomeSlots(prefs.getString('homeShortStats')!, HomeStat.values);
-
-  /// Sets the short stats of the layouts by slot.
-  set homeShortStats(List<HomeStat?> stats) =>
-      prefs.setString('homeShortStats', encodeHomeSlots(stats));
-
-  /// Long stats of the layouts by slot, null for the slot's default.
-  List<HomeLongStat?> get homeLongStats =>
-      decodeHomeSlots(prefs.getString('homeLongStats')!, HomeLongStat.values);
-
-  /// Sets the long stats of the layouts by slot.
-  set homeLongStats(List<HomeLongStat?> stats) =>
-      prefs.setString('homeLongStats', encodeHomeSlots(stats));
+  /// Sets the rows below the chart of Today.
+  set todayRows(List<TodayRow> rows) =>
+      prefs.setString('todayRows', encodeTodayRows(rows));
 }

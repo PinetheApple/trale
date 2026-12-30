@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trale/theme/app_layout.dart';
 import 'package:trale/theme/app_text_theme.dart';
 
 /// Sizes of a [BigNumber].
@@ -29,6 +30,7 @@ class BigNumber extends StatelessWidget {
     required this.unit,
     this.size = BigNumberSize.large,
     this.color,
+    this.showCaret = false,
     super.key,
   });
 
@@ -43,6 +45,9 @@ class BigNumber extends StatelessWidget {
 
   /// Colour of the number, by default that of text.
   final Color? color;
+
+  /// Whether a caret follows the number while it is typed.
+  final bool showCaret;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +72,20 @@ class BigNumber extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             spacing: size.unitGap,
             children: <Widget>[
-              Text(value, style: number.copyWith(color: color)),
+              Text.rich(
+                TextSpan(
+                  text: value,
+                  children: <InlineSpan>[
+                    if (showCaret)
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: _caret(theme, number),
+                      ),
+                  ],
+                ),
+                style: number.copyWith(color: color),
+                textDirection: TextDirection.ltr,
+              ),
               Text(
                 unit,
                 style: unitStyle.copyWith(
@@ -80,4 +98,16 @@ class BigNumber extends StatelessWidget {
       ),
     );
   }
+
+  // The span scales it along with the text.
+  Widget _caret(ThemeData theme, TextStyle number) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: AppLayout.caretWidth),
+    child: ColoredBox(
+      color: theme.colorScheme.primary,
+      child: SizedBox(
+        width: AppLayout.caretWidth,
+        height: number.fontSize! * AppLayout.caretHeight,
+      ),
+    ),
+  );
 }

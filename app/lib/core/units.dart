@@ -65,6 +65,28 @@ extension TraleUnitExtension on TraleUnit {
     return '$shown$suffix';
   }
 
+  /// change of a weight given in kg to string, with its sign
+  String changeToString(double change, TraleUnitPrecision tup) {
+    final String size = distanceToString(change, tup);
+    if (isShownAsZero(change, tup)) {
+      return size;
+    }
+    return change < 0 ? '\u2212$size' : '+$size';
+  }
+
+  /// size of a difference between weights given in kg to string
+  ///
+  /// Not snapped to the steps of [tup], which are coarse for small changes.
+  String distanceToString(double difference, TraleUnitPrecision tup) =>
+      '${(difference.abs() / scaling).toStringAsFixed(decimals(tup))} $name';
+
+  /// whether a difference between weights given in kg is written as zero
+  bool isShownAsZero(double difference, TraleUnitPrecision tup) =>
+      double.parse(
+        (difference.abs() / scaling).toStringAsFixed(decimals(tup)),
+      ) ==
+      0;
+
   /// target of the maintain goal given in kg to string, with its tolerance
   String maintainTargetToString(double target, TraleUnitPrecision tup) =>
       '${weightToString(target, tup)} ± ${(maintainTolerance * 100).round()}%';

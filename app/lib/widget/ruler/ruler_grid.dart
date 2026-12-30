@@ -39,8 +39,9 @@ class RulerGrid {
     return decimals;
   }
 
-  /// [value] with the decimals of the grid.
-  String format(double value) => value.toStringAsFixed(decimals);
+  /// The tick closest to [value], with the decimals of the grid.
+  String format(double value) =>
+      valueOf(indexOf(value)).toStringAsFixed(decimals);
 
   @override
   bool operator ==(Object other) =>

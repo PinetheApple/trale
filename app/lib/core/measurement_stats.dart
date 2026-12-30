@@ -6,6 +6,7 @@ import 'package:ml_linalg/vector.dart';
 import 'package:provider/provider.dart';
 
 import 'package:trale/core/constants.dart' as constants;
+import 'package:trale/core/date_words.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
@@ -482,6 +483,28 @@ class MeasurementStats {
     final int totalDays = td.difference(sd).inDays;
     final int elapsedDays = d.difference(sd).inDays;
     return setWeight + (targetWeight - setWeight) * (elapsedDays / totalDays);
+  }
+
+  /// The days the plan leads from and to, null without a target and its date.
+  ({DateTime from, DateTime to})? get planDates {
+    final TraleNotifier notifier = TraleNotifier();
+    final DateTime? from = notifier.userTargetWeightSetDate;
+    final DateTime? to = notifier.effectiveTargetWeightDate;
+    return notifier.effectiveTargetWeight == null || from == null || to == null
+        ? null
+        : (from: from, to: to);
+  }
+
+  /// Weight [kg] the plan has for [day]: from the weight at its start straight
+  /// to the target; null before the start and without a plan.
+  double? plannedWeightOn(DateTime day) {
+    final DateTime? start = planDates?.from;
+    if (start == null || daysBetween(start, day) < 0) {
+      return null;
+    }
+    return daysBetween(start, day) == 0
+        ? TraleNotifier().userTargetWeightSetWeight
+        : referenceAtDay(day);
   }
 
   /// Return the difference between the interpolated weight and the

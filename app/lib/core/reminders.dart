@@ -3,9 +3,9 @@ import 'package:quantumphysique/quantumphysique.dart';
 
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
-import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/widget/log/log_overlay.dart';
 
-/// Named route that opens the add-weight dialog over the running app.
+/// Named route that opens the log sheet over the running app.
 const String addWeightRoute = '/addWeight';
 
 /// Tag every weight-logging reminder is registered under.
@@ -82,7 +82,7 @@ Future<void> skipTodaysWeightReminder() async {
 
 /// Serves the routes a tapped reminder opens.
 ///
-/// [addWeightRoute] is transparent so the dialog appears over the screen the
+/// [addWeightRoute] is transparent so the sheet appears over the screen the
 /// user was last on instead of over a blank page.
 Route<void>? buildReminderRoute(RouteSettings settings) {
   if (settings.name != addWeightRoute) {
@@ -98,6 +98,6 @@ Route<void>? buildReminderRoute(RouteSettings settings) {
           BuildContext context,
           Animation<double> animation,
           Animation<double> secondaryAnimation,
-        ) => const AddWeightOverlay(),
+        ) => const LogOverlay(),
   );
 }

@@ -157,20 +157,15 @@ QPBentoCard targetProgressCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
-  Color? textColor,
-  Color? backgroundColor,
-  VoidCallback? onTap,
 }) {
   final double? progress = stats.targetProgress;
-  final TextStyle style = Theme.of(context).textTheme.emphasized.bodyLarge!
-      .onSurface(context)
-      .copyWith(color: textColor);
+  final TextStyle style = Theme.of(
+    context,
+  ).textTheme.emphasized.bodyLarge!.onSurface(context);
   return QPBentoCard(
     columnSpan: 12,
     rowSpan: 2,
     delayInMilliseconds: delayInMilliseconds,
-    backgroundColor: backgroundColor,
-    onTap: onTap,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
       child: Row(

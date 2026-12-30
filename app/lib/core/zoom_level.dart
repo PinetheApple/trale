@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:ml_linalg/linalg.dart';
 
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 
 /// zoom level for line chart in [month]
@@ -28,21 +31,37 @@ enum ZoomLevel {
 
 /// extend zoom levels
 extension ZoomLevelExtension on ZoomLevel {
-  /// get the window length in month
-  double get _rangeInMilliseconds =>
-      <ZoomLevel, int>{
-        ZoomLevel.one: 1,
-        ZoomLevel.two: 2,
-        ZoomLevel.six: 6,
-        ZoomLevel.year: 12,
-        ZoomLevel.twoYear: 24,
-        ZoomLevel.fourYear: 48,
-        ZoomLevel.all: -1,
-      }[this]! *
-      30 *
-      24 *
-      3600 *
-      1000;
+  /// The window length in months, null for all time.
+  int? get months => <ZoomLevel, int?>{
+    ZoomLevel.one: 1,
+    ZoomLevel.two: 2,
+    ZoomLevel.six: 6,
+    ZoomLevel.year: 12,
+    ZoomLevel.twoYear: 24,
+    ZoomLevel.fourYear: 48,
+    ZoomLevel.all: null,
+  }[this];
+
+  /// The window length in days, null for all time.
+  int? get days {
+    final int? months = this.months;
+    return months == null ? null : months * _daysPerMonth;
+  }
+
+  static const int _daysPerMonth = 30;
+
+  /// The window length in milliseconds, negative for all time.
+  double get _rangeInMilliseconds => (days ?? -1) * dayInMs.toDouble();
+
+  /// The windows Today offers for a diary of [span] days: up to half a year
+  /// always, a longer one once there are entries to fill it.
+  static List<ZoomLevel> offered(int span) => <ZoomLevel>[
+    for (final ZoomLevel level in ZoomLevel.values)
+      if (level.index <= ZoomLevel.six.index ||
+          (level.days ?? span) <= span ||
+          level == ZoomLevel.all)
+        level,
+  ];
 
   /// get range
   double get rangeInMilliseconds => maxX - minX;
@@ -93,7 +112,7 @@ extension ZoomLevelExtension on ZoomLevel {
     if (this == ZoomLevel.all) {
       return _times.first;
     }
-    return maxX - _rangeInMilliseconds;
+    return max(_times.first, maxX - _rangeInMilliseconds);
   }
 
   /// get measurements to estimate range, maxX, and minX

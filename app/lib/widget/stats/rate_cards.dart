@@ -5,9 +5,6 @@ QPBentoCard changeRatesCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
-  Color? textColor,
-  Color? backgroundColor,
-  VoidCallback? onTap,
 }) {
   final String unit = Provider.of<TraleNotifier>(
     context,
@@ -18,8 +15,6 @@ QPBentoCard changeRatesCard({
     columnSpan: 12,
     rowSpan: 2,
     delayInMilliseconds: delayInMilliseconds,
-    backgroundColor: backgroundColor,
-    onTap: onTap,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
@@ -29,9 +24,9 @@ QPBentoCard changeRatesCard({
             alignment: Alignment.center,
             child: AutoSizeText(
               '${l10n.change} ($unit)',
-              style: Theme.of(context).textTheme.emphasized.bodyLarge!
-                  .onSurface(context)
-                  .copyWith(color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.emphasized.bodyLarge!.onSurface(context),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -43,9 +38,9 @@ QPBentoCard changeRatesCard({
             child: AutoSizeText(
               '7 ${l10n.days}\n'
               '${weightToString(context, stats.deltaWeightLastWeek)}',
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .onSurface(context)
-                  .copyWith(height: 1.0, color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -57,9 +52,9 @@ QPBentoCard changeRatesCard({
             child: AutoSizeText(
               '30 ${l10n.days}\n'
               '${weightToString(context, stats.deltaWeightLastMonth)}',
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .onSurface(context)
-                  .copyWith(height: 1.0, color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -71,9 +66,9 @@ QPBentoCard changeRatesCard({
             child: AutoSizeText(
               '365 ${l10n.days}\n'
               '${weightToString(context, stats.deltaWeightLastYear)}',
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .onSurface(context)
-                  .copyWith(height: 1.0, color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -89,9 +84,6 @@ QPBentoCard weightForecastCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
-  Color? textColor,
-  Color? backgroundColor,
-  VoidCallback? onTap,
 }) {
   final String unit = Provider.of<TraleNotifier>(
     context,
@@ -102,8 +94,6 @@ QPBentoCard weightForecastCard({
     columnSpan: 12,
     rowSpan: 2,
     delayInMilliseconds: delayInMilliseconds,
-    backgroundColor: backgroundColor,
-    onTap: onTap,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
@@ -113,9 +103,9 @@ QPBentoCard weightForecastCard({
             alignment: Alignment.center,
             child: AutoSizeText(
               '${l10n.weightForecast} ($unit)',
-              style: Theme.of(context).textTheme.emphasized.bodyLarge!
-                  .onSurface(context)
-                  .copyWith(color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.emphasized.bodyLarge!.onSurface(context),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -126,9 +116,9 @@ QPBentoCard weightForecastCard({
             alignment: Alignment.centerLeft,
             child: AutoSizeText(
               '/ ${l10n.today}\n${weightToString(context, stats.weightToday)}',
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .onSurface(context)
-                  .copyWith(height: 1.0, color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -139,9 +129,9 @@ QPBentoCard weightForecastCard({
             alignment: Alignment.centerLeft,
             child: AutoSizeText(
               '/ ${l10n.week}\n${weightToString(context, stats.weightInOneWeek)}',
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .onSurface(context)
-                  .copyWith(height: 1.0, color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -152,9 +142,9 @@ QPBentoCard weightForecastCard({
             alignment: Alignment.centerLeft,
             child: AutoSizeText(
               '/ ${l10n.month}\n${weightToString(context, stats.weightInOneMonth)}',
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .onSurface(context)
-                  .copyWith(height: 1.0, color: textColor),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),

@@ -82,6 +82,9 @@ class TargetRange {
   /// Upper bound [kg].
   final double upper;
 
+  /// Whether both bounds are finite, as for the maintain goal.
+  bool get isBounded => lower.isFinite && upper.isFinite;
+
   /// Whether [weight] lies inside the range.
   bool contains(double weight) => lower <= weight && weight <= upper;
 

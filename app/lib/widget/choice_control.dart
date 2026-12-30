@@ -73,6 +73,7 @@ class PeriodTabs<T> extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.labelOf,
+    required this.semanticsLabelOf,
     required this.onSelected,
     super.key,
   });
@@ -83,8 +84,11 @@ class PeriodTabs<T> extends StatelessWidget {
   /// The period in use.
   final T selected;
 
-  /// Name of a period.
+  /// Name of a period, as short as possible.
   final String Function(T option) labelOf;
+
+  /// Name of a period for screen readers.
+  final String Function(T option) semanticsLabelOf;
 
   /// Called with the period that was tapped.
   final ValueChanged<T> onSelected;
@@ -105,6 +109,7 @@ class PeriodTabs<T> extends StatelessWidget {
         _Choice(
           active: active,
           label: labelOf(option),
+          semanticsLabel: semanticsLabelOf(option),
           color: active ? colors.onSurface : colors.onSurfaceVariant,
           onTap: () => onSelected(option),
           decoration: const ShapeDecoration(shape: StadiumBorder()),
@@ -130,10 +135,12 @@ class _Choice extends StatelessWidget {
     required this.color,
     required this.decoration,
     required this.onTap,
+    this.semanticsLabel,
   });
 
   final bool active;
   final String label;
+  final String? semanticsLabel;
   final Color color;
   final ShapeDecoration decoration;
   final VoidCallback onTap;
@@ -159,6 +166,7 @@ class _Choice extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 label,
+                semanticsLabel: semanticsLabel,
                 style: (active ? text.titleSmall : text.bodyMedium)!.copyWith(
                   color: color,
                 ),
