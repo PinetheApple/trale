@@ -49,7 +49,6 @@ class AboutPage extends StatelessWidget {
               showChevron: true,
             ),
             _linkRow(context, l10n.privacyPolicy, privacyPolicyUrl),
-            _linkRow(context, l10n.helpTranslate, translationUrl),
           ],
         ),
       ],

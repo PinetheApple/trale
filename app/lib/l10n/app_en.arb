@@ -2992,10 +2992,6 @@
     "@privacyPolicy": {
         "description": "Row that opens the privacy policy"
     },
-    "helpTranslate": "Help translate",
-    "@helpTranslate": {
-        "description": "Button that opens the translation website"
-    },
     "linkNotOpened": "The link could not be opened: {url}",
     "@linkNotOpened": {
         "description": "Message when no app opens a link",
