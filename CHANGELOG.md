@@ -55,6 +55,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the wave on the about page moving with animations turned off
 - Fixed the Health Connect actions only reacting to a tap on their icon
 - Fixed typos and capital letters on the FAQ and about pages
+- Fixed weights with their unit and sign out of order in right-to-left languages
 
 ### Other Changes:
 - Upgraded deps

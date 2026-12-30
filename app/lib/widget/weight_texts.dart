@@ -1,3 +1,4 @@
+import 'package:trale/core/bidi.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/unit_precision.dart';
@@ -16,20 +17,22 @@ extension WeightTexts on TraleNotifier {
     double weight, {
     bool showUnit = true,
     bool trailingZeros = true,
-  }) => unit.weightToString(
-    weight,
-    unitPrecision,
-    showUnit: showUnit,
-    trailingZeros: trailingZeros,
+  }) => isolated(
+    unit.weightToString(
+      weight,
+      unitPrecision,
+      showUnit: showUnit,
+      trailingZeros: trailingZeros,
+    ),
   );
 
   /// A change with its sign, such as '−0.2 kg'.
   String changeText(double change) =>
-      unit.changeToString(change, unitPrecision);
+      isolated(unit.changeToString(change, unitPrecision));
 
   /// A difference without its sign, such as '0.2 kg'.
   String distanceText(double difference) =>
-      unit.distanceToString(difference, unitPrecision);
+      isolated(unit.distanceToString(difference, unitPrecision));
 
   /// Whether a difference is written as zero.
   bool isShownAsZero(double difference) =>
@@ -42,3 +45,12 @@ extension WeightTexts on TraleNotifier {
         upper: weightText(range.upper),
       );
 }
+
+/// A whole number with its sign, such as '−170'.
+String signedText(int number) => isolated(
+  number < 0
+      ? '\u2212${-number}'
+      : number > 0
+      ? '+$number'
+      : '0',
+);

@@ -116,7 +116,7 @@ class _Contents {
     TodayRow.monthChange => _trend(l10n.lastThirtyDays, _monthChange()),
     TodayRow.energyBalance => _trend(
       l10n.energyBalance,
-      l10n.energyPerDay(kcal: _signed(stats.dailyDeficit)),
+      l10n.energyPerDay(kcal: signedText(stats.dailyDeficit)),
     ),
     TodayRow.bmi => (
       title: l10n.bmi,
@@ -128,9 +128,6 @@ class _Contents {
 
   _RowContent _trend(String title, String value) =>
       (title: title, value: value, onTap: openTrends);
-
-  String _signed(int number) =>
-      number < 0 ? '\u2212${-number}' : (number > 0 ? '+$number' : '0');
 
   _RowContent _lastReading() {
     final Measurement last = summary.lastEntry!.measurement;
